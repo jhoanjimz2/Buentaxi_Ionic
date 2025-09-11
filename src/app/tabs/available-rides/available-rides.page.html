@@ -1,0 +1,69 @@
+<app-header-tabs></app-header-tabs>
+<ion-content>
+  <!-- Estado inactivo -->
+  <ng-container *ngIf="activeDriver === 'INACTIVE'">
+    <div class="absolute top-0 left-0 w-full p-[1.6rem]">
+      <form [formGroup]="toggle" class="w-full">
+        <ion-toggle
+          class="w-full text-title"
+          formControlName="toggle"
+          name="toggle"
+          color="success"
+          mode="ios"
+          (ionChange)="onToggleChange($event)">
+          Carreras disponibles
+        </ion-toggle>
+      </form>
+    </div>
+
+    <div class="flex justify-center items-center h-full">
+      <button
+        (click)="openModalSelectVehicleActive()"
+        class="button-theme !w-[21.1rem] !h-[4rem] !bg-[#82828284]">
+        Activar
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- Estado activo -->
+  <ng-container *ngIf="activeDriver !== 'INACTIVE' && activeDriver !== 'NOTGEOLOCATION'">
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+      <ion-refresher-content
+        pullingIcon="arrow-down"
+        refreshingSpinner="circles"
+        refreshingText="Actualizando carreras...">
+      </ion-refresher-content>
+    </ion-refresher>
+
+    <form [formGroup]="toggle" class="w-full">
+      <ion-toggle
+        class="w-full text-title"
+        formControlName="toggle"
+        name="toggle"
+        color="success"
+        mode="ios"
+        (ionChange)="onToggleChange($event)">
+        Carreras disponibles
+      </ion-toggle>
+    </form>
+
+    <ng-container *ngIf="rides.length; else emptyState">
+      <app-ride *ngFor="let ride of rides" [ride]="ride"></app-ride>
+
+      <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
+        <ion-infinite-scroll-content
+          loadingSpinner="bubbles"
+          loadingText="Cargando más carreras...">
+        </ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    </ng-container>
+
+
+
+    <ng-template #emptyState>
+      <app-radar></app-radar>
+    </ng-template>
+
+
+  </ng-container>
+</ion-content>

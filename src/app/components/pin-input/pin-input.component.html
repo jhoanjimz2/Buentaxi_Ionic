@@ -1,0 +1,12 @@
+<div class="flex justify-center items-center space-x-4">
+  <input
+    *ngFor="let digit of digits; let i = index"
+    appOnlyNumbers
+    maxlength="1"
+    class="w-[4.1rem] h-[5.6rem] text-center text-3xl rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+    [(ngModel)]="pin[i]"
+    (input)="onInput($event, i)"
+    (keydown)="onKeyDown($event, i)"
+    (paste)="onPaste($event)"
+  />
+</div>

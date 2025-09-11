@@ -1,0 +1,69 @@
+<div class="w-full h-full flex flex-col justify-start items-center pt-8 bg-[#F2F2F2]">
+
+  <label class="text-black font-black text-[2.5rem]">¿Algo salió mal?</label>
+
+  <swiper-container
+    #swiperContainer
+    slides-per-view="1"
+    loop="false"
+    allow-touch-move="false"
+    pagination="false"
+    class="contents"
+  >
+    <swiper-slide>
+      <card>
+        <card-body>
+          <item-card-menu
+            (click)="closeModal()"
+            label="Acepté el viaje por error"
+            [startIcon]="'close-outline'">
+          </item-card-menu>
+          <item-card-menu
+            (click)="closeModal()"
+            label="Hay un problema con la ruta de inicio de viaje"
+            [startIcon]="'close-outline'">
+          </item-card-menu>
+          <item-card-menu
+            (click)="closeModal()"
+            label="Giré en el lugar equivocado"
+            [startIcon]="'close-outline'">
+          </item-card-menu>
+          <item-card-menu
+            (click)="closeModal()"
+            label="No vale la pena iniciar el viaje"
+            [startIcon]="'close-outline'">
+          </item-card-menu>
+          <item-card-menu
+            (click)="closeModal()"
+            label="Punto de partida poco seguro"
+            [startIcon]="'close-outline'">
+          </item-card-menu>
+          <item-card-menu
+            (click)="closeModal()"
+            label="Problema con el vehiculo"
+            [startIcon]="'close-outline'">
+          </item-card-menu>
+          <item-card-menu
+            (click)="more()"
+            label="Más problemas"
+            [startIcon]="'buentaxi-more-vertical'"
+            [hasMargin]="false">
+          </item-card-menu>
+        </card-body>
+      </card>
+    </swiper-slide>
+
+    <swiper-slide>
+      <div class="w-full h-full flex flex-col p-8 gap-8">
+        <textarea
+          class="w-full border border-solid border-[#1e1e1e90] rounded-[.8rem] bg-white p-4 text-[1.6rem]"
+          rows="6"
+          [value]="''"
+          placeholder="Describe cual es tu problema">
+        </textarea>
+        <button (click)="closeModal()" class="button-theme !bg-black !text-white">Enviar</button>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+</div>

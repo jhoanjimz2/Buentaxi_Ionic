@@ -1,0 +1,23 @@
+<form (ngSubmit)="notRecommend()" [formGroup]="form" autocomplete="off">
+
+  <card>
+
+    <card-body>
+      <div class="flex justify-start items-center w-full gap-[2rem]">
+        <ion-icon (click)="back.emit()" class="text-black text-[2.5rem]" name="chevron-back-outline"></ion-icon>
+        <label class="w-full !m-0 title-card-menu">Dejar de recomendar</label>
+      </div>
+
+      <ion-select placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme" formControlName="driver" name="driver">
+        <ion-select-option [value]="comment.id" *ngFor="let comment of commentsDriver;">{{comment.comentario}}</ion-select-option>
+      </ion-select>
+
+      <ion-textarea placeholder="Comentario..." [rows]="3" class="input-textarea" formControlName="comment" name="comment"></ion-textarea>
+
+      <button [disabled]="!form.valid" type="submit" class="mt-[2rem] button-theme">Dejar de recomendar</button>
+
+    </card-body>
+
+  </card>
+
+</form>

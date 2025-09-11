@@ -1,0 +1,153 @@
+.radar-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: calc(100% - 3.1rem);
+  background-color: #f2f2f2;
+}
+
+.radar-text {
+  margin-top: 3rem;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.radar {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
+  overflow: hidden;
+}
+
+/* Círculos concéntricos */
+.radar-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Líneas radiales */
+.radar-line {
+  position: absolute;
+  width: 1px;
+  height: 200px;
+  background: rgba(0, 0, 0, 0.3);
+  top: 0;
+  left: 50%;
+  transform-origin: bottom center;
+}
+
+.radar-line-0 { transform: translateX(-50%) rotate(0deg); }
+.radar-line-45 { transform: translateX(-50%) rotate(45deg); }
+.radar-line-90 { transform: translateX(-50%) rotate(90deg); }
+.radar-line-135 { transform: translateX(-50%) rotate(135deg); }
+.radar-line-180 { transform: translateX(-50%) rotate(180deg); }
+.radar-line-225 { transform: translateX(-50%) rotate(225deg); }
+.radar-line-270 { transform: translateX(-50%) rotate(270deg); }
+.radar-line-315 { transform: translateX(-50%) rotate(315deg); }
+
+/* Marcas escala */
+.scale-marks {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.scale-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+}
+
+.mark-line {
+  width: 2px;
+  height: 8px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.mark-major {
+  height: 12px;
+  width: 3px;
+}
+
+/* Barrido sólido (linea) */
+.radar-sweep {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: 6px;
+  height: 200px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
+  transform-origin: 50% 100%; /* pivote abajo, para barrido hacia afuera */
+  transform: translate(-50%, -100%) rotate(0deg);
+  animation: sweepRotation 3s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+
+.radar-trail {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 300deg,
+    rgba(0, 0, 0, 0.05) 310deg,
+    rgba(0, 0, 0, 0.1) 320deg,
+    rgba(0, 0, 0, 0.15) 330deg,
+    rgba(0, 0, 0, 0.2) 340deg,
+    rgba(0, 0, 0, 0.25) 350deg,
+    rgba(0, 0, 0, 0.3) 355deg,
+    rgba(0, 0, 0, 0.35) 358deg,
+    rgba(0, 0, 0, 0.4) 360deg
+  );
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: sweepRotation 3s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(3px); /* suaviza el borde */
+}
+
+
+@keyframes sweepRotation {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.radar-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}

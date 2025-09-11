@@ -1,0 +1,183 @@
+<div class="flex justify-center my-1" *ngIf="quote">
+  <button
+    type="button"
+    (click)="toggleCollapse()"
+    class="button-theme flex items-center gap-2 transition !w-[auto] !px-4"
+  >
+    <ion-icon
+      [name]="!isCollapsed ? 'chevron-down-outline' : 'chevron-up-outline'"
+      class="w-[1.5rem] h-[1.5rem]"
+    ></ion-icon>
+    <span>{{ isCollapsed ? 'Mostrar' : 'Ocultar' }}</span>
+  </button>
+</div>
+
+
+<div *ngIf="!quote">
+  <form (ngSubmit)="validRoute()" [formGroup]="form" autocomplete="off">
+    <card>
+      <card-body>
+        <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem] mb-[1rem]"/>
+        <div class="w-full grid mb-[1rem]">
+          <div class="autocomplete-wrapper">
+            <input
+              #inputOrigenAddress
+              formControlName="origen"
+              name="origen"
+              class="input-theme"
+              placeholder="Origen"
+            />
+            <ion-icon (click)="setCurrentLocation('origen')" class="icon-button" name="buentaxi-origen"/>
+          </div>
+          <div class="flex flex-col items-start justify-center space-y-1 mx-2">
+            <span *ngFor="let punto of [1,1,1,1]" class="punto"></span>
+          </div>
+          <div class="autocomplete-wrapper">
+            <input
+              #inputDestinoAddress
+              formControlName="destino"
+              name="destino"
+              class="input-theme"
+              placeholder="Destino"
+            />
+            <ion-icon (click)="setCurrentLocation('destino')" class="icon-button" name="buentaxi-destino"/>
+          </div>
+        </div>
+        <div class="w-full flex items-center gap-4">
+          <input type="checkbox" id="domingo" class="input-check" formControlName="festivo" name="festivo"/>
+          <label for="domingo" class="text-check">¿Es domingo o festivo?</label>
+        </div>
+
+        <div class="w-full flex items-center gap-4">
+          <input type="checkbox" id="llamada" class="input-check" formControlName="llamada" name="llamada"/>
+          <label for="llamada" class="text-check">¿Servicio solicitado por llamada o App?</label>
+        </div>
+
+        <button [disabled]="!form.valid" type="submit" class="button-theme mt-[1rem] !w-[22rem]">
+          Cotizar
+        </button>
+      </card-body>
+    </card>
+  </form>
+</div>
+
+<div
+  class="grid text-center"
+  *ngIf="quote"
+  [@collapseAnimation]="isCollapsed ? 'collapsed' : 'expanded'">
+  <card>
+    <card-body>
+      <div class="flex justify-start items-center gap-[1rem] w-full">
+        <ion-icon class="w-[2.4rem] h-[2.4rem]" name="buentaxi-origen"></ion-icon>
+        <label class="text-title text-left">{{quote.origen}}</label>
+      </div>
+      <div class="flex justify-start items-center gap-[1rem] w-full">
+        <ion-icon class="w-[2.4rem] h-[2.4rem]" name="buentaxi-destino"></ion-icon>
+        <label class="text-title text-left">{{quote.destino}}</label>
+      </div>
+    </card-body>
+  </card>
+
+  <card class="!mt-0">
+    <card-body>
+      <div class="relative w-full">
+        <div class="grid grid-cols-5">
+          <div class="col-span-1 flex justify-center items-center">
+            <ion-icon class="w-[5rem] h-[5rem]" name="buentaxi-car-black"></ion-icon>
+          </div>
+          <div class="col-span-3">
+            <div *ngIf="quote?.tarifaFija" class="flex flex-col justify-center items-center w-full gap-[1rem]">
+              <label class="text-title !text-[2rem]">Tarifa fija</label>
+              <label class="text-title">
+                <ng-container *ngIf="quote.tarifaBase > (tarifaMinima + 249)">
+                  ${{ quote.tarifaBase - 250 | formattNumber }} - ${{ quote.tarifaBase + 250 | formattNumber }}
+                </ng-container>
+                <ng-container *ngIf="quote.tarifaBase < (tarifaMinima + 249)">
+                  ${{ tarifaMinima | formattNumber }} - ${{ (tarifaMinima + 500) | formattNumber }}
+                </ng-container>
+              </label>
+            </div>
+            <div *ngIf="!quote?.tarifaFija" class="flex flex-col justify-center items-center w-full gap-[1rem]">
+              <label class="text-title !text-[2rem]">Tarifa estimada</label>
+              <label class="text-title">
+                <ng-container *ngIf="quote.tarifaBase > (tarifaMinima + 249)">
+                  ${{ quote.tarifaBase - 250 | formattNumber }} - ${{ quote.tarifaBase + 250 | formattNumber }}
+                </ng-container>
+                <ng-container *ngIf="quote.tarifaBase < (tarifaMinima + 249)">
+                  ${{ tarifaMinima | formattNumber }} - ${{ (tarifaMinima + 500) | formattNumber }}
+                </ng-container>
+              </label>
+            </div>
+          </div>
+          <div class="col-span-1 flex justify-center items-center">
+            <ion-icon (click)="openModalOfficialRates()" class="w-[3rem] h-[3rem]" name="buentaxi-alert"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative w-full mt-[2rem]" *ngIf="quote.recargos">
+
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoNocturno">
+          <label class="text-subtitle">Recargo nocturno</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.recargoNocturno | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargofestivoDomingo">
+          <label class="text-subtitle">Recargo festivo o domingo</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.recargofestivoDomingo | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargollamadaApp">
+          <label class="text-subtitle">Recargo llamadas o app</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.recargollamadaApp | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoOrigenDestino">
+          <label class="text-subtitle">Recargo de zona</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.recargoOrigenDestino | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoSalidaTerminal">
+          <label class="text-subtitle">Recargo salida de la terminal</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.recargoSalidaTerminal | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoSalidaAeropuerto">
+          <label class="text-subtitle">Recargo salida del aeropuerto</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.recargoSalidaAeropuerto | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.valorTarifaFija">
+          <label class="text-subtitle">Tarifa fija</label>
+          <label class="text-subtitle font-bold">${{quote.recargos.valorTarifaFija | formattNumber}}</label>
+        </div>
+        <div class="w-full flex flex-row justify-between items-center" *ngIf="!quote.tarifaFija">
+          <label class="text-subtitle">Tarifa estimada</label>
+          <label class="text-subtitle font-bold">
+            <ng-container *ngIf="quote.tarifaBase > (tarifaMinima + 249)">
+              ${{ quote.tarifaBase - 250 | formattNumber }} - ${{ quote.tarifaBase + 250 | formattNumber }}
+            </ng-container>
+            <ng-container *ngIf="quote.tarifaBase < (tarifaMinima + 249)">
+              ${{ tarifaMinima | formattNumber }} - ${{ (tarifaMinima + 500) | formattNumber }}
+            </ng-container>
+          </label>
+
+        </div>
+
+      </div>
+
+      <div class="relative w-full mt-[2rem]">
+        <div class="flex flex-row justify-between items-center w-full gap-[1rem]">
+          <label class="text-title !text-[2rem]">Total estimado</label>
+          <label class="text-title">
+            <ng-container *ngIf="quote.tarifaAprox > (tarifaMinima + 249)">
+              ${{ quote.tarifaAprox - 250 | formattNumber }} - ${{ quote.tarifaAprox + 250 | formattNumber }}
+            </ng-container>
+            <ng-container *ngIf="quote.tarifaAprox < (tarifaMinima + 249)">
+              ${{ tarifaMinima | formattNumber }} - ${{ (tarifaMinima + 500) | formattNumber }}
+            </ng-container>
+          </label>
+        </div>
+      </div>
+
+      <button (click)="reset()" type="button" class="button-theme mt-[1rem] !w-[22rem]">
+        Calcular nueva
+      </button>
+    </card-body>
+  </card>
+
+</div>

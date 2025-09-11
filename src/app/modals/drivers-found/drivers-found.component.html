@@ -1,0 +1,35 @@
+<swiper-container
+  #swiperContainer
+  slides-per-view="1"
+  loop="false"
+  allow-touch-move="false"
+  pagination="false"
+  class="w-full h-full"
+>
+  <swiper-slide class="overflow-auto animate__animated animate__fadeInUp">
+    <app-driver-card [driver]="driver" *ngFor="let driver of drivers" (action)="action($event, driver)"></app-driver-card>
+  </swiper-slide>
+  <swiper-slide class="overflow-auto">
+    <app-form-qualify
+      (back)="back()"
+      (notRecommend)="notRecommend()"
+      [commentsVehicle]="commentsVehicle"
+      [commentsDriver]="commentsDriver"
+      [myDevice]="myDevice"
+      [driverSelect]="driverSelect"
+    ></app-form-qualify>
+  </swiper-slide>
+  <swiper-slide class="overflow-auto">
+    <app-form-not-recommend
+      [commentsDriver]="commentsDriver"
+      [myDevice]="myDevice"
+      [driverSelect]="driverSelect"
+      (back)="backNotRecommend()">
+    </app-form-not-recommend>
+  </swiper-slide>
+  <swiper-slide class="overflow-auto">
+    <app-share-info
+      [driverSelect]="driverSelect">
+    </app-share-info>
+  </swiper-slide>
+</swiper-container>

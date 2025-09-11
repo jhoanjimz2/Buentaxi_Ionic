@@ -1,0 +1,70 @@
+{
+  "conductor": [
+    {
+      "question":"¿Cómo me registro como conductor en la app Buen Taxi?",
+      "reply":"Tu preregistro ya fue gestionado por nuestra tecnología. Solo debes ingresar a la app Buen Taxi, completar unos pocos datos personales y cargar los documentos requeridos para activar tu perfil como conductor."
+    },
+    {
+      "question":"¿Qué beneficios tengo como conductor activado en Buen Taxi?",
+      "reply":"Una vez activado, recibirás notificaciones de carreras disponibles. A medida que prestas un buen servicio y obtienes calificaciones positivas, tendrás prioridad en la asignación de servicios. También accedes a herramientas para gestionar tu reputación y estadísticas de tu desempeño."
+    },
+    {
+      "question":"¿Cómo funciona el sistema de reputación en Buen Taxi?",
+      "reply":"Cada servicio completado puede ser calificado por el usuario. Las buenas calificaciones te posicionan mejor dentro del sistema, lo que te permite recibir más solicitudes de carreras. Las calificaciones negativas o los reportes afectan tu visibilidad y acceso a servicios."
+    },
+    {
+      "question":"¿Qué puede causar que me veten o suspendan en la app?",
+      "reply":"Puedes ser suspendido temporal o permanentemente por rechazar muchas carreras, brindar un mal servicio, recibir quejas por mala conducta, no cumplir con los requisitos legales o presentar documentación vencida."
+    },
+    {
+      "question":"¿Puedo recuperar mi reputación si tengo calificaciones bajas?",
+      "reply":"Sí. Ofreciendo un servicio puntual, cortés y seguro puedes mejorar tu reputación. Las buenas calificaciones recientes ayudan a compensar los errores pasados. Además, el equipo de Buen Taxi te puede orientar para mejorar tu desempeño."
+    },
+    {
+      "question":"¿Qué hago si tengo problemas con la app?",
+      "reply":"Puedes ir al menú 'Soporte' en la app y escribirnos por WhatsApp. También puedes enviar un correo a buentaxicol@gmail.com."
+    },
+    {
+      "question":"¿La app está disponible en todos los dispositivos?",
+      "reply":"Sí. La app funciona en dispositivos Android y próximamente estará disponible para iOS."
+    },
+    {
+      "question":"¿Necesito internet para usar la app?",
+      "reply":"Sí. Necesitas conexión a internet para cotizar, calificar, ver información del conductor y enviar la solicitud por WhatsApp."
+    }
+  ],
+  "pasajero": [
+    {
+      "question":"¿Cómo solicito un taxi desde la app?",
+      "reply":"Es muy sencillo, solo debes agregar el número de contacto de Buen Taxi xxxxxxxxxx para solicitar tu servicio por WhatsApp de forma rápida y segura. Desde la app, también puedes cotizar el valor aproximado del servicio, conocer al conductor disponible, compartir el viaje con un contacto de confianza y calificar tu experiencia. Si lo prefieres, puedes presionar el botón “Solicitar por WhatsApp” dentro de la app, que te conectará directamente con nuestra central o con el conductor más cercano."
+    },
+    {
+      "question":"¿Cómo funciona la cotización del servicio?",
+      "reply":"Solo ingresas el punto de origen y destino. La app te mostrará un valor aproximado del servicio, basado en tarifas estándar, dadas por las variables tiempo estimado en segundos y metros recorridos. Estas tarifas son oficiales y establecidas en el último decreto establecido el 2024 para el distrito de Santa Marta."
+    },
+    {
+      "question":"¿Puedo elegir el conductor que me transporta?",
+      "reply":"Actualmente, el sistema te asigna un conductor disponible según la zona y reputación. Puedes conocer sus datos y calificaciones antes de confirmar el servicio."
+    },
+    {
+      "question":"¿Puedo compartir mi viaje con alguien más?",
+      "reply":"Sí. La app te da la opción de compartir los datos del conductor y el viaje con un contacto de confianza por WhatsApp o cualquier red social."
+    },
+    {
+      "question":"¿Puedo calificar al conductor después del viaje?",
+      "reply":"Claro. Al finalizar el viaje, recibirás una notificación para calificar la experiencia. Esto ayuda a mejorar la calidad del servicio para todos."
+    },
+    {
+      "question":"¿Qué hago si tengo problemas con la app?",
+      "reply":"Puedes ir al menú 'Soporte' en la app y escribirnos por WhatsApp. También puedes enviar un correo a buentaxicol@gmail.com."
+    },
+    {
+      "question":"¿La app está disponible en todos los dispositivos?",
+      "reply":"Sí. La app funciona en dispositivos Android y próximamente estará disponible para iOS."
+    },
+    {
+      "question":"¿Necesito internet para usar la app?",
+      "reply":"Sí. Necesitas conexión a internet para cotizar, calificar, ver información del conductor y enviar la solicitud por WhatsApp."
+    }
+  ]
+}

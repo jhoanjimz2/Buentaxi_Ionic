@@ -1,0 +1,34 @@
+<div class="radar-container">
+  <div class="radar">
+    <!-- Círculos concéntricos -->
+    <div class="radar-circle" [style.width.px]="80" [style.height.px]="80"></div>
+    <div class="radar-circle" [style.width.px]="160" [style.height.px]="160"></div>
+    <div class="radar-circle" [style.width.px]="240" [style.height.px]="240"></div>
+    <div class="radar-circle" [style.width.px]="320" [style.height.px]="320"></div>
+
+    <!-- Líneas radiales -->
+    <div class="radar-line radar-line-0"></div>
+    <div class="radar-line radar-line-45"></div>
+    <div class="radar-line radar-line-90"></div>
+    <div class="radar-line radar-line-135"></div>
+    <div class="radar-line radar-line-180"></div>
+    <div class="radar-line radar-line-225"></div>
+    <div class="radar-line radar-line-270"></div>
+    <div class="radar-line radar-line-315"></div>
+
+    <!-- Marcadores de escala -->
+    <div class="scale-marks">
+      <div class="scale-mark" *ngFor="let mark of scaleMarks"
+           [style.transform]="'rotate(' + mark.angle + 'deg) translateY(-170px)'">
+        <div class="mark-line" [class.mark-major]="mark.major"></div>
+      </div>
+    </div>
+
+    <div class="radar-trail"></div>
+    <div class="radar-sweep"></div>
+    <div class="radar-center"></div>
+
+  </div>
+
+  <p class="radar-text">Buscando carreras disponibles...</p>
+</div>

@@ -1,0 +1,22 @@
+[
+  {
+    "tab": "quote",
+    "iconName": "buentaxi-dollar",
+    "routeTab": "quote"
+  },
+  {
+    "tab": "qualify",
+    "iconName": "buentaxi-loupe",
+    "routeTab": "qualify"
+  },
+  {
+    "tab": "coming-soon",
+    "iconName": "buentaxi-logo-whatsapp",
+    "routeTab": "coming-soon"
+  },
+  {
+    "tab": "see-more",
+    "iconName": "buentaxi-points",
+    "routeTab": "see-more"
+  }
+]

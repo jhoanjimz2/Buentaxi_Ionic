@@ -1,36 +1,41 @@
-import { Routes } from '@angular/router';
-import { TabsPage } from './tabs.page';
+import { Routes }            from '@angular/router';
+import { TabsPage }          from './tabs.page';
+import { tabsRedirectGuard } from '../guards/tabs-redirect.guard';
 
 export const routes: Routes = [
   {
-    path: 'tabs',
+    path: '',
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () =>
-          import('../tab1/tab1.page').then((m) => m.Tab1Page),
-      },
-      {
-        path: 'tab2',
-        loadComponent: () =>
-          import('../tab2/tab2.page').then((m) => m.Tab2Page),
-      },
-      {
-        path: 'tab3',
-        loadComponent: () =>
-          import('../tab3/tab3.page').then((m) => m.Tab3Page),
-      },
-      {
         path: '',
-        redirectTo: '/tabs/tab1',
-        pathMatch: 'full',
+        canActivate: [tabsRedirectGuard],
+        loadComponent: () => import('../components/blank/blank.component').then(m => m.BlankComponent)
       },
-    ],
-  },
-  {
-    path: '',
-    redirectTo: '/tabs/tab1',
-    pathMatch: 'full',
-  },
+      {
+        path: 'quote',
+        loadComponent: () => import('./quote/quote.page').then(m => m.QuotePage)
+      },
+      {
+        path: 'coming-soon',
+        loadComponent: () => import('./coming-soon/coming-soon.component').then(m => m.ComingSoonComponent)
+      },
+      {
+        path: 'qualify',
+        loadComponent: () => import('./qualify/qualify.page').then(m => m.QualifyPage)
+      },
+      {
+        path: 'see-more',
+        loadComponent: () => import('./see-more/see-more.page').then(m => m.SeeMorePage)
+      },
+      {
+        path: 'available-rides',
+        loadComponent: () => import('./available-rides/available-rides.page').then(m => m.AvailableRidesPage)
+      },
+      {
+        path: 'rides-history',
+        loadComponent: () => import('./rides-history/rides-history.page').then(m => m.RidesHistoryPage)
+      }
+    ]
+  }
 ];

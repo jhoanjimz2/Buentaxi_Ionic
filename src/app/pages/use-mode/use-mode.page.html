@@ -1,0 +1,92 @@
+<ion-content class="content-safe-area">
+  <swiper-container
+    #swiperContainer
+    slides-per-view="1"
+    loop="false"
+    allow-touch-move="false"
+    pagination="false"
+    class="w-full h-full"
+  >
+    <swiper-slide class="overflow-auto flex flex-col justify-between h-full">
+      <div class="mt-[2rem] w-full">
+        <div class="grid grid-cols-6">
+          <div class="col-span-1 text-[1.8rem] flex justify-center items-center">
+          </div>
+          <div class="col-span-4 flex justify-center items-center">
+            <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem]"/>
+          </div>
+          <div class="col-span-1"></div>
+        </div>
+
+        <label class="title-card-menu">Modo de uso</label>
+        <card (click)="modePasajero()">
+          <card-body>
+            <item-card-menu
+              label="Ir al modo pasajero"
+              [startIcon]="'buentaxi-person'"
+              [endIcon]="'buentaxi-arrow-right'"
+              [hasMargin]="false">
+            </item-card-menu>
+          </card-body>
+        </card>
+
+        <card (click)="modeConductor()">
+          <card-body>
+            <item-card-menu
+              label="Ir al modo conductor"
+              [startIcon]="'buentaxi-car-black'"
+              [endIcon]="'buentaxi-arrow-right'"
+              [hasMargin]="false">
+            </item-card-menu>
+          </card-body>
+        </card>
+      </div>
+
+      <div class="flex flex-col gap-2 justify-center items-center mb-[5rem]">
+        <label class="text-title drop-shadow-md">Creado por:</label>
+        <img src="assets/logos/innlab.svg" class="w-[12.1rem]">
+      </div>
+    </swiper-slide>
+
+
+    <swiper-slide class="overflow-auto">
+      <div class="mt-[2rem] w-full">
+        <div class="grid grid-cols-6">
+          <div class="col-span-1 text-[1.8rem] flex justify-center items-center">
+            <ion-icon (click)="back()" name="buentaxi-arrow-right" class="rotate-180"/>
+          </div>
+          <div class="col-span-4 flex justify-center items-center">
+            <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem]"/>
+          </div>
+          <div class="col-span-1"></div>
+        </div>
+
+        <label class="title-card-menu">Modo conductor</label>
+        <card (click)="crearUser()">
+          <card-body>
+            <item-card-menu
+              label="Crear usuario"
+              [startIcon]="'buentaxi-person'"
+              [endIcon]="'buentaxi-arrow-right'"
+              [hasMargin]="false">
+            </item-card-menu>
+          </card-body>
+        </card>
+
+        <card (click)="yaTengoUser()">
+          <card-body>
+            <item-card-menu
+              label="Ya tengo un usuario"
+              [startIcon]="'buentaxi-person'"
+              [endIcon]="'buentaxi-arrow-right'"
+              [hasMargin]="false">
+            </item-card-menu>
+          </card-body>
+        </card>
+      </div>
+      <!-- <app-coming-soon (back)="back()" [type]="true" class="block w-full h-full"></app-coming-soon> -->
+    </swiper-slide>
+
+
+  </swiper-container>
+</ion-content>

@@ -1,0 +1,18 @@
+<div
+  (touchstart)="$event.stopPropagation()"
+  (touchmove)="$event.stopPropagation()"
+  (touchend)="$event.stopPropagation()"
+  style="height: 100%; width: 100%;"
+  class="relative"
+>
+  <google-map
+    #myGoogleMap
+    height="100%"
+    width="100%"
+    class="map map-event"
+    [options]="options"
+    [zoom]="zoom"
+    [center]="center"
+  >
+  </google-map>
+</div>

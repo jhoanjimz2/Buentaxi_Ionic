@@ -1,0 +1,3 @@
+storePassword=01041993ev
+keyPassword=01041993ev
+keyAlias=BuenTaxi

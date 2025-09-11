@@ -1,0 +1,38 @@
+<app-header-tabs></app-header-tabs>
+
+<ion-content fullscreen>
+  <ion-refresher (ionRefresh)="refresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-down"
+      refreshingSpinner="circles"
+      refreshingText="Actualizando historial...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ng-container *ngIf="rides.length; else emptyState">
+
+    <div (click)="openModalFilterBy()" class="w-full flex flex-row justify-start items-center gap-[2rem]">
+      <ion-icon class="w-[3rem] h-[3rem]" name="buentaxi-filter-by"></ion-icon>
+      <label class="text-[2rem] font-bold text-black">
+        <span *ngIf="search">{{search}},</span>
+        <span *ngIf="orderBy">{{orderBy}},</span>
+        <span *ngIf="filterBy">{{filterBy}}</span>
+      </label>
+    </div>
+
+    <app-ride *ngFor="let ride of rides" [historyRide]="true" [ride]="ride"></app-ride>
+
+    <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
+      <ion-infinite-scroll-content
+        loadingSpinner="bubbles"
+        loadingText="Cargando más historial...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="flex justify-center font-semibold text-[2rem] items-center h-full text-gray-500">
+      No hay historial de carreras.
+    </div>
+  </ng-template>
+</ion-content>

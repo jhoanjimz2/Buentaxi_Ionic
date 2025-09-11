@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border header-safe-area">
+  <div class="w-full h-[7.2rem] bg-white flex px-[1.5rem] justify-between items-center">
+
+    <!-- bloque avatar + texto -->
+    <div class="flex items-center gap-[1rem] flex-1 min-w-0">
+      <ion-avatar
+        *ngIf="mode === 'pasajero'"
+        class="w-[5rem] h-[5rem] flex-shrink-0"
+        (click)="openModalSeatData()"
+      >
+        <img class="w-full h-full object-cover"
+             [src]="image ? image : 'assets/custom-icons/placeholder_image.svg'" />
+      </ion-avatar>
+
+      <ion-avatar
+        *ngIf="mode === 'conductor'"
+        class="w-[5rem] h-[5rem] flex-shrink-0"
+        (click)="openModalSeatData()"
+      >
+        <img class="w-full h-full object-cover"
+             [src]="user.profile_picture ? user.profile_picture : 'assets/custom-icons/placeholder_image.svg'" />
+      </ion-avatar>
+
+      <!-- el texto ahora sí se ajusta sin aplastar la imagen -->
+      <label
+        (click)="openModalSeatData()"
+        class="text-[1.9rem] text-black truncate flex-1 min-w-0"
+      >
+        ¡Hola
+        <span *ngIf="name && mode === 'pasajero'" class="font-bold">{{name}}</span>
+        <span *ngIf="user?.name && mode === 'conductor'" class="font-bold">{{user.name}}</span>
+        👋!
+      </label>
+    </div>
+
+    <!-- íconos fijos a la derecha -->
+    <ion-icon *ngIf="icon_notification" name="buentaxi-bell" class="w-[2rem] h-[2.4rem]"></ion-icon>
+    <ion-icon (click)="alertLogout()" *ngIf="icon_logout" name="buentaxi-log-out" class="w-[3rem] h-[3rem] text-black"></ion-icon>
+
+  </div>
+</ion-header>

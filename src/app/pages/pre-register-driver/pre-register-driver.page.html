@@ -1,0 +1,56 @@
+<ion-content class="content-safe-area">
+  <form (ngSubmit)="preRegister()" [formGroup]="form" autocomplete="off" id="userForm" class="w-full pb-[2rem]">
+    <!-- SECCIÓN 1: HEADER + CONDUCTOR -->
+    <card>
+      <card-body>
+        <div class="grid grid-cols-6 w-full">
+          <div class="col-span-1 text-[1.8rem] flex justify-start items-center">
+            <ion-icon (click)="backNavigate()" name="buentaxi-arrow-right" class="rotate-180"/>
+          </div>
+          <div class="col-span-4 flex justify-center items-center">
+            <label class="text-[1.8rem] font-bold">Pre Registro</label>
+          </div>
+          <div class="col-span-1"></div>
+        </div>
+
+        <div class="w-full flex flex-col gap-[1.5rem]">
+          <ion-avatar class="w-[12rem] h-[12rem] m-auto my-[1rem]">
+            <img class="w-full h-full object-cover" [src]="image || 'assets/custom-icons/placeholder_image.svg'" />
+          </ion-avatar>
+          <label class="font-bold text-[1.8rem]">Conductor</label>
+          <input class="input-theme !shadow-none" placeholder="Cedula" formControlName="cedula">
+          <input class="input-theme !shadow-none" placeholder="Nombres" formControlName="names">
+          <input class="input-theme !shadow-none" placeholder="Apellidos" formControlName="lastnames">
+          <input class="input-theme !shadow-none" placeholder="Telefono" formControlName="phone">
+        </div>
+      </card-body>
+    </card>
+
+    <!-- SECCIÓN 2: VEHÍCULO -->
+    <card>
+      <card-body>
+        <div class="w-full flex flex-col gap-[1.5rem]">
+          <label class="font-bold text-[1.8rem]">Vehículo</label>
+          <input class="input-theme !shadow-none" placeholder="Placa" formControlName="plate">
+          <input class="input-theme !shadow-none" placeholder="Marca" formControlName="brand">
+          <input class="input-theme !shadow-none" placeholder="Modelo" formControlName="model">
+        </div>
+      </card-body>
+    </card>
+
+    <!-- SECCIÓN 3: EMPRESA -->
+    <card>
+      <card-body>
+        <div class="w-full flex flex-col gap-[1.5rem]">
+          <label class="font-bold text-[1.8rem]">Empresa</label>
+          <input class="input-theme !shadow-none" placeholder="Empresa" formControlName="company">
+        </div>
+      </card-body>
+    </card>
+
+    <!-- BOTÓN DE ENVÍO -->
+    <div class="w-full px-[2rem] my-[2rem]">
+      <button class="button-theme" type="submit">Continuar</button>
+    </div>
+  </form>
+</ion-content>

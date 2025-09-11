@@ -1,0 +1,59 @@
+
+<card>
+  <card-body>
+
+    <div class="grid grid-cols-2 w-full gap-2">
+
+      <div class="col-span-1">
+        <div class="relative w-full h-[22rem] rounded-[2rem] overflow-hidden">
+          <img
+            [src]="img + driver.fotoURL"
+            class="w-full h-full object-cover transition-opacity duration-500 rounded-[2rem]"
+          />
+        </div>
+
+      </div>
+      <div class="col-span-1 grid grid-cols-2">
+
+        <div class="col-span-2 flex flex-col justify-center items-center">
+          <label class="text-title text-center">{{driver.nombres + ' ' + driver.apellidos}}</label>
+        </div>
+
+        <div class="col-span-1 flex flex-col justify-center items-center">
+          <label class="text-center text-title">{{driver.placa}}</label>
+          <label class="text-center text-[1.5rem] font-bold text-[#8E8E8E]">placa</label>
+        </div>
+
+        <div class="col-span-1 flex flex-col justify-center items-center">
+          <label class="text-center text-title">{{driver.razonSocial}}</label>
+          <label class="text-center text-[1.5rem] font-bold text-[#8E8E8E]">empresa</label>
+        </div>
+
+        <div class="col-span-1 flex flex-col justify-center items-center">
+          <label class="text-center text-title">{{driver.jornada}}</label>
+          <label class="text-center text-[1.5rem] font-bold text-[#8E8E8E]">jornada</label>
+        </div>
+
+        <div class="col-span-1 flex flex-col justify-center items-center">
+          <label class="text-center text-title">{{ driver.refrendo ? 'Vigente' : 'Vencida' }}</label>
+          <label class="text-center text-[1.5rem] font-bold text-[#8E8E8E]">Tarjeta de control </label>
+        </div>
+
+        <div *ngIf="buttons" class="col-span-2 flex flex-row justify-around items-center">
+          <button (click)="reaction(TypeActionDriver.Like)" class="button-reaction">
+            <ion-icon name="buentaxi-like"></ion-icon>
+          </button>
+          <button (click)="reaction(TypeActionDriver.Dislike)" class="button-reaction">
+            <ion-icon name="buentaxi-dislike"></ion-icon>
+          </button>
+          <button (click)="reaction(TypeActionDriver.Share)" class="button-reaction">
+            <ion-icon name="buentaxi-share"></ion-icon>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </card-body>
+</card>

@@ -1,0 +1,42 @@
+{
+  "conductor": [
+    {
+      "text": "Genera ingresos por demanda",
+      "icon": "buentaxi-generate-money"
+    },
+    {
+      "text": "Tu esfuerzo es premiado (prioriza a los conductores más responsables, mejor calificados y comprometidos)",
+      "icon": "buentaxi-rewarded-effort"
+    },
+    {
+      "text": "Recibe carreras desde la app - Intermediarios",
+      "icon": "buentaxi-receive-ride"
+    },
+    {
+      "text": "Activa tu perfil fácilmente",
+      "icon": "person-add-outline"
+    },
+    {
+      "text": "Gestiona tu información",
+      "icon": "settings-outline"
+    }
+  ],
+  "pasajero": [
+    {
+      "text": "Cotizar el precio de la carrera en cualquier momento",
+      "icon": "buentaxi-cotizar"
+    },
+    {
+      "text": "Conocer la información del vehículo y conductor que te transporta",
+      "icon": "checkmark-circle-outline"
+    },
+    {
+      "text": "Califica tu experiencia y asi mantenemos altos estándares de calidad",
+      "icon": "heart-outline"
+    },
+    {
+      "text": "Compartir los datos del taxi en el que te movilizas con otras personas",
+      "icon": "buentaxi-share-about"
+    }
+  ]
+}

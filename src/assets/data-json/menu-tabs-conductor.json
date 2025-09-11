@@ -1,0 +1,22 @@
+[
+  {
+    "tab": "available-rides",
+    "iconName": "buentaxi-hand",
+    "routeTab": "available-rides"
+  },
+  {
+    "tab": "rides-history",
+    "iconName": "buentaxi-clock",
+    "routeTab": "rides-history"
+  },
+  {
+    "tab": "coming-soon",
+    "iconName": "buentaxi-logo-whatsapp",
+    "routeTab": "coming-soon"
+  },
+  {
+    "tab": "see-more",
+    "iconName": "buentaxi-points",
+    "routeTab": "see-more"
+  }
+]

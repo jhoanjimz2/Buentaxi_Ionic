@@ -1,0 +1,48 @@
+<ion-content>
+
+
+  <div class="grid text-center py-[3rem]">
+    <label class="text-title !text-[2rem]">Tarifas oficiales</label>
+
+
+    <card class="!mb-[1rem]">
+      <card-body>
+        <div class="w-full flex justify-between items-center mb-[.5rem] gap-[1rem]" *ngFor="let tarifa of tarifasTaxi">
+          <ion-icon class="w-[3rem] h-[3rem]" [name]="tarifa.iconName"></ion-icon>
+          <div class="w-full flex justify-between items-center gap-[1rem]">
+            <label class="text-subtitle text-left !text-[1.8rem]">{{tarifa.nombre}}</label>
+            <label class="text-title !text-[1.8rem]">${{tarifa.valor | formattNumber}}</label>
+          </div>
+        </div>
+      </card-body>
+    </card>
+
+    <card class="!mt-0 !mb-[1rem] !bg-[#FFF25C]">
+      <card-body>
+        <div class="w-full flex justify-between items-center mb-[.5rem] gap-[1rem]">
+          <ion-icon class="w-[3rem] h-[3rem]" [name]="'buentaxi-banderazo'"></ion-icon>
+          <div class="w-full flex justify-between items-center gap-[1rem]">
+            <label class="text-subtitle text-left !text-[1.8rem]">Distancia carrera mínima</label>
+            <label class="text-title !text-[1.8rem]">2.280 mts</label>
+          </div>
+        </div>
+      </card-body>
+    </card>
+
+    <card class="!mt-0 !mb-[1rem] !bg-[#FFF25C]">
+      <card-body>
+        <div class="w-full flex justify-between items-center mb-[.5rem] gap-[1rem]">
+          <ion-icon class="w-[3rem] h-[3rem]" [name]="'buentaxi-car-black'"></ion-icon>
+          <div class="w-full flex justify-between items-center gap-[1rem]">
+            <label class="text-subtitle text-left !text-[1.8rem]">Banderazo o arranque</label>
+            <label class="text-title !text-[1.8rem]">${{ 5850.00 | formattNumber}}</label>
+          </div>
+        </div>
+      </card-body>
+    </card>
+
+
+  </div>
+
+
+</ion-content>

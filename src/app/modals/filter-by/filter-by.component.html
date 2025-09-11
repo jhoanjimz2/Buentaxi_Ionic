@@ -1,0 +1,43 @@
+<ion-content>
+  <form (ngSubmit)="aplicateFilters()" [formGroup]="form" autocomplete="off" class="w-full">
+
+    <div class="mt-[3rem] w-full p-[2.4rem] flex flex-col gap-[1rem] items-center justify-center">
+      <div class="w-full flex flex-col gap-[1rem]">
+        <label class="font-bold text-[2rem]">Buscar</label>
+        <input class="input-theme !bg-[#e3e3e4]" placeholder="Buscar" formControlName="search" name="search">
+      </div>
+      <div class="w-full flex flex-col gap-[1rem]">
+        <label class="font-bold text-[2rem]">Ordenar por</label>
+        <ion-segment mode="ios"  formControlName="orderBy" name="orderBy">
+          <ion-segment-button value="Fecha">
+            <ion-label>Fecha</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Valor">
+            <ion-label>Valor</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Distancia">
+            <ion-label>Distancia</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div class="w-full flex flex-col gap-[1rem]">
+        <label class="font-bold text-[2rem]">Filtrar por</label>
+        <ion-segment mode="ios" formControlName="filterBy" name="filterBy">
+          <ion-segment-button value="Finalizada">
+            <ion-label>Finalizada</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Omitida">
+            <ion-label>Omitida</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Cancelada">
+            <ion-label>Cancelada</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <button type="submit" class="button-theme !w-[21.1rem]">Aplicar filtros</button>
+
+    </div>
+  </form>
+
+</ion-content>

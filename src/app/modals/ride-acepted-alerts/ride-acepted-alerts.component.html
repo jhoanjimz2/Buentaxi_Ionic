@@ -1,0 +1,21 @@
+<div class="px-[2rem] h-full w-full bg-black bg-opacity-70 backdrop-blur-md flex justify-center items-center">
+  <ng-container *ngIf="modalConfig[type_alert] as config">
+    <div class="w-full h-auto bg-white rounded-[2rem] flex flex-col justify-center items-center px-[1.8rem] py-[2.3rem] gap-8">
+
+      <label class="text-title !text-[1.8rem]">
+        {{ config.title }}
+      </label>
+
+      <label class="text-title !font-light text-center">
+        {{ config.message }}
+      </label>
+
+      <div class="w-full flex flex-row items-center justify-center gap-4">
+        <button class="button-theme !w-[15rem]" (click)="accept()">
+          {{ config.primary }}
+        </button>
+        <button class="button-theme !w-[15rem]" (click)="cancel()">Cancelar</button>
+      </div>
+    </div>
+  </ng-container>
+</div>

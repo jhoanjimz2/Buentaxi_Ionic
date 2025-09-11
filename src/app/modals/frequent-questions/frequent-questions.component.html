@@ -1,0 +1,24 @@
+<app-header-modals [title]="'Preguntas Frecuentes'"></app-header-modals>
+<ion-content>
+
+  <div class="w-full bg-transparent">
+    <div *ngFor="let question of frequentQuestions; let i = index">
+      <card>
+        <card-body>
+          <button (click)="toggle(i)"
+              class="w-full flex justify-between items-center text-left text-[2rem] text-black font-bold">
+            {{ question.question }}
+            <span [ngClass]="{ 'rotate-180': opened === i }" class="transition-transform duration-500">⌄</span>
+          </button>
+
+          <div class="overflow-hidden transition-all duration-500 ease-in-out"
+              [style.maxHeight]="opened === i ? '600px' : '0px'">
+            <p class="text-gray-600 mt-2 text-[1.8rem]">
+              {{ question.reply }}
+            </p>
+          </div>
+        </card-body>
+      </card>
+    </div>
+  </div>
+</ion-content>
