@@ -7,6 +7,7 @@ import { FormattNumberPipe }                from 'src/app/pipes/formatt-number.p
 import { IonIcon, IonAvatar }               from '@ionic/angular/standalone';
 import { CardBodyComponent, CardComponent } from '../card/card.component';
 import { RideStatusPipe }                   from 'src/app/pipes/ride-status.pipe';
+import { RemoveLocationPipe }               from 'src/app/pipes/remove-location.pipe';
 
 @Component({
   selector: 'app-ride',
@@ -19,7 +20,7 @@ import { RideStatusPipe }                   from 'src/app/pipes/ride-status.pipe
     FormattNumberPipe,
     RideStatusPipe,
     IonIcon,
-    IonAvatar
+    RemoveLocationPipe
   ]
 })
 export class RideComponent {

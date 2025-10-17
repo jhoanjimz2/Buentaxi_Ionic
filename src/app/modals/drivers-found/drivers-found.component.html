@@ -6,7 +6,7 @@
   pagination="false"
   class="w-full h-full"
 >
-  <swiper-slide class="overflow-auto animate__animated animate__fadeInUp">
+  <swiper-slide class="overflow-y-auto h-full animate__animated animate__fadeInUp">
     <app-driver-card [driver]="driver" *ngFor="let driver of drivers" (action)="action($event, driver)"></app-driver-card>
   </swiper-slide>
   <swiper-slide class="overflow-auto">

@@ -45,9 +45,11 @@ export class CustomIconsServiceService {
       'buentaxi-terminos-condiciones':'assets/custom-icons/terminos_condiciones.svg',
       'buentaxi-arrow-right':'assets/custom-icons/arrow_right.svg',
 
-      'buentaxi-share':'assets/custom-icons/share.svg',
+      'buentaxi-shared':'assets/custom-icons/shared.svg',
       'buentaxi-like':'assets/custom-icons/like.svg',
+      'buentaxi-like-active':'assets/custom-icons/like-active.svg',
       'buentaxi-dislike':'assets/custom-icons/dislike.svg',
+      'buentaxi-dislike-active':'assets/custom-icons/dislike-active.svg',
 
       'buentaxi-france':'assets/custom-icons/france.svg',
       'buentaxi-spain':'assets/custom-icons/spain.svg',

@@ -12,9 +12,8 @@
   </button>
 </div>
 
-
 <div *ngIf="!quote">
-  <form (ngSubmit)="validRoute()" [formGroup]="form" autocomplete="off">
+  <form (ngSubmit)="validRoute()" [formGroup]="form" autocomplete="off" class="relative">
     <card>
       <card-body>
         <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem] mb-[1rem]"/>
@@ -24,10 +23,18 @@
               #inputOrigenAddress
               formControlName="origen"
               name="origen"
-              class="input-theme"
+              class="input-theme !pl-[3rem] !w-[calc(100%-5.5rem)] flex-none"
               placeholder="Origen"
+              autocomplete="off"
             />
-            <ion-icon (click)="setCurrentLocation('origen')" class="icon-button" name="buentaxi-origen"/>
+            <ion-icon class="icon-button !left-2" name="buentaxi-origen"/>
+            <button
+              type="button"
+              (click)="setCurrentLocation('origen')"
+              class="button-mi-location"
+            >
+              <ion-icon name="locate"></ion-icon>
+            </button>
           </div>
           <div class="flex flex-col items-start justify-center space-y-1 mx-2">
             <span *ngFor="let punto of [1,1,1,1]" class="punto"></span>
@@ -37,10 +44,11 @@
               #inputDestinoAddress
               formControlName="destino"
               name="destino"
-              class="input-theme"
+              class="input-theme !pl-[3rem]"
               placeholder="Destino"
+              autocomplete="off"
             />
-            <ion-icon (click)="setCurrentLocation('destino')" class="icon-button" name="buentaxi-destino"/>
+            <ion-icon class="icon-button !left-2" name="buentaxi-destino"/>
           </div>
         </div>
         <div class="w-full flex items-center gap-4">
@@ -53,7 +61,7 @@
           <label for="llamada" class="text-check">¿Servicio solicitado por llamada o App?</label>
         </div>
 
-        <button [disabled]="!form.valid" type="submit" class="button-theme mt-[1rem] !w-[22rem]">
+        <button [disabled]="!form.valid || !origenPlace || !destinoPlace" type="submit" class="button-theme mt-[1rem] !w-[22rem]">
           Cotizar
         </button>
       </card-body>
@@ -116,7 +124,6 @@
       </div>
 
       <div class="relative w-full mt-[2rem]" *ngIf="quote.recargos">
-
         <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoNocturno">
           <label class="text-subtitle">Recargo nocturno</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargoNocturno | formattNumber}}</label>
@@ -155,9 +162,7 @@
               ${{ tarifaMinima | formattNumber }} - ${{ (tarifaMinima + 500) | formattNumber }}
             </ng-container>
           </label>
-
         </div>
-
       </div>
 
       <div class="relative w-full mt-[2rem]">
@@ -179,5 +184,4 @@
       </button>
     </card-body>
   </card>
-
 </div>

@@ -29,7 +29,7 @@ export class EchoService {
     const pusher = (this.echo.connector.pusher as Pusher);
 
     pusher.connection.bind('message', (message: any) => {
-      console.log(message);
+      // console.log(message);
     });
   }
 

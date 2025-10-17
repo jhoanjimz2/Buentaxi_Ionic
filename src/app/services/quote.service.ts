@@ -1,8 +1,8 @@
-import { inject, Injectable }                            from '@angular/core';
-import { BehaviorSubject, map, Observable }              from 'rxjs';
-import { RequestCotizacion, ResponseCotizacion }         from '../interfaces/quote';
-import { HttpClient }                                    from '@angular/common/http';
-import { environment }                                   from 'src/environments/environment';
+import { inject, Injectable }                    from '@angular/core';
+import { BehaviorSubject, map, Observable }      from 'rxjs';
+import { RequestCotizacion, ResponseCotizacion } from '../interfaces/quote';
+import { HttpClient }                            from '@angular/common/http';
+import { environment }                           from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -31,23 +31,32 @@ export class QuoteService {
     });
   }
 
-  get response(): Observable<ResponseCotizacion| null> {
+  get response(): Observable<ResponseCotizacion | null> {
     return this.response$.asObservable();
   }
-  set response(data: Partial<ResponseCotizacion | null>) {
-    this.response$.next({ ...data } as ResponseCotizacion);
+  set response(data: ResponseCotizacion | null) {
+    if (data === null) {
+      this.response$.next(null);
+    } else {
+      this.response$.next({ ...data } as ResponseCotizacion);
+    }
   }
 
+  clearRequest() {
+    this.request$.next({} as RequestCotizacion);
+  }
 
   cotizarRuta(){
-    return this.http.post<ResponseCotizacion>(`${environment.api}/calculateTaximetro`, this.request$.value)
+    const requestValue = this.request$.value;
+
+    if (!requestValue.origen || !requestValue.destino ||
+        !requestValue.distanciaRecorrida || !requestValue.tiempo) {
+      throw new Error('Request incompleto o inválido');
+    }
+
+    return this.http.post<ResponseCotizacion>(`${environment.api}/calculateTaximetro`, requestValue)
     .pipe(map((data: ResponseCotizacion) => {
       return data;
     }));
   }
-
-
-
-
-
 }

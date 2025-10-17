@@ -45,9 +45,11 @@ export class ActiveService {
         this.linkages = data;
       });
   }
-  activate(linkage_id: string) {
+  activate(linkage_id: string, lat: number, lng: number) {
     return this.http.post(`${environment.api}/drivers/activate`, {
-      linkage_id
+      linkage_id,
+      lat,
+      lng
     }).pipe(
       map((data: any) => {
         return data;

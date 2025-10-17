@@ -1,6 +1,7 @@
 import { Component, Input }    from '@angular/core';
 import { ProfileDriver }       from 'src/app/interfaces/qualify';
-import { IonContent }          from "@ionic/angular/standalone";
+import { IonContent }          from '@ionic/angular/standalone';
+import { environment }         from 'src/environments/environment';
 import { DriverCardComponent } from '../driver-card/driver-card.component';
 
 @Component({
@@ -14,4 +15,5 @@ import { DriverCardComponent } from '../driver-card/driver-card.component';
 })
 export class ShareInfoComponent {
   @Input() driverSelect: ProfileDriver = {} as ProfileDriver;
+  img: string = environment.apiImg;
 }

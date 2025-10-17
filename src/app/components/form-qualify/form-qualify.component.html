@@ -10,11 +10,11 @@
         <label *ngIf="typeQualify == 'dislike'" class="w-full !m-0 title-card-menu">Calificar mal servicio</label>
       </div>
 
-      <ion-select placeholder="Comentario vehiculo" toggleIcon="caret-down-sharp" class="input-theme !border-[#8DD7F7] !border !border-solid" formControlName="vehicle" name="vehicle">
+      <ion-select mode="ios" placeholder="Comentario vehiculo" toggleIcon="caret-down-sharp" class="input-theme !border-[#8DD7F7] !border !border-solid" formControlName="vehicle" name="vehicle">
         <ion-icon slot="start" name="car-sport" aria-hidden="true"></ion-icon>
         <ion-select-option [value]="comment.id" *ngFor="let comment of commentsVehicle;">{{comment.comentario}}</ion-select-option>
       </ion-select>
-      <ion-select placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme !border-[#FFF25C] !border !border-solid" formControlName="driver" name="driver">
+      <ion-select mode="ios" placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme !border-[#FFF25C] !border !border-solid" formControlName="driver" name="driver">
         <ion-icon slot="start" name="person" aria-hidden="true"></ion-icon>
         <ion-select-option [value]="comment.id" *ngFor="let comment of commentsDriver;">{{comment.comentario}}</ion-select-option>
       </ion-select>

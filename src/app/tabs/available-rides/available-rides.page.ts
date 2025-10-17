@@ -1,17 +1,18 @@
-import { Component, inject, OnDestroy }                                                                                  from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule }                                                      from '@angular/forms';
-import { ModalController }                                                                                               from '@ionic/angular';
-import { Observable, Subscription }                                                                                      from 'rxjs';
-import { HeaderTabsComponent }                                                                                           from 'src/app/components/header-tabs/header-tabs.component';
-import { Ride }                                                                                                          from 'src/app/interfaces/rides/rides';
-import { StateDriver }                                                                                                   from 'src/app/interfaces/state-driver';
-import { SelectActiveDriverComponent }                                                                                   from 'src/app/modals/select-active-driver/select-active-driver.component';
-import { ActiveService }                                                                                                 from 'src/app/services/active.service';
-import { RidesService }                                                                                                  from 'src/app/services/rides.service';
-import { IonContent, IonToggle, IonRefresher, IonRefresherContent, IonInfiniteScroll, IonInfiniteScrollContent }         from '@ionic/angular/standalone';
-import { CommonModule }                                                                                                  from '@angular/common';
-import { RideComponent }                                                                                                 from 'src/app/components/ride/ride.component';
-import { RadarComponent }                                                                                                from 'src/app/components/radar/radar.component';
+import { Component, inject, OnDestroy }                                                                          from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule }                                              from '@angular/forms';
+import { ModalController }                                                                                       from '@ionic/angular';
+import { Observable, Subscription }                                                                              from 'rxjs';
+import { HeaderTabsComponent }                                                                                   from 'src/app/components/header-tabs/header-tabs.component';
+import { Ride }                                                                                                  from 'src/app/interfaces/rides/rides';
+import { StateDriver }                                                                                           from 'src/app/interfaces/state-driver';
+import { SelectActiveDriverComponent }                                                                           from 'src/app/modals/select-active-driver/select-active-driver.component';
+import { ActiveService }                                                                                         from 'src/app/services/active.service';
+import { RidesService }                                                                                          from 'src/app/services/rides.service';
+import { IonContent, IonToggle, IonRefresher, IonRefresherContent, IonInfiniteScroll, IonInfiniteScrollContent } from '@ionic/angular/standalone';
+import { CommonModule }                                                                                          from '@angular/common';
+import { RideComponent }                                                                                         from 'src/app/components/ride/ride.component';
+import { RadarComponent }                                                                                        from 'src/app/components/radar/radar.component';
+import { EchoService }                                                                                           from 'src/app/services/echo.service';
 
 @Component({
   selector: 'app-available-rides',
@@ -36,6 +37,7 @@ export class AvailableRidesPage implements OnDestroy {
   private fb = inject(FormBuilder);
   private modalCtrl = inject(ModalController);
   private ridesService = inject(RidesService);
+  private echoService = inject(EchoService)
 
   toggle: FormGroup = this.fb.group({
     toggle: new FormControl(true)
@@ -66,6 +68,8 @@ export class AvailableRidesPage implements OnDestroy {
       this.lastDriverState = this.activeDriver;
     });
     this.autoSubscribe(this.ridesService.rides, v => this.rides = v);
+
+    this.setupWebSocketListener();
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);
@@ -74,6 +78,15 @@ export class AvailableRidesPage implements OnDestroy {
   ngOnDestroy(): void {
     this.subscriptions.forEach(s => s.unsubscribe());
     this.messageSub?.unsubscribe();
+    this.echoService.disconnect();
+  }
+
+
+  private setupWebSocketListener() {
+    this.echoService.listen('rides', 'RidesStatusChanged', (data) => {
+      console.log('escuchando evento RidesStatusChanged')
+      this.ridesService.resetRides();
+    });
   }
 
   onToggleChange(event: any) {

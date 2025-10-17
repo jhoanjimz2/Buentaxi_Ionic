@@ -94,12 +94,15 @@ export class FormQualifyComponent implements OnDestroy, AfterViewInit {
     })
     this.setDataLocal();
     this.qualifyService.createQualification().subscribe(response => {
+      this.driverSelect.GoodComment = 1;
+      this.driverSelect.positivos += 1;
       if (this.recommend) {
         this.qualifyService.createRecommend().subscribe( response => {
-          this.modalCtrl.dismiss();
+          this.driverSelect.tiene_recomendacion = true;
+          this._back()
         });
       } else {
-        this.modalCtrl.dismiss();
+        this._back()
       }
     });
   }

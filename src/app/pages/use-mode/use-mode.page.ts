@@ -2,7 +2,7 @@ import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, V
 import { CommonModule }                                                                    from '@angular/common';
 import { IonContent, IonIcon }                                                             from '@ionic/angular/standalone';
 import { CardBodyComponent, CardComponent, ItemCardMenuComponent }                         from 'src/app/components/card/card.component';
-// import { ComingSoonComponent }                                                     from 'src/app/tabs/coming-soon/coming-soon.component';
+import { ComingSoonComponent }                                                             from 'src/app/tabs/coming-soon/coming-soon.component';
 import { Observable, Subscription }                                                        from 'rxjs';
 import { ProfileUser }                                                                     from 'src/app/interfaces/driver';
 import { Router }                                                                          from '@angular/router';
@@ -22,7 +22,7 @@ import { StateDriver }                                                          
     CommonModule,
     CardComponent,
     CardBodyComponent,
-    // ComingSoonComponent,
+    ComingSoonComponent,
     IonIcon,
     ItemCardMenuComponent
   ],

@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  liveUpdatesChannel: 'staging',
   api: 'https://apiqa.sictaxi.gov.co/api',
   apiImg: 'https://api.sictaxi.gov.co/imagenes/conductores/',
   tarifa_minima: 8000,
@@ -7,12 +8,10 @@ export const environment = {
     default: 'es',
     list: ['es', 'en', 'fr'],
   },
-
-  // Laravel Reverb / Echo WebSocket settings
   echo: {
-    key: '3200fcbc729ef91e8c1ab8d43df2eb57', // REVERB_APP_KEY
-    wsHost: '127.0.0.1',                     // REVERB_HOST
-    wsPort: 8080,                            // REVERB_PORT
+    key: '3200fcbc729ef91e8c1ab8d43df2eb57',
+    wsHost: '127.0.0.1',
+    wsPort: 8080,
     wssPort: 8080,
     forceTLS: false,
     disableStats: true,

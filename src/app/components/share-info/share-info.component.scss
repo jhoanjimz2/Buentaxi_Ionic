@@ -1,0 +1,7 @@
+#imgShared {
+  img[src$=".svg"] {
+    // Forzar renderizado de SVGs
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}

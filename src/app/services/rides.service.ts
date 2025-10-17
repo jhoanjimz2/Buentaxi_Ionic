@@ -1,16 +1,21 @@
-import { inject, Injectable }                        from '@angular/core';
-import { ReqUpdateRide, RespAllRides, Ride }         from '../interfaces/rides/rides';
-import { BehaviorSubject, Observable, tap }          from 'rxjs';
-import { environment }                               from 'src/environments/environment';
-import { HttpClient }                                from '@angular/common/http';
-
+import { inject, Injectable }                from '@angular/core';
+import { ReqUpdateRide, RespAllRides, Ride } from '../interfaces/rides/rides';
+import { BehaviorSubject, Observable, tap }  from 'rxjs';
+import { environment }                       from 'src/environments/environment';
+import { HttpClient }                        from '@angular/common/http';
+import { Geolocation }                       from '@capacitor/geolocation';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RidesService {
-  private http = inject(HttpClient);
+  private optionsPosition = {
+    enableHighAccuracy: true,
+    timeout: 5000,
+    maximumAge: 0,
+  };
 
+  private http = inject(HttpClient);
   private rides$ = new BehaviorSubject<Ride[]>([]);
   private currentPage = 1;
   private lastPage = 1;
@@ -22,8 +27,12 @@ export class RidesService {
     this.rides$.next(data);
   }
 
-  getRides(page: number = 1, append: boolean = false): void {
-    this.http.get<RespAllRides>(`${environment.api}/rides?page=${page}`)
+  async getRides(page: number = 1, append: boolean = false) {
+    const coords = await this.getCurrentCoordinates()
+
+    if (!coords) return;
+
+    this.http.get<RespAllRides>(`${environment.api}/rides?page=${page}?lat=${coords.lat}?lng=${coords.lng}`, {})
       .pipe(
         tap((response: RespAllRides) => {
           this.currentPage = response.data.current_page;
@@ -69,5 +78,18 @@ export class RidesService {
   updateRide(id: string, reqUpdateRide: ReqUpdateRide): Observable<any> {
     return this.http.patch(`${environment.api}/rides/${id}/status`, reqUpdateRide);
   }
+
+  async getCurrentCoordinates(): Promise<{ lat: number; lng: number } | null> {
+    try {
+      const position = await Geolocation.getCurrentPosition(this.optionsPosition);
+      return {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
 }
 

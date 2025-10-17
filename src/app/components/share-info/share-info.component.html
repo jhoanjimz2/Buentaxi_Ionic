@@ -1,22 +1,26 @@
 <ion-content>
 
-  <div id="imgShared" class="bg-[#F2F2F2] py-[3rem] h-full flex flex-col gap-[3rem] justify-center items-center text-center">
-
+  <div id="imgShared" class="bg-[#F2F2F2] py-[3rem] h-full flex flex-col gap-[1rem] justify-center items-center text-center">
     <label class="text-title drop-shadow-md">Servicio prestado por:</label>
     <div class="w-full flex flex-row gap-[1rem] justify-center items-center">
-      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/buentaxi.svg" />
+      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/buentaxi.png" />
     </div>
     <label class="text-title drop-shadow-md">Voy en este vehiculo:</label>
-    <app-driver-card [buttons]="false" [driver]="driverSelect">
-    </app-driver-card>
+
+    <app-driver-card
+      [driver]="driverSelect"
+      [buttons]="false"
+    ></app-driver-card>
+
+
     <label class="text-title drop-shadow-md">Disponible en:</label>
     <div class="w-full flex flex-row gap-[1rem] justify-center items-center">
-      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/playstore.svg" />
-      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/appstore.svg" />
+      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/playstore.png" />
+      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/appstore.png" />
     </div>
     <label class="text-title drop-shadow-md">Creado por:</label>
     <div class="w-full flex flex-row gap-[1rem] justify-center items-center">
-      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/innlab.svg" />
+      <img class="h-[4rem] w-auto rounded-[1rem] drop-shadow-md" src="assets/logos/innlab.png" />
     </div>
 
   </div>

@@ -299,7 +299,7 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
       await this.modalCtrl.dismiss();
       topModal = await this.modalCtrl.getTop();
     }
-    if (qualify) this.openModalQualifyRide();
+    // if (qualify) this.openModalQualifyRide();
     this.directionsRenderer.set('directions', null);
   }
 

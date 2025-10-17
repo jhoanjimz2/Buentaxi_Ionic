@@ -74,39 +74,39 @@ export class RideAceptedAlertsComponent {
   async accept() {
     this.spinner.show();
     try {
-      // let isValid = true;
+      let isValid = true;
 
-      // if (this.type_alert === StatusRide.ARRIVED) {
-      //   const origin = {
-      //     lat: parseFloat(this.ride.origin_lat as any),
-      //     lng: parseFloat(this.ride.origin_long as any),
-      //   };
-      //   isValid = await this.locationService.isNear(origin, 50);
-      //   if (!isValid) {
-      //     this.toastr.warning(
-      //       'Debes estar más cerca del punto de recogida para marcar que llegaste al lugar'
-      //     );
-      //     return;
-      //   }
-      // }
+      if (this.type_alert === StatusRide.ARRIVED) {
+        const origin = {
+          lat: parseFloat(this.ride.origin_lat as any),
+          lng: parseFloat(this.ride.origin_long as any),
+        };
+        isValid = await this.locationService.isNear(origin, 50);
+        if (!isValid) {
+          this.toastr.warning(
+            'Debes estar más cerca del punto de recogida para marcar que llegaste al lugar'
+          );
+          return;
+        }
+      }
 
-      // if (this.type_alert === StatusRide.COMPLETED) {
-      //   const destination = {
-      //     lat: parseFloat(this.ride.destination_lat as any),
-      //     lng: parseFloat(this.ride.destination_long as any),
-      //   };
-      //   isValid = await this.locationService.isNear(destination, 50);
-      //   if (!isValid) {
-      //     this.toastr.warning(
-      //       'Debes estar más cerca del destino para finalizar el viaje'
-      //     );
-      //     return;
-      //   }
-      // }
+      if (this.type_alert === StatusRide.COMPLETED) {
+        const destination = {
+          lat: parseFloat(this.ride.destination_lat as any),
+          lng: parseFloat(this.ride.destination_long as any),
+        };
+        isValid = await this.locationService.isNear(destination, 50);
+        if (!isValid) {
+          this.toastr.warning(
+            'Debes estar más cerca del destino para finalizar el viaje'
+          );
+          return;
+        }
+      }
 
-      // if (this.type_alert === StatusRide.ABANDONED) {
-      //   isValid = true;
-      // }
+      if (this.type_alert === StatusRide.ABANDONED) {
+        isValid = true;
+      }
 
       const ride = { ...this.ride, status: this.type_alert };
       this.rideInCourseService.setRideInCourse(ride, false);

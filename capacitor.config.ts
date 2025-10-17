@@ -11,7 +11,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 2000,
+      launchShowDuration: 3000,
       launchAutoHide: true,
       launchFadeOutDuration: 500,
       backgroundColor: "#ffffff",
@@ -19,8 +19,29 @@ const config: CapacitorConfig = {
       androidScaleType: "CENTER_CROP",
       splashFullScreen: true,
       splashImmersive: true,
+    },
+    StatusBar: {
+      backgroundColor: "#ffffff",
+      style: "DARK",
+      overlaysWebView: false
+    },
+    LiveUpdates: {
+      appId: 'edbdb991',
+      channel: 'Production',
+      autoUpdateMethod: 'none',
+      maxVersions: 3
     }
   },
+  ios: {
+    contentInset: 'automatic',
+    preferredContentMode: 'mobile',
+    allowsLinkPreview: false
+  },
+  android: {
+    allowMixedContent: true,
+    captureInput: true,
+    webContentsDebuggingEnabled: false
+  }
 };
 
 export default config;

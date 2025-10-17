@@ -62,7 +62,9 @@ export class VerifyDocumentComponent {
 
   verifyFace() {
     this.authService.verifyFaceDocument(this.data).subscribe({
-      next: (response) => console.log(response)
+      next: (response) => {
+        // console.log(response)
+      }
     })
     // this.changePhone();
   }

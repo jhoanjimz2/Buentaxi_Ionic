@@ -1,13 +1,14 @@
-import { CommonModule }                                     from '@angular/common';
-import { Component, inject, Input }                         from '@angular/core';
-import { FormsModule }                                      from '@angular/forms';
-import { ModalController }                                  from '@ionic/angular';
-import { Observable, Subscription, switchMap, tap }         from 'rxjs';
-import { ProfileUser }                                      from 'src/app/interfaces/driver';
-import { Linkages }                                         from 'src/app/interfaces/linkages';
-import { StateDriver }                                      from 'src/app/interfaces/state-driver';
-import { ActiveService }                                    from 'src/app/services/active.service';
-import { ProfileService }                                   from 'src/app/services/profile.service';
+import { CommonModule }                             from '@angular/common';
+import { Component, inject, Input }                 from '@angular/core';
+import { FormsModule }                              from '@angular/forms';
+import { ModalController }                          from '@ionic/angular';
+import { Observable, Subscription, switchMap, tap } from 'rxjs';
+import { ProfileUser }                              from 'src/app/interfaces/driver';
+import { Linkages }                                 from 'src/app/interfaces/linkages';
+import { StateDriver }                              from 'src/app/interfaces/state-driver';
+import { ActiveService }                            from 'src/app/services/active.service';
+import { LocationService }                          from 'src/app/services/location.service';
+import { ProfileService }                           from 'src/app/services/profile.service';
 
 @Component({
   selector: 'app-select-active-driver',
@@ -24,6 +25,7 @@ export class SelectActiveDriverComponent {
   private modalCtrl = inject(ModalController);
   private activeService = inject(ActiveService);
   private profileService = inject(ProfileService);
+  private locationService = inject(LocationService);
 
   subscriptions: Subscription[] = [];
   profile: ProfileUser | null = null
@@ -46,9 +48,14 @@ export class SelectActiveDriverComponent {
     this.subscriptions.forEach(s => s.unsubscribe());
   }
 
-  activar() {
+  async activar() {
     if (!this.linkage) return;
-    this.activeService.activate(this.linkage).pipe(
+
+    const coords = await this.locationService.getCurrentCoordinates()
+
+    if (!coords) return;
+
+    this.activeService.activate(this.linkage, coords.lat, coords.lng).pipe(
       tap(() => {
         this.modalCtrl.dismiss();
         this.activeService.setActiveDriver(StateDriver.ACTIVE);

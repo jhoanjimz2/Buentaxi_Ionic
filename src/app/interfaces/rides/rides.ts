@@ -4,6 +4,10 @@ export interface ReqUpdateRide {
   status: StatusRide;
   activation_id: string;
 }
+export interface ReqSendMessage {
+  status: StatusRide;
+  message: string;
+}
 
 export interface RespGetRide {
   status?:  string;

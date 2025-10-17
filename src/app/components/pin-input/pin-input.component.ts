@@ -1,3 +1,4 @@
+import { CommonModule }                    from '@angular/common';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule }                     from '@angular/forms';
 import { OnlyNumbersDirective }            from 'src/app/directives/only-numbers.directive';
@@ -8,7 +9,8 @@ import { OnlyNumbersDirective }            from 'src/app/directives/only-numbers
   styleUrls: ['./pin-input.component.scss'],
   imports: [
     FormsModule,
-    OnlyNumbersDirective
+    OnlyNumbersDirective,
+    CommonModule
   ]
 })
 export class PinInputComponent {

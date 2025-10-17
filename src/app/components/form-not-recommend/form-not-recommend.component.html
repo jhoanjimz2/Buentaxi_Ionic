@@ -8,7 +8,7 @@
         <label class="w-full !m-0 title-card-menu">Dejar de recomendar</label>
       </div>
 
-      <ion-select placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme" formControlName="driver" name="driver">
+      <ion-select mode="ios" placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme" formControlName="driver" name="driver">
         <ion-select-option [value]="comment.id" *ngFor="let comment of commentsDriver;">{{comment.comentario}}</ion-select-option>
       </ion-select>
 

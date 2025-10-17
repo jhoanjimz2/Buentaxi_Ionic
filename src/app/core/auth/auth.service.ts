@@ -101,7 +101,6 @@ export class AuthService {
     formData.append('identity_number', verifyFaceDocument.identity_number);
     formData.append('document_image', verifyFaceDocument.document_image);
     formData.append('selfie_image', verifyFaceDocument.selfie_image);
-    console.log(formData)
     return this.http.post(`${environment.api}/auth/face/verify`, formData).pipe(
       map((data: any) => data)
     );

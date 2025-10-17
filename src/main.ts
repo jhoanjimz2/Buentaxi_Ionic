@@ -18,45 +18,37 @@ import { TranslateHttpLoader }                                                  
 import { ModalController }                                                          from '@ionic/angular';
 import { addIcons }                                                                 from 'ionicons';
 import * as allIcons                                                                from 'ionicons/icons';
+import { LiveUpdatesService }                                                       from './app/services/live-updates.service';
 
 addIcons(allIcons);
 
-// Registrar locale español
 registerLocaleData(localeEs, 'es');
 
-// Factory para TranslateHttpLoader
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
 bootstrapApplication(AppComponent, {
   providers: [
-    // Ionic configuration
-    provideIonicAngular(),
+    provideIonicAngular({
+      mode: 'ios',
+    }),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-
-    // Router configuration
     provideRouter(routes),
-
-    // HTTP Client with interceptors
     provideHttpClient(withInterceptorsFromDi()),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: CustomHttpInterceptor,
       multi: true
     },
-
-    // Animations
     provideAnimations(),
-
-    // Toastr configuration
     provideToastr({
-      timeOut: 2000,
+      timeOut: 3000,
       preventDuplicates: true,
-      positionClass: 'toast-bottom-center'
+      positionClass: 'toast-bottom-center',
+      closeButton: true,
+      progressBar: true
     }),
-
-    // Import providers from modules that need .forRoot()
     importProvidersFrom(
       NgxSpinnerModule.forRoot({
         type: 'ball-scale-multiple'
@@ -67,13 +59,12 @@ bootstrapApplication(AppComponent, {
           useFactory: HttpLoaderFactory,
           deps: [HttpClient],
         },
+        defaultLanguage: 'es'
       })
     ),
 
-    // Other services
     SocialSharing,
-
-    // Ionic services específicos
+    LiveUpdatesService,
     ModalController
   ]
-});
+})
