@@ -39,8 +39,8 @@ export interface Data {
 
 export interface Ride {
   id?:                             string;
-  origin?:                         null;
-  destination?:                    null;
+  origin?:                         any;
+  destination?:                    any;
   origin_lat?:                     string;
   origin_long?:                    string;
   destination_lat?:                string;
@@ -51,12 +51,12 @@ export interface Ride {
   description_destination?:        string;
   recommended_base?:               number;
   recommended_max?:                number;
-  proposed_origin_addresses?:      null;
-  proposed_destination_addresses?: null;
-  driver_feedback?:                null;
+  proposed_origin_addresses?:      any;
+  proposed_destination_addresses?: any;
+  driver_feedback?:                any;
   origin_address?:                 string;
   destination_address?:            string;
-  payment_type?:                   null;
+  payment_type?:                   any;
   passenger_price?:                number;
   created_at?:                     Date;
   activation_id?:                  string;

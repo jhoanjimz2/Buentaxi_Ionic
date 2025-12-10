@@ -1,0 +1,187 @@
+// Header original
+.section-header-menu {
+  height: auto;
+  min-height: 7rem;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 2rem 1rem 2rem;
+  gap: 1rem;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.title-badge-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: black;
+  margin: 0;
+}
+
+ion-badge {
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: 1.2rem;
+}
+
+// Botones de acción mejorados
+.header-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.6rem;
+  border: none;
+  border-radius: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 2.2rem;
+  }
+
+  span {
+    font-size: 1rem;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.read-btn {
+  background: #FFF25C;
+  color: black;
+
+  &:not(:disabled):hover {
+    background: #FFF25C;
+  }
+
+  &:not(:disabled):active {
+    background: #FFF25C;
+  }
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+
+  &:hover {
+    background: #dc2626;
+  }
+
+  &:active {
+    background: #b91c1c;
+  }
+}
+
+// Content
+ion-content {
+  --background: #EFEFEF;
+  position: relative;
+}
+
+.top-position {
+  width: 100%;
+  position: fixed;
+  top: 7rem;
+  left: 0;
+  z-index: 9999;
+}
+
+.bottom-position {
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+// Notificaciones
+.notifications-container {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.notification-wrapper {
+  position: relative;
+  transition: transform 0.2s ease;
+
+  &.unread {
+    app-new-ride-notification {
+      ion-card {
+        border-left: 0.4rem solid #3b82f6;
+      }
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.notification-indicator {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 1rem;
+  height: 1rem;
+  background: #3b82f6;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.3rem rgba(59, 130, 246, 0.2);
+}
+
+// Estado vacío
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6.4rem 3.2rem;
+  height: 100%;
+
+  ion-icon {
+    font-size: 8rem;
+    color: #d1d5db;
+    margin-bottom: 1.6rem;
+  }
+
+  p {
+    color: #9ca3af;
+    font-size: 1.6rem;
+    margin: 0;
+  }
+}

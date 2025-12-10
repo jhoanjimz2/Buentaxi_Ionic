@@ -1,0 +1,96 @@
+ion-button {
+  --background: transparent;
+  --background-activated: transparent;
+}
+
+// Estilos para el botón de notificaciones
+.notification-button-wrapper {
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 3.6rem;
+  ion-button {
+    --padding-start: .8rem;
+    --padding-end: .8rem;
+  }
+}
+
+// Badge de notificaciones
+.notification-badge {
+  position: absolute;
+  top: -.8rem;
+  right: -.8rem;
+  background: #ef4444; // color rojo (danger)
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 .5rem;
+  box-shadow: 0 .2rem .4rem rgba(0, 0, 0, 0.2);
+  z-index: 10;
+
+  // Borde blanco para que resalte sobre el ícono
+  border: .2rem solid white;
+
+  // Evitar que el texto se rompa
+  white-space: nowrap;
+  line-height: 1;
+}
+
+// Animación de pulso para llamar la atención
+.notification-badge.pulse {
+  animation: badge-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+// Asegurar que el contenedor relativo funcione
+.relative {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Ajustes opcionales para el ícono de la campana
+ion-icon[name="buentaxi-bell"] {
+  flex-shrink: 0;
+}
+
+// Hover effect opcional para el botón
+.notification-button-wrapper:hover {
+  .notification-badge {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+  }
+}
+
+// Variante con fondo de tu tema (opcional)
+// Si quieres usar los colores de Ionic
+.notification-badge {
+  // Puedes cambiar el color usando variables de Ionic
+  // background: var(--ion-color-danger);
+
+  // O usar tu color personalizado
+  background: #ef4444;
+
+  // Para números grandes (más de 99)
+  &:has-text("99+") {
+    font-size: .9rem;
+    min-width: 2.4rem;
+    padding: 0 .4rem;
+  }
+}

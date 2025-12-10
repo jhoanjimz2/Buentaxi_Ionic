@@ -1,18 +1,19 @@
-import { Component, inject, Input }         from '@angular/core';
-import { Router }                           from '@angular/router';
-import { AlertController, ModalController } from '@ionic/angular';
-import { SeatDataProfileComponent }         from 'src/app/modals/seat-data-profile/seat-data-profile.component';
-import { ProfileDataUserService }           from 'src/app/services/profile-data-user.service';
-import { AuthService }                      from '../../core/auth/auth.service';
-import { StateDriver }                      from 'src/app/interfaces/state-driver';
-import { ActiveService }                    from 'src/app/services/active.service';
-import { Observable, Subscription }         from 'rxjs';
-import { ProfileDriverComponent }           from 'src/app/modals/profile-driver/profile-driver.component';
-import { UserDriver }                       from 'src/app/interfaces/auth/login_driver';
-import { ProfileService }                   from 'src/app/services/profile.service';
-import { ProfileUser }                      from 'src/app/interfaces/driver';
-import { IonHeader, IonIcon, IonAvatar }    from '@ionic/angular/standalone';
-import { CommonModule }                     from '@angular/common';
+import { Component, inject, Input }                                from '@angular/core';
+import { Router }                                                  from '@angular/router';
+import { AlertController, ModalController }                        from '@ionic/angular';
+import { SeatDataProfileComponent }                                from 'src/app/modals/seat-data-profile/seat-data-profile.component';
+import { ProfileDataUserService }                                  from 'src/app/services/profile-data-user.service';
+import { AuthService }                                             from '../../core/auth/auth.service';
+import { StateDriver }                                             from 'src/app/interfaces/state-driver';
+import { ActiveService }                                           from 'src/app/services/active.service';
+import { Observable, Subscription }                                from 'rxjs';
+import { ProfileDriverComponent }                                  from 'src/app/modals/profile-driver/profile-driver.component';
+import { UserDriver }                                              from 'src/app/interfaces/auth/login_driver';
+import { ProfileService }                                          from 'src/app/services/profile.service';
+import { ProfileUser }                                             from 'src/app/interfaces/driver';
+import { IonHeader, IonIcon, IonAvatar, IonMenuToggle, IonButton } from '@ionic/angular/standalone';
+import { CommonModule }                                            from '@angular/common';
+import { RideNotificationService }                                 from 'src/app/services/ride-notification.service';
 
 @Component({
   selector: 'app-header-tabs',
@@ -22,7 +23,9 @@ import { CommonModule }                     from '@angular/common';
     IonHeader,
     IonIcon,
     IonAvatar,
-    CommonModule
+    CommonModule,
+    IonMenuToggle,
+    IonButton
   ]
 })
 export class HeaderTabsComponent {
@@ -36,12 +39,16 @@ export class HeaderTabsComponent {
   private authService = inject(AuthService);
   private activeService = inject(ActiveService);
   private profileService = inject(ProfileService);
+  private rideNotificationService = inject(RideNotificationService);
 
   image: string | null = null;
   name: string | null = null;
 
   subscriptions: Subscription[] = [];
   profile: ProfileUser | null = null
+  valideActiveDriver = StateDriver;
+  activeDriver: StateDriver = StateDriver.INACTIVE;
+  unreadCount: number = 0;
 
   constructor() {
     this.autoSubscribe(this.profileDataUserService.profileData$, v => {
@@ -51,6 +58,8 @@ export class HeaderTabsComponent {
       }
     });
     this.autoSubscribe(this.profileService.profile, v => this.profile = v);
+    this.autoSubscribe(this.activeService.getActiveDriver(), v => this.activeDriver = v);
+    this.autoSubscribe(this.rideNotificationService.unreadCount$, v => this.unreadCount = v);
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);
@@ -140,5 +149,4 @@ export class HeaderTabsComponent {
 
     await alert.present();
   }
-
 }

@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy }                                                                          from '@angular/core';
+import { Component, inject, OnDestroy, ViewChildren, QueryList, AfterViewInit }                                  from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule }                                              from '@angular/forms';
 import { ModalController }                                                                                       from '@ionic/angular';
 import { Observable, Subscription }                                                                              from 'rxjs';
@@ -8,11 +8,13 @@ import { StateDriver }                                                          
 import { SelectActiveDriverComponent }                                                                           from 'src/app/modals/select-active-driver/select-active-driver.component';
 import { ActiveService }                                                                                         from 'src/app/services/active.service';
 import { RidesService }                                                                                          from 'src/app/services/rides.service';
+import { RideFocusService }                                                                                      from 'src/app/services/ride-focus.service';
 import { IonContent, IonToggle, IonRefresher, IonRefresherContent, IonInfiniteScroll, IonInfiniteScrollContent } from '@ionic/angular/standalone';
 import { CommonModule }                                                                                          from '@angular/common';
 import { RideComponent }                                                                                         from 'src/app/components/ride/ride.component';
 import { RadarComponent }                                                                                        from 'src/app/components/radar/radar.component';
 import { EchoService }                                                                                           from 'src/app/services/echo.service';
+import { RideNotificationService }                                                                               from 'src/app/services/ride-notification.service';
 
 @Component({
   selector: 'app-available-rides',
@@ -32,12 +34,15 @@ import { EchoService }                                                          
     RadarComponent
   ]
 })
-export class AvailableRidesPage implements OnDestroy {
+export class AvailableRidesPage implements OnDestroy, AfterViewInit {
   private activeService = inject(ActiveService);
   private fb = inject(FormBuilder);
   private modalCtrl = inject(ModalController);
   private ridesService = inject(RidesService);
-  private echoService = inject(EchoService)
+  private rideNotificationService = inject(RideNotificationService);
+  private rideFocusService = inject(RideFocusService);
+
+  @ViewChildren(RideComponent) rideComponents!: QueryList<RideComponent>;
 
   toggle: FormGroup = this.fb.group({
     toggle: new FormControl(true)
@@ -48,6 +53,7 @@ export class AvailableRidesPage implements OnDestroy {
   subscriptions: Subscription[] = [];
   activeDriver: StateDriver = StateDriver.INACTIVE;
   rides: Ride[] = [];
+  focusedRideId: string | number | null = null;
 
   constructor() {
     this.autoSubscribe(this.activeService.getActiveDriver(), v => {
@@ -67,46 +73,79 @@ export class AvailableRidesPage implements OnDestroy {
 
       this.lastDriverState = this.activeDriver;
     });
-    this.autoSubscribe(this.ridesService.rides, v => this.rides = v);
 
-    this.setupWebSocketListener();
+    this.autoSubscribe(this.ridesService.rides, v => {
+      this.rides = v;
+      if (v.length) {
+        if (this.focusedRideId) {
+          setTimeout(() => this.scrollToRide(this.focusedRideId!), 100);
+        }
+      }
+    });
+
+    this.autoSubscribe(this.rideFocusService.focusRideId$, rideId => {
+      if (rideId) {
+        this.focusedRideId = rideId;
+        this.scrollToRide(rideId);
+      }
+    });
   }
+
+  ngAfterViewInit() {
+    // Observar cambios en los componentes de ride
+    this.rideComponents.changes.subscribe(() => {
+      if (this.focusedRideId) {
+        setTimeout(() => this.scrollToRide(this.focusedRideId!), 100);
+      }
+    });
+  }
+
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);
     this.subscriptions.push(sub);
   }
+
   ngOnDestroy(): void {
     this.subscriptions.forEach(s => s.unsubscribe());
     this.messageSub?.unsubscribe();
-    this.echoService.disconnect();
   }
 
+  private scrollToRide(rideId: string | number): void {
+    // Buscar el elemento en el DOM
+    const rideElement = document.querySelector(`[data-ride-id="${rideId}"]`);
 
-  private setupWebSocketListener() {
-    this.echoService.listen('rides', 'RidesStatusChanged', (data) => {
-      console.log('escuchando evento RidesStatusChanged')
-      this.ridesService.resetRides();
-    });
+    if (rideElement) {
+      // Hacer scroll suave
+      rideElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+      // Agregar efecto visual temporal
+      rideElement.classList.add('ride-focused');
+      setTimeout(() => {
+        rideElement.classList.remove('ride-focused');
+        this.focusedRideId = null;
+      }, 2000);
+    }
   }
 
   onToggleChange(event: any) {
     const isActive = this.activeDriver !== StateDriver.INACTIVE && this.activeDriver !== StateDriver.NOTGEOLOCATION;
 
     if (isActive && !event.detail.checked) {
-      // No permitir apagar si está activo → reabrir modal de desactivar
       this.openModalSelectVehicleDesactive();
       this.toggle.controls['toggle'].setValue(true, { emitEvent: false });
     }
 
     if (!isActive && event.detail.checked) {
-      // No permitir encender si está inactivo → abrir modal de activar
       this.openModalSelectVehicleActive();
       this.toggle.controls['toggle'].setValue(false, { emitEvent: false });
     }
   }
 
   refresh(event: any) {
-    this.ridesService.resetRides(); // recarga desde la página 1
+    this.ridesService.resetRides();
     setTimeout(() => {
       event.target.complete();
     }, 600);

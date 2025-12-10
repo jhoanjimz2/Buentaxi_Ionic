@@ -28,7 +28,7 @@ export class RideInCourseService {
     );
   }
   getRide(idRide: string) {
-    return this.http.get<RespGetRide>(`${environment.api}/rides/${idRide}`)
+    return this.http.get<RespGetRide>(`${environment.apiNew}/rides/${idRide}`)
       .pipe(
         map((response: RespGetRide) => response.data)
       )

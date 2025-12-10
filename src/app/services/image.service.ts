@@ -14,7 +14,7 @@ export class ImageService {
     const formData = new FormData();
     formData.append('image', requestUploadImage.image);
     formData.append('path', requestUploadImage.path);
-    return this.http.post<ResponseUploadImage>(`${environment.api}/upload-image`, formData).pipe(
+    return this.http.post<ResponseUploadImage>(`${environment.apiNew}/upload-image`, formData).pipe(
       map((data: ResponseUploadImage) => data)
     );
   }

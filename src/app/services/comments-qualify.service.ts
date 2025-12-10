@@ -45,7 +45,7 @@ export class CommentsQualifyService {
 
 
   getCommentsBadVehicle() {
-    this.http.get<CommentQualify[]>(`${environment.api}/getCommentsByType`, {
+    this.http.get<CommentQualify[]>(`${environment.apiOld}/getCommentsByType`, {
       headers: new HttpHeaders({'X-Auto-Params': 'true','X-Type': 'VEHICULO','X-Negative': '1'})
     }).subscribe({
       next: (data) => this.commentsBadVehicle$.next(data)
@@ -53,7 +53,7 @@ export class CommentsQualifyService {
   }
 
   getCommentsBadDriver() {
-    this.http.get<CommentQualify[]>(`${environment.api}/getCommentsByType`, {
+    this.http.get<CommentQualify[]>(`${environment.apiOld}/getCommentsByType`, {
       headers: new HttpHeaders({ 'X-Auto-Params': 'true','X-Type': 'CONDUCTOR','X-Negative': '1'})
     }).subscribe({
       next: (data) => this.commentsBadDriver$.next(data)
@@ -61,7 +61,7 @@ export class CommentsQualifyService {
   }
 
   getCommentsGoodVehicle() {
-    this.http.get<CommentQualify[]>(`${environment.api}/getCommentsByType`, {
+    this.http.get<CommentQualify[]>(`${environment.apiOld}/getCommentsByType`, {
       headers: new HttpHeaders({'X-Auto-Params': 'true','X-Type': 'VEHICULO','X-Negative': '0'})
     }).subscribe({
       next: (data) => this.commentsGoodVehicle$.next(data)
@@ -69,7 +69,7 @@ export class CommentsQualifyService {
   }
 
   getCommentsGoodDriver() {
-    this.http.get<CommentQualify[]>(`${environment.api}/getCommentsByType`, {
+    this.http.get<CommentQualify[]>(`${environment.apiOld}/getCommentsByType`, {
       headers: new HttpHeaders({'X-Auto-Params': 'true','X-Type': 'CONDUCTOR','X-Negative': '0'})
     }).subscribe({
       next: (data) => this.commentsGoodDriver$.next(data)

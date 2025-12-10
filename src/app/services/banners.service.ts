@@ -20,7 +20,7 @@ export class BannersService {
   }
 
   getBanners() {
-    return this.http.get<RespBanners>(`${environment.api}/banners`).subscribe({
+    return this.http.get<RespBanners>(`${environment.apiNew}/banners`).subscribe({
       next: (response) => {
         this.banners = response.data || []
       }

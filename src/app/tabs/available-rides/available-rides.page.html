@@ -48,7 +48,9 @@
     </form>
 
     <ng-container *ngIf="rides.length; else emptyState">
-      <app-ride *ngFor="let ride of rides" [ride]="ride"></app-ride>
+      <div *ngFor="let ride of rides" [attr.data-ride-id]="ride.id">
+        <app-ride [ride]="ride"></app-ride>
+      </div>
 
       <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
         <ion-infinite-scroll-content
@@ -58,12 +60,9 @@
       </ion-infinite-scroll>
     </ng-container>
 
-
-
     <ng-template #emptyState>
       <app-radar></app-radar>
     </ng-template>
-
 
   </ng-container>
 </ion-content>

@@ -62,7 +62,7 @@ export class QualifyService {
   }
 
   getDriversByPlate(myDevice: MyDevice){
-    return this.http.post<ProfileDriver[]>(`${environment.api}/searchVehicleByDriverPlate`, myDevice)
+    return this.http.post<ProfileDriver[]>(`${environment.apiOld}/searchVehicleByDriverPlate`, myDevice)
     .pipe(map((data:ProfileDriver[]) => {
         this.updateDrivers(data);
         return data;
@@ -70,7 +70,7 @@ export class QualifyService {
   }
 
   createQualification() {
-    return this.http.post(`${environment.api}/saveCalificacion`, this.qualification$.value).pipe(
+    return this.http.post(`${environment.apiOld}/saveCalificacion`, this.qualification$.value).pipe(
       map((data: any) => { return data; })
     );
   }
@@ -94,7 +94,7 @@ export class QualifyService {
 
 
   createRecommend() {
-    return this.http.post(`${environment.api}/recomendar`, {
+    return this.http.post(`${environment.apiOld}/recomendar`, {
       idDispositivo: this.myDevice$.value.uuid,
       idVinculacion: this.driverSelect$.value.idVinculacion,
     }).pipe(
@@ -102,7 +102,7 @@ export class QualifyService {
     );
   }
   createNoRecommend() {
-    return this.http.post(`${environment.api}/no-recomendar`, {
+    return this.http.post(`${environment.apiOld}/no-recomendar`, {
       ...this.notRecommend$.value
     }).pipe(
       map((data: any) => { return data; })

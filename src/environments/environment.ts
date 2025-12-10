@@ -1,7 +1,8 @@
 export const environment = {
   production: false,
   liveUpdatesChannel: 'staging',
-  api: 'https://apiqa.sictaxi.gov.co/api',
+  apiOld: 'https://apiqa.sictaxi.gov.co/api',
+  apiNew: 'https://api.tubuentaxi.com/api',
   apiImg: 'https://api.sictaxi.gov.co/imagenes/conductores/',
   tarifa_minima: 8000,
   language: {
@@ -10,12 +11,10 @@ export const environment = {
   },
   echo: {
     key: '3200fcbc729ef91e8c1ab8d43df2eb57',
-    wsHost: '127.0.0.1',
+    wsHost: 'api.tubuentaxi.com',
     wsPort: 8080,
     wssPort: 8080,
     forceTLS: false,
-    disableStats: true,
-    cluster: 'mt1',
     transports: ['ws', 'wss'],
   }
 };

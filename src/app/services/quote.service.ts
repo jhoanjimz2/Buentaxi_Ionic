@@ -54,7 +54,7 @@ export class QuoteService {
       throw new Error('Request incompleto o inválido');
     }
 
-    return this.http.post<ResponseCotizacion>(`${environment.api}/calculateTaximetro`, requestValue)
+    return this.http.post<ResponseCotizacion>(`${environment.apiOld}/calculateTaximetro`, requestValue)
     .pipe(map((data: ResponseCotizacion) => {
       return data;
     }));

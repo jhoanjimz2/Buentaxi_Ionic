@@ -1,13 +1,13 @@
-import { CommonModule }                      from '@angular/common';
-import { Component, inject, Input }          from '@angular/core';
-import { ModalController }                   from '@ionic/angular';
-import { NgxSpinnerService }                 from 'ngx-spinner';
-import { ToastrService }                     from 'ngx-toastr';
-import { Observable, Subscription }          from 'rxjs';
-import { StatusRide }                        from 'src/app/interfaces/alerts-ride-acept';
-import { Ride }                              from 'src/app/interfaces/rides/rides';
-import { LocationService }                   from 'src/app/services/location.service';
-import { RideInCourseService }               from 'src/app/services/ride-in-course.service';
+import { CommonModule }             from '@angular/common';
+import { Component, inject, Input } from '@angular/core';
+import { ModalController }          from '@ionic/angular';
+import { NgxSpinnerService }        from 'ngx-spinner';
+import { ToastrService }            from 'ngx-toastr';
+import { Observable, Subscription } from 'rxjs';
+import { StatusRide }               from 'src/app/interfaces/alerts-ride-acept';
+import { Ride }                     from 'src/app/interfaces/rides/rides';
+import { LocationService }          from 'src/app/services/location.service';
+import { RideInCourseService }      from 'src/app/services/ride-in-course.service';
 
 @Component({
   selector: 'app-ride-acepted-alerts',
@@ -76,49 +76,45 @@ export class RideAceptedAlertsComponent {
     try {
       let isValid = true;
 
-      if (this.type_alert === StatusRide.ARRIVED) {
-        const origin = {
-          lat: parseFloat(this.ride.origin_lat as any),
-          lng: parseFloat(this.ride.origin_long as any),
-        };
-        isValid = await this.locationService.isNear(origin, 50);
-        if (!isValid) {
-          this.toastr.warning(
-            'Debes estar más cerca del punto de recogida para marcar que llegaste al lugar'
-          );
-          return;
-        }
-      }
+      // if (this.type_alert === StatusRide.ARRIVED) {
+      //   const origin = {
+      //     lat: parseFloat(this.ride.origin_lat as any),
+      //     lng: parseFloat(this.ride.origin_long as any),
+      //   };
+      //   isValid = await this.locationService.isNear(origin, 50);
+      //   if (!isValid) {
+      //     this.toastr.warning(
+      //       'Debes estar más cerca del punto de recogida para marcar que llegaste al lugar'
+      //     );
+      //     return;
+      //   }
+      // }
 
-      if (this.type_alert === StatusRide.COMPLETED) {
-        const destination = {
-          lat: parseFloat(this.ride.destination_lat as any),
-          lng: parseFloat(this.ride.destination_long as any),
-        };
-        isValid = await this.locationService.isNear(destination, 50);
-        if (!isValid) {
-          this.toastr.warning(
-            'Debes estar más cerca del destino para finalizar el viaje'
-          );
-          return;
-        }
-      }
+      // if (this.type_alert === StatusRide.COMPLETED) {
+      //   const destination = {
+      //     lat: parseFloat(this.ride.destination_lat as any),
+      //     lng: parseFloat(this.ride.destination_long as any),
+      //   };
+      //   isValid = await this.locationService.isNear(destination, 50);
+      //   if (!isValid) {
+      //     this.toastr.warning(
+      //       'Debes estar más cerca del destino para finalizar el viaje'
+      //     );
+      //     return;
+      //   }
+      // }
 
-      if (this.type_alert === StatusRide.ABANDONED) {
-        isValid = true;
-      }
+      // if (this.type_alert === StatusRide.ABANDONED) {
+      //   isValid = true;
+      // }
 
-      const ride = { ...this.ride, status: this.type_alert };
-      this.rideInCourseService.setRideInCourse(ride, false);
-      this.modalCtrl.dismiss();
+      // CAMBIO IMPORTANTE: En lugar de actualizar el ride directamente,
+      // devolvemos el tipo de alerta para que el componente padre lo maneje
+      this.modalCtrl.dismiss({ confirmed: true, action: this.type_alert });
     } catch (err) {
       this.toastr.error('Ocurrió un error al validar la ubicación');
     } finally {
       this.spinner.hide();
     }
   }
-
-
-
-
 }

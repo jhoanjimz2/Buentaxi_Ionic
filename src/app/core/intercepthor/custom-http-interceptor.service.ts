@@ -20,8 +20,13 @@ export class CustomHttpInterceptor implements HttpInterceptor {
   private totalRequests = 0;
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    this.totalRequests++;
-    this.spinner.show();
+    // Detectar si se debe mostrar el spinner (por defecto true)
+    const showSpinner = req.headers.get('X-Show-Spinner') !== 'false';
+
+    if (showSpinner) {
+      this.totalRequests++;
+      this.spinner.show();
+    }
 
     const token = localStorage.getItem('appBuentaxi_token');
     let headers = req.headers;
@@ -47,7 +52,8 @@ export class CustomHttpInterceptor implements HttpInterceptor {
     headers = headers
       .delete('X-Auto-Params')
       .delete('X-Type')
-      .delete('X-Negative');
+      .delete('X-Negative')
+      .delete('X-Show-Spinner');
 
     // Procesar parámetros
     let params = req.params;
@@ -77,9 +83,11 @@ export class CustomHttpInterceptor implements HttpInterceptor {
         return throwError(() => error);
       }),
       finalize(() => {
-        this.totalRequests--;
-        if (this.totalRequests === 0) {
-          this.spinner.hide();
+        if (showSpinner) {
+          this.totalRequests--;
+          if (this.totalRequests === 0) {
+            this.spinner.hide();
+          }
         }
       })
     );

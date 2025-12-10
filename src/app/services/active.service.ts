@@ -4,6 +4,7 @@ import { StateDriver }                              from '../interfaces/state-dr
 import { HttpClient }                               from '@angular/common/http';
 import { environment }                              from 'src/environments/environment';
 import { Linkages, RespLinkages }                   from '../interfaces/linkages';
+import { EchoService }                              from './echo.service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +13,7 @@ export class ActiveService {
   private http = inject(HttpClient);
   private activeDriver$ = new BehaviorSubject<StateDriver>(StateDriver.INACTIVE);
   private linkages$ = new BehaviorSubject<Linkages[]>([]);
+  private echoService = inject(EchoService);
 
   constructor() {
     const driverState = localStorage.getItem('appBuentaxi_driverActive');
@@ -33,11 +35,17 @@ export class ActiveService {
   }
   setActiveDriver(data: StateDriver) {
     localStorage.setItem('appBuentaxi_driverActive', data)
+    if (data === 'ACTIVE') {
+      this.echoService.conected();
+      this.echoService.conectRides();
+    } else {
+      this.echoService.disconnect();
+    }
     this.activeDriver$.next(data);
   }
 
   getVinculacionesDriver(): void {
-    this.http.get<RespLinkages>(`${environment.api}/drivers/linkages`)
+    this.http.get<RespLinkages>(`${environment.apiNew}/drivers/linkages`)
       .pipe(
         map((response: RespLinkages) => response.data)
       )
@@ -46,7 +54,7 @@ export class ActiveService {
       });
   }
   activate(linkage_id: string, lat: number, lng: number) {
-    return this.http.post(`${environment.api}/drivers/activate`, {
+    return this.http.post(`${environment.apiNew}/drivers/activate`, {
       linkage_id,
       lat,
       lng
@@ -57,7 +65,7 @@ export class ActiveService {
     );
   }
   deactivate(linkage_id?: string) {
-    return this.http.post(`${environment.api}/drivers/deactivate`, {
+    return this.http.post(`${environment.apiNew}/drivers/deactivate`, {
       linkage_id
     }).pipe(
       map((data: any) => {

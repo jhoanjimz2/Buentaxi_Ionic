@@ -24,7 +24,7 @@ export class ProfileService {
     );
   }
   getProfile() {
-    return this.http.get<RespProfileUser>(`${environment.api}/profile`)
+    return this.http.get<RespProfileUser>(`${environment.apiNew}/profile`)
       .pipe(
         map((response: RespProfileUser) => response.data)
       )

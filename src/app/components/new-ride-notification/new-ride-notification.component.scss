@@ -1,0 +1,100 @@
+
+// ============================================
+// new-ride-notification.component.scss
+// ============================================
+
+.notification-card {
+  margin: 0 0 12px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.notification-content {
+  padding: 16px;
+}
+
+// Header
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.origin-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+
+  ion-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .origin-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.time-text {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--ion-color-light-shade);
+  margin-bottom: 12px;
+}
+
+// Precios
+.price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.price-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+
+  &:first-child {
+    flex: 1;
+  }
+}
+
+.price-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+
+  &.offer {
+    color: #10b981;
+  }
+
+  &.meter {
+    color: #6b7280;
+    font-size: 1.5rem;
+  }
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

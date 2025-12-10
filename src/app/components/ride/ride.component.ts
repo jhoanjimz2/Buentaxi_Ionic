@@ -24,7 +24,7 @@ import { RemoveLocationPipe }               from 'src/app/pipes/remove-location.
   ]
 })
 export class RideComponent {
-  @Input() ride: Ride = {} as Ride;
+  @Input() ride?: Ride;
   @Input() historyRide: boolean = false;
 
   private modalCtrl = inject(ModalController);

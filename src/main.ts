@@ -18,7 +18,6 @@ import { TranslateHttpLoader }                                                  
 import { ModalController }                                                          from '@ionic/angular';
 import { addIcons }                                                                 from 'ionicons';
 import * as allIcons                                                                from 'ionicons/icons';
-import { LiveUpdatesService }                                                       from './app/services/live-updates.service';
 
 addIcons(allIcons);
 
@@ -64,7 +63,6 @@ bootstrapApplication(AppComponent, {
     ),
 
     SocialSharing,
-    LiveUpdatesService,
     ModalController
   ]
 })

@@ -1,19 +1,19 @@
-import { Component, inject }                                                            from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
-import { Router }                                                                       from '@angular/router';
-import { CameraSource }                                                                 from '@capacitor/camera';
-import { ModalController }                                                              from '@ionic/angular';
-import { Observable, Subscription }                                                     from 'rxjs';
-import { AuthService }                                                                  from 'src/app/core/auth/auth.service';
-import { DriverResponse }                                                               from 'src/app/interfaces/auth/verify_code';
-import { UserDriverCreatedComponent }                                                   from 'src/app/modals/user-driver-created/user-driver-created.component';
-import { BackButtonService }                                                            from 'src/app/services/back-button.service';
-import { CameraService }                                                                from 'src/app/services/camera.service';
-import { ImageService }                                                                 from 'src/app/services/image.service';
-import { passwordMatchValidator }                                                       from 'src/app/validators/create-user-driver';
-import { IonContent, IonIcon, IonAvatar }                                               from '@ionic/angular/standalone';
-import { CardBodyComponent, CardComponent }                                             from 'src/app/components/card/card.component';
-import { CommonModule }                                                                 from '@angular/common';
+import { Component, inject }                                                    from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router }                                                               from '@angular/router';
+import { CameraSource }                                                         from '@capacitor/camera';
+import { ModalController }                                                      from '@ionic/angular';
+import { Observable, Subscription }                                             from 'rxjs';
+import { AuthService }                                                          from 'src/app/core/auth/auth.service';
+import { DriverResponse }                                                       from 'src/app/interfaces/auth/verify_code';
+import { UserDriverCreatedComponent }                                           from 'src/app/modals/user-driver-created/user-driver-created.component';
+import { BackButtonService }                                                    from 'src/app/services/back-button.service';
+import { CameraService }                                                        from 'src/app/services/camera.service';
+import { ImageService }                                                         from 'src/app/services/image.service';
+import { passwordMatchValidator }                                               from 'src/app/validators/create-user-driver';
+import { IonContent, IonIcon, IonAvatar }                                       from '@ionic/angular/standalone';
+import { CardBodyComponent, CardComponent }                                     from 'src/app/components/card/card.component';
+import { CommonModule }                                                         from '@angular/common';
 
 @Component({
   selector: 'app-create-user-driver',

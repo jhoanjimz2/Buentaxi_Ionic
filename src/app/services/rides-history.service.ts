@@ -23,7 +23,7 @@ export class RidesHistoryService {
   }
 
   getHistory(page: number = 1, append: boolean = false): void {
-    this.http.get<RespAllRides>(`${environment.api}/rides/history?page=${page}`)
+    this.http.get<RespAllRides>(`${environment.apiNew}/rides/history?page=${page}`)
       .pipe(
         tap((response: RespAllRides) => {
           this.currentPage = response.data.current_page;

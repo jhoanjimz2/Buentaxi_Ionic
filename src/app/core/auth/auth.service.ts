@@ -24,7 +24,7 @@ export class AuthService {
   }
 
   verifyUserSendCode() {
-    return this.http.post(`${environment.api}/users/otp/send`, {
+    return this.http.post(`${environment.apiNew}/users/otp/send`, {
       identity_number: this.identityNumber$.value
     }).pipe(
       map((data: any) => {
@@ -34,7 +34,7 @@ export class AuthService {
     );
   }
   verifyUserChangePasswordSendCode() {
-    return this.http.post(`${environment.api}/auth/reset-password/otp`, {
+    return this.http.post(`${environment.apiNew}/auth/reset-password/otp`, {
       identity_number: this.identityNumber$.value
     }).pipe(
       map((data: any) => {
@@ -44,12 +44,12 @@ export class AuthService {
     );
   }
   verifyCodeSend(otp_code: string) {
-    return this.http.post(`${environment.api}/users/otp/verify`,
+    return this.http.post(`${environment.apiNew}/users/otp/verify`,
       { identity_number: this.identityNumber$.value, otp_code }
     ).pipe(map((data: any) => { return data; }));
   }
   verifyCodeChangePasswordSend(otp_code: string) {
-    return this.http.post(`${environment.api}/auth/reset-password/verify`,
+    return this.http.post(`${environment.apiNew}/auth/reset-password/verify`,
       { identity_number: this.identityNumber$.value, otp_code }
     ).pipe(map((data: any) => {
       this.driverReponse$.next({
@@ -63,17 +63,17 @@ export class AuthService {
 
 
   createUserDriver(registerDriver: RegisterDriver) {
-    return this.http.post(`${environment.api}/users/register`, { ...registerDriver }
+    return this.http.post(`${environment.apiNew}/users/register`, { ...registerDriver }
     ).pipe(map((data: any) => { return data; }));
   }
   loginDriver(loginDriver: LoginDriver) {
-    return this.http.post(`${environment.api}/auth/login`, { ...loginDriver }
+    return this.http.post(`${environment.apiNew}/auth/login`, { ...loginDriver }
     ).pipe(map((data: any) => { return data; }));
   }
 
 
   sendCodeLoginDriver() {
-    return this.http.post(`${environment.api}/auth/otp/send`,
+    return this.http.post(`${environment.apiNew}/auth/otp/send`,
       { identity_number: this.identityNumber$.value }
     ).pipe(
       map((data: any) => {
@@ -83,16 +83,16 @@ export class AuthService {
     );
   }
   verifyCodeSendLogin(otp_code: string) {
-    return this.http.post(`${environment.api}/auth/otp/verify`,
+    return this.http.post(`${environment.apiNew}/auth/otp/verify`,
       { identity_number: this.identityNumber$.value, otp_code }
     ).pipe(map((data: any) => { return data; }));
   }
   logoutDriver() {
-    return this.http.post(`${environment.api}/auth/logout`, {}
+    return this.http.post(`${environment.apiNew}/auth/logout`, {}
     ).pipe(map((data: any) => { return data; }));
   }
   logoutDriverSimple() {
-    return this.http.post(`${environment.api}/auth/logout`, {}
+    return this.http.post(`${environment.apiNew}/auth/logout`, {}
     ).pipe(map((data: any) => { return data; })).subscribe();
   }
 
@@ -101,13 +101,13 @@ export class AuthService {
     formData.append('identity_number', verifyFaceDocument.identity_number);
     formData.append('document_image', verifyFaceDocument.document_image);
     formData.append('selfie_image', verifyFaceDocument.selfie_image);
-    return this.http.post(`${environment.api}/auth/face/verify`, formData).pipe(
+    return this.http.post(`${environment.apiNew}/auth/face/verify`, formData).pipe(
       map((data: any) => data)
     );
   }
 
   changePassword(password: string, password_confirmation: string) {
-    return this.http.post(`${environment.api}/auth/reset-password`,
+    return this.http.post(`${environment.apiNew}/auth/reset-password`,
       {
         identity_number: this.identityNumber$.value,
         otp_code: this.driverReponse$.value.otp_code,

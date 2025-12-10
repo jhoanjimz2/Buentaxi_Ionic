@@ -24,12 +24,6 @@ const config: CapacitorConfig = {
       backgroundColor: "#ffffff",
       style: "DARK",
       overlaysWebView: false
-    },
-    LiveUpdates: {
-      appId: 'edbdb991',
-      channel: 'Production',
-      autoUpdateMethod: 'none',
-      maxVersions: 3
     }
   },
   ios: {

@@ -3,34 +3,40 @@
   <card-body>
 
     <div class="w-full flex items-center justify-between px-[2rem] pt-[2.5rem]">
-      <label *ngIf="historyRide" class="font-[900] text-black text-[2.5rem]">
-        {{ ride.created_at | date: 'dd/MM/yyyy' }}
+      <label *ngIf="historyRide" class="font-[900] text-black text-4xl">
+        {{ ride?.created_at | date: 'dd/MM/yyyy' }}
       </label>
-      <label *ngIf="!historyRide" class="font-[900] text-black text-[2.5rem]">
-        <!-- {{ ride.origin }} -->
-      </label>
+      <label *ngIf="!historyRide" class="font-[900] text-black text-4xl"></label>
 
-      <div *ngIf="!ride?.passenger_price" class="flex flex-col">
-        <span class="block text-end font-[900] text-black text-[2.5rem]">
-          ${{ ride.price | formattNumber }}
-        </span>
-        <span class="block text-end font-[500] text-gray-500 text-[1.5rem]">
-          taxímetro
-        </span>
+      <div *ngIf="!ride?.passenger_price">
+        <div *ngIf="ride?.destination" class="flex flex-col">
+          <span class="block text-end font-[900] text-black text-4xl">
+            ${{ ride?.price | formattNumber }}
+          </span>
+          <span class="block text-end font-[500] text-gray-500 text-2xl">
+            taxímetro
+          </span>
+        </div>
+        <div *ngIf="!ride?.destination" class="flex flex-col">
+          <span class="block text-end font-[900] text-black text-4xl">$</span>
+          <span class="block text-end font-[500] text-gray-500 text-2xl">
+            Sin especificar destino
+          </span>
+        </div>
       </div>
 
       <div *ngIf="ride?.passenger_price" class="flex flex-col">
-        <span class="font-[900] text-[#22C55E] text-[2.5rem] text-end">
-          ${{ ride.passenger_price | formattNumber }}
+        <span class="font-[900] text-[#22C55E] text-4xl text-end">
+          ${{ ride?.passenger_price | formattNumber }}
         </span>
-        <span class="block text-end font-[500] text-gray-500 text-[1.5rem]">
+        <span class="block text-end font-[500] text-gray-500 text-2xl">
           ofertado
         </span>
 
-        <span class="block text-end font-[900] text-black text-[1.5rem]">
-          ${{ ride.price | formattNumber }}
+        <span class="block text-end font-[900] text-black text-2xl">
+          ${{ ride?.price | formattNumber }}
         </span>
-        <span class="block text-end font-[500] text-gray-500 text-[1.5rem]">
+        <span class="block text-end font-[500] text-gray-500 text-2xl">
           taxímetro
         </span>
       </div>
@@ -38,37 +44,31 @@
 
 
     </div>
-    <!-- <div *ngIf="!historyRide" class="w-full h-3 bg-gray-400 overflow-hidden"> -->
-      <!-- <div class="h-full bg-green-500 transition-all duration-100 ease-linear" [style.width.%]="progress"></div> -->
-    <!-- </div> -->
     <div class="w-full h-3 bg-gray-400 overflow-hidden">
       <div class="h-full bg-green-500 transition-all duration-100 ease-linear" [style.width.%]="progress"></div>
     </div>
+
     <div class="w-full px-[2rem] flex flex-col gap-[1.8rem]">
-      <!-- <div class="flex flex-row justify-start items-center gap-[1rem]">
-        <ion-avatar class="w-[5rem] h-[5rem]">
-          <div class="w-full h-full rounded-full bg-[#D9D9D9] flex justify-center items-center">
-            <label class="text-[3rem] font-[900] text-black">
-              {{ ride.conversation?.passenger?.name | slice:0:1 }}
-            </label>
-          </div>
-        </ion-avatar>
-        <label class="text-title">{{ ride.conversation?.passenger?.name }}</label>
-      </div> -->
-      <div class="flex flex-row justify-start items-center gap-[1rem]">
-        <ion-icon class="w-[2.4rem] h-[2.4rem]" name="buentaxi-origen"></ion-icon>
-        <label class="font-bold text-black text-[2.1rem]">
-          {{ ride.origin | removeLocation}} <br>
-          <span class="font-light text-black text-[1.6rem]">{{ ride.description_origin }}</span>
-        </label>
+
+      <div class="flex flex-row justify-start items-start gap-[1rem]">
+        <ion-icon class="w-[2.4rem] h-[2.4rem] flex-shrink-0" name="buentaxi-origen"></ion-icon>
+        <div class="flex-1 min-w-0">
+          <span class="block font-bold text-gray-500 text-xl mb-[0.2rem]">Origen</span>
+          <span class="block font-bold text-black text-4xl">{{ ride?.origin | removeLocation }}</span>
+          <span class="block font-light text-black text-2xl">{{ ride?.description_origin }}</span>
+        </div>
       </div>
-      <div class="flex flex-row justify-start items-center gap-[1rem]">
-        <ion-icon class="w-[2.4rem] h-[2.4rem]" name="buentaxi-destino"></ion-icon>
-        <label class="font-bold text-black text-[2.1rem]">
-          {{ ride.destination | removeLocation}} <br>
-          <span class="font-light text-black text-[1.6rem]">{{ ride.description_destination }}</span>
-        </label>
+
+      <div class="flex flex-row justify-start items-start gap-[1rem]">
+        <ion-icon class="w-[2.4rem] h-[2.4rem] flex-shrink-0" name="buentaxi-destino"></ion-icon>
+        <div class="flex-1 min-w-0">
+          <span class="block font-bold text-gray-500 text-xl mb-[0.2rem]">Destino</span>
+          <span *ngIf="ride?.destination" class="block font-bold text-black text-4xl">{{ ride?.destination | removeLocation }}</span>
+          <span *ngIf="ride?.destination" class="block font-light text-black text-2xl">{{ ride?.description_destination }}</span>
+          <span *ngIf="!ride?.destination" class="block font-bold text-black text-4xl">Sin especificar destino</span>
+        </div>
       </div>
+
       <div *ngIf="!historyRide" class="flex flex-row justify-center items-center gap-[1rem]">
         <button (click)="openModalAceptOmitRide(true)" class="button-theme !bg-black !w-[9.8rem] !h-[4.1rem] !rounded-[3.2rem] !text-white">Aceptar</button>
         <button (click)="openModalAceptOmitRide(false)" class="button-theme !bg-black !w-[9.8rem] !h-[4.1rem] !rounded-[3.2rem] !text-white">Omitir</button>
@@ -77,8 +77,8 @@
 
 
     <div *ngIf="historyRide" class="flex w-full justify-center items-center h-[3.1rem] text-title"
-      [ngClass]="ride.status! | rideStatus:'classes'">
-      {{ ride.status! | rideStatus:'text' }}
+      [ngClass]="ride?.status! | rideStatus:'classes'">
+      {{ ride?.status! | rideStatus:'text' }}
     </div>
 
   </card-body>
