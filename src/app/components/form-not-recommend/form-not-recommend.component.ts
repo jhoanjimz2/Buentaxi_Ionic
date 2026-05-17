@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, Output }                       from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, ChangeDetectionStrategy }                       from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModalController }                                                      from '@ionic/angular';
 import { MyDevice }                                                             from 'src/app/interfaces/my-device';
@@ -10,6 +10,7 @@ import { IonIcon, IonSelect, IonSelectOption, IonTextarea }                     
 
 @Component({
   selector: 'app-form-not-recommend',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './form-not-recommend.component.html',
   styleUrls: ['./form-not-recommend.component.scss'],
   imports: [

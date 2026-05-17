@@ -1,105 +1,97 @@
 <card>
   <card-body>
-    <div class="driver-card-container">
+    <div class="driver-card">
 
       <!-- Sección de imagen del conductor -->
-      <div class="driver-image-section">
-        <div class="driver-image-container">
+      <div class="driver-card__image-section">
+        <div class="driver-card__image-container">
           <img
             [src]="img + driver.fotoURL"
             [alt]="driver.nombres + ' ' + driver.apellidos"
-            class="driver-image"
+            class="driver-card__image"
             (load)="onImageLoad()"
             (error)="onImageError($event)"
           />
-          <div class="image-overlay" [ngClass]="{'loading': isLoading, 'error': hasError}">
-            <ion-icon *ngIf="isLoading" name="person-outline" class="placeholder-icon"></ion-icon>
-            <ion-icon *ngIf="hasError && !isLoading" name="image-outline" class="error-icon"></ion-icon>
+          <div class="driver-card__image-overlay" [ngClass]="{'driver-card__image-overlay--loading': isLoading, 'driver-card__image-overlay--error': hasError}">
+            <ion-icon *ngIf="isLoading" name="person-outline" class="driver-card__placeholder-icon"></ion-icon>
+            <ion-icon *ngIf="hasError && !isLoading" name="image-outline" class="driver-card__error-icon"></ion-icon>
           </div>
         </div>
       </div>
 
       <!-- Sección de información del conductor -->
-      <div class="driver-info-section">
+      <div class="driver-card__info-section">
 
         <!-- Header con nombre y likes -->
-        <div class="driver-header">
-          <div class="name-likes-container">
-            <h2 class="driver-name">{{driver.nombres}} {{driver.apellidos}}</h2>
+        <div class="driver-card__header">
+          <div class="driver-card__name-container">
+            <h2 class="driver-card__name">{{driver.nombres}} {{driver.apellidos}}</h2>
           </div>
         </div>
 
         <!-- Grid de información -->
-        <div class="info-grid">
+        <div class="driver-card__info-grid">
           <!-- Fila de datos cortos -->
-          <div class="info-row">
-            <div class="info-item-inline">
-              <div class="info-value">{{driver.placa}}</div>
-              <div class="info-label">Placa</div>
+          <div class="driver-card__info-row">
+            <div class="driver-card__info-item">
+              <div class="driver-card__info-value">{{driver.placa}}</div>
+              <div class="driver-card__info-label">Placa</div>
             </div>
-            <div class="info-item-inline">
-              <div class="info-value">{{driver.jornada}}</div>
-              <div class="info-label">Jornada</div>
+            <div class="driver-card__info-item">
+              <div class="driver-card__info-value">{{driver.jornada}}</div>
+              <div class="driver-card__info-label">Jornada</div>
             </div>
-            <div class="info-item-inline">
-              <div class="info-value">{{vehicleInfo}}</div>
-              <div class="info-label">Vehículo</div>
+            <div class="driver-card__info-item">
+              <div class="driver-card__info-value">{{vehicleInfo}}</div>
+              <div class="driver-card__info-label">Vehículo</div>
             </div>
           </div>
 
           <!-- Empresa en fila separada -->
-          <div class="info-item">
-            <div class="info-value company-name">{{driver.razonSocial}}</div>
-            <div class="info-label">Empresa</div>
+          <div class="driver-card__info-item driver-card__info-item--company">
+            <div class="driver-card__info-value driver-card__info-value--company-name">{{driver.razonSocial}}</div>
+            <div class="driver-card__info-label">Empresa</div>
           </div>
-
-          <!-- Estado de tarjeta como etiqueta -->
-          <!-- <div class="status-container">
-            <span class="status-tag" [ngClass]="{'valid': driver.refrendo > 0, 'expired': driver.refrendo <= 0}">
-              <ion-icon [name]="driver.refrendo > 0 ? 'checkmark-circle' : 'close-circle'" class="status-icon"></ion-icon>
-              Tarjeta {{ driver.refrendo > 0 ? 'Vigente' : 'Vencida' }}
-            </span>
-          </div> -->
         </div>
 
         <!-- Botones de acción -->
-      <div *ngIf="buttons" class="action-buttons">
+      <div *ngIf="buttons" class="driver-card__actions">
         <button
           (click)="reaction(TypeActionDriver.Like)"
-          class="action-btn"
+          class="driver-card__action-btn"
         >
-          <div class="icon-wrapper">
+          <div class="driver-card__icon-wrapper">
             <ion-icon
               [name]="!driver.GoodComment ? 'buentaxi-like' : 'buentaxi-like-active'"
-              class="button-icon">
+              class="driver-card__button-icon">
             </ion-icon>
-            <span class="button-count">{{driver.positivos}}</span>
+            <span class="driver-card__button-count">{{driver.positivos}}</span>
           </div>
-          <span class="button-text">Me gusta</span>
+          <span class="driver-card__button-text">Me gusta</span>
         </button>
 
         <button
           (click)="reaction(TypeActionDriver.Dislike)"
-          class="action-btn"
+          class="driver-card__action-btn"
         >
-          <div class="icon-wrapper">
+          <div class="driver-card__icon-wrapper">
             <ion-icon
               [name]="!driver.BadComment ? 'buentaxi-dislike' : 'buentaxi-dislike-active'"
-              class="button-icon">
+              class="driver-card__button-icon">
             </ion-icon>
-            <span class="button-count">{{driver.negativos}}</span>
+            <span class="driver-card__button-count">{{driver.negativos}}</span>
           </div>
-          <span class="button-text">No me gusta</span>
+          <span class="driver-card__button-text">No me gusta</span>
         </button>
 
         <button
           (click)="reaction(TypeActionDriver.Share)"
-          class="action-btn"
+          class="driver-card__action-btn"
         >
-          <div class="icon-wrapper">
-            <ion-icon name="buentaxi-shared" class="button-icon"></ion-icon>
+          <div class="driver-card__icon-wrapper">
+            <ion-icon name="buentaxi-shared" class="driver-card__button-icon"></ion-icon>
           </div>
-          <span class="button-text">Compartir</span>
+          <span class="driver-card__button-text">Compartir</span>
         </button>
       </div>
 

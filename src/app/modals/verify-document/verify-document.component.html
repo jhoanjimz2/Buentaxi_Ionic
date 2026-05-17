@@ -1,59 +1,203 @@
 <ion-content>
+  <div class="verification-container">
 
-  <swiper-container
-    #swiperContainer
-    slides-per-view="1"
-    loop="false"
-    allow-touch-move="false"
-    pagination="false"
-    class="w-full h-full"
-  >
-    <swiper-slide class="overflow-auto">
-      <div class="flex flex-col gap-[2.3rem] items-center h-full py-[3rem] px-[2rem]">
-        <label class="font-bold text-[2rem] text-black">Verificación documento</label>
-        <label class="text-center text-[1.8rem]">
-          Toma una foto de la sección donde
-          aparece el número de identificación
-          en tu documento.
-        </label>
+    <!-- Header with progress indicator -->
+    <div class="header">
+      <button class="close-btn" (click)="closeModal()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
 
-        <card class="w-full h-[18rem] !p-0" (click)="takePicture(true)">
-          <card-body class="!p-0 relative w-full h-full flex flex-col justify-center items-center gap-[1rem]">
+      <div class="progress-container">
+        <div class="progress-step" [class.active]="currentStep() === 'document' || currentStep() === 'selfie' || currentStep() === 'processing' || currentStep() === 'success'">
+          <div class="step-circle">
+            <ion-icon *ngIf="currentStep() !== 'document'" name="checkmark-outline"></ion-icon>
+            <span *ngIf="currentStep() === 'document'">1</span>
+          </div>
+          <span class="step-label">Documento</span>
+        </div>
 
-            <img *ngIf="imageDocument" [src]="imageDocument" class="w-full h-full object-contain rounded-[2rem]">
+        <div class="progress-line" [class.active]="currentStep() === 'selfie' || currentStep() === 'processing' || currentStep() === 'success'"></div>
 
-            <ion-icon *ngIf="!imageDocument" name="buentaxi-camera" class="w-[4.8rem] h-[4.8rem]"></ion-icon>
-            <label *ngIf="!imageDocument" class="text-center text-[2.5rem]">Tomar foto</label>
+        <div class="progress-step" [class.active]="currentStep() === 'selfie' || currentStep() === 'processing' || currentStep() === 'success'">
+          <div class="step-circle">
+            <ion-icon *ngIf="currentStep() === 'success'" name="checkmark-outline"></ion-icon>
+            <span *ngIf="currentStep() !== 'success'">2</span>
+          </div>
+          <span class="step-label">Selfie</span>
+        </div>
+      </div>
+    </div>
 
+    <!-- Document Step -->
+    <div class="step-content" *ngIf="currentStep() === 'document'">
+      <div class="content-wrapper">
+        <div class="text-section">
+          <h2 class="title">Verifica tu documento</h2>
+          <p class="description">
+            Toma una foto clara de tu documento de identidad donde se vea el número de identificación.
+          </p>
+
+          <div class="tips">
+            <div class="tip-item">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Asegúrate de que haya buena iluminación</span>
+            </div>
+            <div class="tip-item">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>El número debe ser legible</span>
+            </div>
+            <div class="tip-item">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Evita reflejos o sombras</span>
+            </div>
+          </div>
+        </div>
+
+        <card class="photo-card" (click)="!imageDocument() && takePicture('document')">
+          <card-body class="photo-body">
+            <div *ngIf="!imageDocument()" class="empty-state">
+              <div class="camera-icon-wrapper">
+                <ion-icon name="buentaxi-camera"></ion-icon>
+              </div>
+              <span class="photo-label">Tomar foto del documento</span>
+              <span class="photo-hint">Toca para abrir la cámara</span>
+            </div>
+
+            <div *ngIf="imageDocument()" class="image-preview">
+              <img [src]="imageDocument()" alt="Documento">
+              <button class="retake-btn" (click)="retakePicture('document'); $event.stopPropagation()">
+                <ion-icon name="camera-outline"></ion-icon>
+                Tomar otra
+              </button>
+            </div>
           </card-body>
         </card>
 
-        <button class="button-theme" [disabled]="!imageDocument" (click)="verifyDocument()">Continuar</button>
+        <div class="error-message" *ngIf="errorMessage()">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          {{ errorMessage() }}
+        </div>
+
+        <button
+          class="button-theme"
+          [disabled]="!imageDocument()"
+          (click)="continueToSelfie()">
+          Continuar
+        </button>
       </div>
-    </swiper-slide>
-    <swiper-slide class="overflow-auto">
-      <div class="flex flex-col gap-[2.3rem] items-center h-full py-[3rem] px-[2rem]">
-        <label class="font-bold text-[2rem] text-black">Verificación rostro</label>
-        <label class="text-center text-[1.8rem]">
-          Tómate una foto para verificar
-          tu rostro con la imagen
-          del documento que subiste
-        </label>
+    </div>
 
-        <card class="w-full h-[37.5rem] !p-0" (click)="takePicture(false)">
-          <card-body class="!p-0 relative w-full h-full flex flex-col justify-center items-center gap-[1rem]">
+    <!-- Selfie Step -->
+    <div class="step-content" *ngIf="currentStep() === 'selfie'">
+      <div class="content-wrapper">
+        <button class="back-btn" (click)="goBackToDocument()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          Volver
+        </button>
 
-            <img *ngIf="imageSelfie" [src]="imageSelfie" class="w-full h-full object-contain rounded-[2rem]">
+        <div class="text-section">
+          <h2 class="title">Tómate una selfie</h2>
+          <p class="description">
+            Ahora necesitamos verificar que eres tú. Tómate una selfie clara de tu rostro.
+          </p>
 
-            <ion-icon *ngIf="!imageSelfie" name="buentaxi-camera" class="w-[4.8rem] h-[4.8rem]"></ion-icon>
-            <label *ngIf="!imageSelfie" class="text-center text-[2.5rem]">Tomar foto</label>
+          <div class="tips">
+            <div class="tip-item">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Quítate gafas de sol o gorras</span>
+            </div>
+            <div class="tip-item">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Mira directamente a la cámara</span>
+            </div>
+            <div class="tip-item">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Asegúrate de que tu rostro esté completamente visible</span>
+            </div>
+          </div>
+        </div>
 
+        <card class="photo-card selfie-card" (click)="!imageSelfie() && takePicture('selfie')">
+          <card-body class="photo-body">
+            <div *ngIf="!imageSelfie()" class="empty-state">
+              <div class="camera-icon-wrapper">
+                <ion-icon name="buentaxi-camera"></ion-icon>
+              </div>
+              <span class="photo-label">Tomar selfie</span>
+              <span class="photo-hint">Toca para abrir la cámara</span>
+            </div>
+
+            <div *ngIf="imageSelfie()" class="image-preview">
+              <img [src]="imageSelfie()" alt="Selfie">
+              <button class="retake-btn" (click)="retakePicture('selfie'); $event.stopPropagation()">
+                <ion-icon name="camera-outline"></ion-icon>
+                Tomar otra
+              </button>
+            </div>
           </card-body>
         </card>
 
-        <button class="button-theme" [disabled]="!imageSelfie" (click)="verifyFace()">Continuar</button>
-      </div>
-    </swiper-slide>
-  </swiper-container>
+        <div class="error-message" *ngIf="errorMessage()">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          {{ errorMessage() }}
+        </div>
 
+        <button
+          class="button-theme"
+          [disabled]="!imageSelfie()"
+          (click)="verifyDocuments()">
+          Verificar identidad
+        </button>
+      </div>
+    </div>
+
+    <!-- Processing State -->
+    <div class="step-content" *ngIf="currentStep() === 'processing'">
+      <div class="content-wrapper centered">
+        <div class="processing-animation">
+          <ion-spinner name="circular"></ion-spinner>
+        </div>
+        <h2 class="title">Verificando tu identidad</h2>
+        <p class="description">
+          Estamos comparando tu documento con tu selfie. Esto solo tomará unos segundos...
+        </p>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div class="step-content" *ngIf="currentStep() === 'success'">
+      <div class="content-wrapper centered">
+        <div class="success-icon">
+          <ion-icon name="checkmark-circle"></ion-icon>
+        </div>
+        <h2 class="title">¡Verificación exitosa!</h2>
+        <p class="description">
+          Tu identidad ha sido verificada correctamente.
+        </p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div class="step-content" *ngIf="currentStep() === 'error'">
+      <div class="content-wrapper centered">
+        <div class="error-icon">
+          <ion-icon name="close-circle"></ion-icon>
+        </div>
+        <h2 class="title">No pudimos verificar tu identidad</h2>
+        <p class="description">
+          {{ errorMessage() || 'Por favor intenta nuevamente con fotos más claras.' }}
+        </p>
+
+        <div class="error-actions">
+          <button class="button-theme secondary" (click)="retry()">
+            Intentar nuevamente
+          </button>
+          <button class="button-theme ghost" (click)="closeModal()">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </ion-content>

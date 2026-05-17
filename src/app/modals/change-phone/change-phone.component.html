@@ -1,15 +1,15 @@
 <ion-content>
-  <div class="flex flex-col items-center h-full py-[3rem] px-[2rem]">
+  <div class="change-phone">
 
-    <label class="font-bold text-[2rem] text-black">Cambiar telefono</label>
+    <label class="change-phone__title">Cambiar telefono</label>
 
-    <card class="w-full">
+    <card class="change-phone__card">
       <card-body>
 
-        <form (ngSubmit)="verifyPhone()" [formGroup]="form" autocomplete="off" class="w-full">
-          <div class="w-full flex flex-col gap-[1.5rem]">
-            <input class="input-theme !shadow-none" placeholder="Ingresa nuevo telefono" formControlName="phone" name="phone">
-            <input class="input-theme !shadow-none" placeholder="Confirma nuevo telefono" formControlName="confirm_phone" name="confirm_phone">
+        <form (ngSubmit)="verifyPhone()" [formGroup]="form" autocomplete="off" class="change-phone__form">
+          <div class="change-phone__form-group">
+            <input class="input-theme change-phone__input" placeholder="Ingresa nuevo telefono" formControlName="phone" name="phone">
+            <input class="input-theme change-phone__input" placeholder="Confirma nuevo telefono" formControlName="confirm_phone" name="confirm_phone">
             <button class="button-theme" type="submit" [disabled]="!form.valid">Continuar</button>
           </div>
         </form>

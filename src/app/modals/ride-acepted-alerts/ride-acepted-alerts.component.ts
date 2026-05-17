@@ -1,5 +1,5 @@
 import { CommonModule }             from '@angular/common';
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ModalController }          from '@ionic/angular';
 import { NgxSpinnerService }        from 'ngx-spinner';
 import { ToastrService }            from 'ngx-toastr';
@@ -11,6 +11,7 @@ import { RideInCourseService }      from 'src/app/services/ride-in-course.servic
 
 @Component({
   selector: 'app-ride-acepted-alerts',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ride-acepted-alerts.component.html',
   styleUrls: ['./ride-acepted-alerts.component.scss'],
   imports: [
@@ -25,6 +26,7 @@ export class RideAceptedAlertsComponent {
   private locationService = inject(LocationService);
   private toastr = inject(ToastrService);
   private spinner = inject(NgxSpinnerService);
+  private cd = inject(ChangeDetectorRef);
 
   StatusRide = StatusRide;
 
@@ -57,6 +59,7 @@ export class RideAceptedAlertsComponent {
   constructor() {
     this.autoSubscribe(this.rideInCourseService.ride, v => {
       this.ride = v;
+      this.cd.markForCheck();
     });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {

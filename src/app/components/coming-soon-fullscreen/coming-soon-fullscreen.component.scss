@@ -1,0 +1,109 @@
+// FULLSCREEN - SOLO TAXISTA
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.coming-soon-fullscreen {
+  width: 100%;
+  height: 100%;
+
+  &__container {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+
+    &--driver {
+      background: linear-gradient(to bottom right, #facc15, #fdba74, #ca8a04);
+    }
+  }
+
+  &__card {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 2.4rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    max-width: 80rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem 3rem;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.2;
+
+    &-highlight {
+      &--driver {
+        color: #eab308;
+      }
+    }
+  }
+
+  &__icon {
+    font-size: 14rem;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+
+    &--driver {
+      color: #eab308;
+    }
+  }
+
+  &__description {
+    font-size: 1.8rem;
+    line-height: 1.75;
+    color: #374151;
+    max-width: 60rem;
+
+    &-bold {
+      font-weight: 700;
+
+      &--driver {
+        color: #ca8a04;
+      }
+    }
+
+    &-cta {
+      display: block;
+      margin-top: 1.5rem;
+      font-weight: 600;
+
+      &--driver {
+        color: #eab308;
+      }
+    }
+  }
+
+  &__button {
+    background-color: #eab308;
+    color: white;
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 1.5rem 3rem;
+    border-radius: 9999px;
+    border: none;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #ca8a04;
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}

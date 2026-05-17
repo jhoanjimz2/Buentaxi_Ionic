@@ -1,0 +1,46 @@
+.acept-omit-ride {
+  padding: 0 2rem;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__card {
+    width: 100%;
+    height: auto;
+    background-color: white;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2.3rem 1.8rem;
+    gap: 2rem;
+  }
+
+  &__title {
+    font-size: 1.8rem !important;
+  }
+
+  &__subtitle {
+    font-weight: 300 !important;
+    text-align: center !important;
+  }
+
+  &__actions {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  &__btn {
+    width: 15rem !important;
+  }
+}

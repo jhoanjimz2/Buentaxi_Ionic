@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { GoogleMap }                                   from '@angular/google-maps';
 import { NgxSpinnerService }                           from 'ngx-spinner';
 import { ToastrService }                               from 'ngx-toastr';
@@ -13,6 +13,7 @@ import { Observable, Subscription }                    from 'rxjs';
 
 @Component({
   selector: 'app-map-quote',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './map-quote.component.html',
   styleUrls: ['./map-quote.component.scss'],
   imports: [
@@ -30,6 +31,7 @@ export class MapQuoteComponent implements AfterViewInit {
   private routeService = inject(RouteService);
   private alertCtrl = inject(AlertController);
   private locationService = inject(LocationService);
+  private cd = inject(ChangeDetectorRef);
 
   center: google.maps.LatLngLiteral = { lat: 0, lng: 0 };
   zoom = 12;
@@ -66,11 +68,15 @@ export class MapQuoteComponent implements AfterViewInit {
   constructor() {
     this.autoSubscribe(this.quoteService.response, v => {
       this.quote = v;
-      if (v) this.loadRoute()
+      if (v) this.loadRoute();
+      this.cd.markForCheck();
     });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
-    const sub = obs$.subscribe(setter);
+    const sub = obs$.subscribe((v) => {
+      setter(v);
+      this.cd.markForCheck();
+    });
     this.subscriptions.push(sub);
   }
   ngOnDestroy(): void {

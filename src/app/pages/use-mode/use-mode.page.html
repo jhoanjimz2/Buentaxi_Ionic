@@ -1,23 +1,25 @@
-<ion-content >
+<ion-content [class.no-safe-area]="isComingSoonActive">
   <swiper-container
     #swiperContainer
     slides-per-view="1"
     loop="false"
     allow-touch-move="false"
     pagination="false"
-    class="w-full h-full"
+    class="use-mode__swiper"
   >
-    <swiper-slide class="overflow-auto flex flex-col justify-between h-full">
-      <div class="mt-[2rem] w-full">
-        <div class="grid grid-cols-6">
-          <div class="col-span-1 text-[1.8rem] flex justify-center items-center">
+    <!-- Primer slide: Selección de modo -->
+    <swiper-slide class="use-mode__slide use-mode__slide--selection">
+      <div class="use-mode__content">
+        <!-- Header -->
+        <div class="use-mode__header">
+          <div class="use-mode__header-back"></div>
+          <div class="use-mode__header-logo">
+            <ion-icon name="buentaxi-logo"/>
           </div>
-          <div class="col-span-4 flex justify-center items-center">
-            <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem]"/>
-          </div>
-          <div class="col-span-1"></div>
+          <div class="use-mode__header-spacer"></div>
         </div>
 
+        <!-- Opciones de modo -->
         <label class="title-card-menu">Modo de uso</label>
         <card (click)="modePasajero()">
           <card-body>
@@ -42,23 +44,24 @@
         </card>
       </div>
 
-      <div class="flex flex-col gap-2 justify-center items-center mb-[5rem]">
+      <!-- Footer -->
+      <div class="use-mode__footer">
         <label class="text-title drop-shadow-md">Creado por:</label>
-        <img src="assets/logos/innlab.svg" class="w-[12.1rem]">
+        <img src="assets/logos/innlab.svg" class="use-mode__footer-logo" alt="InnLab">
       </div>
     </swiper-slide>
 
-
-    <swiper-slide class="overflow-auto">
-      <div class="mt-[2rem] w-full">
-        <div class="grid grid-cols-6">
-          <div class="col-span-1 text-[1.8rem] flex justify-center items-center">
-            <ion-icon (click)="back()" name="buentaxi-arrow-right" class="rotate-180"/>
+    <!-- Segundo slide: Coming Soon o Modo Conductor -->
+    <swiper-slide class="use-mode__slide use-mode__slide--coming-soon">
+      <!-- <div class="use-mode__content">
+        <div class="use-mode__header">
+          <div class="use-mode__header-back">
+            <ion-icon (click)="back()" name="buentaxi-arrow-right" class="use-mode__header-back-icon"/>
           </div>
-          <div class="col-span-4 flex justify-center items-center">
-            <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem]"/>
+          <div class="use-mode__header-logo">
+            <ion-icon name="buentaxi-logo"/>
           </div>
-          <div class="col-span-1"></div>
+          <div class="use-mode__header-spacer"></div>
         </div>
 
         <label class="title-card-menu">Modo conductor</label>
@@ -83,10 +86,9 @@
             </item-card-menu>
           </card-body>
         </card>
-      </div>
-      <!-- <app-coming-soon (back)="back()" [type]="true" class="block w-full h-full"></app-coming-soon> -->
+      </div> -->
+      <app-coming-soon-fullscreen (back)="back()" [type]="true"></app-coming-soon-fullscreen>
     </swiper-slide>
-
 
   </swiper-container>
 </ion-content>

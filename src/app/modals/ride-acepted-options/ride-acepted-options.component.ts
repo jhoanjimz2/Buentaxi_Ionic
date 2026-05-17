@@ -1,9 +1,10 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ModalController }                                                  from '@ionic/angular';
 import { CardBodyComponent, CardComponent, ItemCardMenuComponent }          from 'src/app/components/card/card.component';
 
 @Component({
   selector: 'app-ride-acepted-options',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ride-acepted-options.component.html',
   styleUrls: ['./ride-acepted-options.component.scss'],
   imports: [

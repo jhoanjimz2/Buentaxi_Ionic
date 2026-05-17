@@ -1,4 +1,4 @@
-import { Component, inject }                                                from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef }                                                from '@angular/core';
 import { MenuController, AlertController }                                  from '@ionic/angular';
 import { Router }                                                           from '@angular/router';
 import { IonMenu, IonContent, IonHeader, IonIcon, IonBadge, IonMenuToggle } from '@ionic/angular/standalone';
@@ -13,6 +13,7 @@ import { RideFocusService }                                                 from
 
 @Component({
   selector: 'app-menu',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.scss'],
   standalone: true,
@@ -36,6 +37,7 @@ export class MenuComponent {
   private subscriptions: Subscription[] = [];
   private rideNotificationService = inject(RideNotificationService);
   private rideFocusService = inject(RideFocusService);
+  private cdr = inject(ChangeDetectorRef);
 
   showMenu = false;
   notifications: RideNotification[] = [];
@@ -68,7 +70,10 @@ export class MenuComponent {
   }
 
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
-    const sub = obs$.subscribe(setter);
+    const sub = obs$.subscribe((v) => {
+      setter(v);
+      this.cdr.markForCheck();
+    });
     this.subscriptions.push(sub);
   }
 

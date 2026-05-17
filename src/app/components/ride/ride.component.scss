@@ -1,0 +1,357 @@
+:host {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.ride-card {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  padding-bottom: 0 !important;
+  gap: 0 !important;
+  overflow: hidden;
+
+  &__body {
+    padding: 0 !important;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 2rem 2rem 1.5rem;
+  }
+
+  &__date-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__date-day {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  &__date-full {
+    font-weight: 900;
+    color: black;
+    font-size: 2.8rem;
+    line-height: 1.25;
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__price-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &__price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &__price-amount {
+    font-weight: 900;
+    color: black;
+    font-size: 3.2rem;
+    line-height: 1.25;
+
+    &--empty {
+      color: #9ca3af;
+    }
+  }
+
+  &__price-type {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+  }
+
+  &__price-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    background-color: #3b82f6;
+    border-radius: 9999px;
+  }
+
+  &__price-label {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #4b5563;
+
+    &--empty {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #6b7280;
+    }
+  }
+
+  &__offer-box {
+    background-image: linear-gradient(to right, #f0fdf4, #ecfdf5);
+    padding: 0.8rem 1.2rem;
+    border-radius: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  &__offer-amount {
+    font-weight: 900;
+    color: #22c55e;
+    font-size: 3.2rem;
+    line-height: 1.25;
+    display: block;
+  }
+
+  &__offer-type {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+
+  &__offer-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: #16a34a;
+  }
+
+  &__offer-label {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #15803d;
+  }
+
+  &__meter-box {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__meter-label {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #6b7280;
+  }
+
+  &__meter-amount {
+    font-weight: 800;
+    color: #374151;
+    font-size: 2rem;
+  }
+
+  &__progress-container {
+    width: 100%;
+    height: 0.4rem;
+    background-color: #e5e7eb;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__progress-bar {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, #8dd7f7, #fff25c);
+    transition: all 0.1s linear;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  &__content {
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  &__location-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  &__location-icon-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0.3rem;
+  }
+
+  &__location-dot {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 9999px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    &--origin {
+      background-color: #8dd7f7;
+    }
+
+    &--dest {
+      background-color: #fff25c;
+    }
+  }
+
+  &__location-line {
+    width: 0.2rem;
+    flex: 1;
+    min-height: 3rem;
+    opacity: 0.4;
+    background: linear-gradient(to bottom, #8dd7f7, #fff25c);
+  }
+
+  &__location-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__location-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.4rem;
+  }
+
+  &__location-title {
+    font-weight: bold;
+    color: #6b7280;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  &__location-address {
+    display: block;
+    font-weight: 900;
+    color: black;
+    font-size: 2rem;
+    line-height: 1.375;
+    margin-bottom: 0.3rem;
+  }
+
+  &__location-desc {
+    display: block;
+    font-weight: normal;
+    color: #4b5563;
+    font-size: 1.5rem;
+    line-height: 1.625;
+  }
+
+  &__no-dest {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background-color: #f9fafb;
+    border-radius: 0.8rem;
+    border: 1px dashed #d1d5db;
+  }
+
+  &__no-dest-icon {
+    width: 2rem;
+    height: 2rem;
+    color: #9ca3af;
+  }
+
+  &__no-dest-text {
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 1.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    padding-top: 1rem;
+  }
+
+  &__btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    height: 5rem;
+    border-radius: 1.2rem;
+    color: white;
+    font-weight: bold;
+    font-size: 1.6rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &--accept {
+      background-image: linear-gradient(to right, #22c55e, #16a34a);
+    }
+
+    &--omit {
+      background-image: linear-gradient(to right, #374151, #1f2937);
+    }
+  }
+
+  &__btn-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  &__status-wrapper {
+    width: 100%;
+  }
+
+  &__status {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem 0;
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+
+    &.completed { color: #22c55e; background-color: #f0fdf4; }
+    &.skipped { color: #eab308; background-color: #fefce8; }
+    &.cancelled { color: #ef4444; background-color: #fef2f2; }
+  }
+
+  &__status-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__status-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 9999px;
+
+    &--completed { background-color: #22c55e; }
+    &--skipped { background-color: #eab308; }
+    &--cancelled { background-color: #ef4444; }
+  }
+}

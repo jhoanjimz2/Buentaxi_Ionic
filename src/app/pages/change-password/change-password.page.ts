@@ -1,4 +1,4 @@
-import { Component, inject }                                                            from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy }                                                            from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
 import { ModalController }                                                              from '@ionic/angular';
 import { AuthService }                                                                  from 'src/app/core/auth/auth.service';
@@ -10,6 +10,7 @@ import { OnlyNumbersDirective }                                                 
 
 @Component({
   selector: 'app-change-password',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './change-password.page.html',
   styleUrls: ['./change-password.page.scss'],
   imports: [
@@ -36,7 +37,7 @@ export class ChangePasswordPage {
   }
 
   verifyCedula() {
-    this.authService.numberIdentity(this.form.controls['cedula'].value.toString());
+    this.authService.setIdentityNumber(this.form.controls['cedula'].value.toString());
     this.authService.verifyUserChangePasswordSendCode().subscribe({
       next: () => this.verifyPhone()
     })

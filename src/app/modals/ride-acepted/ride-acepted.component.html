@@ -3,32 +3,29 @@
     (touchstart)="$event.stopPropagation()"
     (touchmove)="$event.stopPropagation()"
     (touchend)="$event.stopPropagation()"
-    style="height: 100%; width: 100%;"
-    class="relative"
+    class="ride-acepted"
   >
     <google-map
       #map
-      height="100%"
-      width="100%"
-      class="map map-event"
+      class="ride-acepted__map map-event"
       [options]="options"
       [zoom]="zoom"
       [center]="center"
     >
     </google-map>
 
-    <button (click)="openModalOptions()" class="shadow-md absolute z-10 right-8 bottom-[15rem] w-[5rem] h-[5rem] rounded-full bg-white flex justify-center items-center">
-      <ion-icon name="buentaxi-alert-triangle" class="w-[2.2rem] h-[2.2rem]"></ion-icon>
+    <button (click)="openModalOptions()" class="ride-acepted__btn-options">
+      <ion-icon name="buentaxi-alert-triangle" class="ride-acepted__icon-options"></ion-icon>
     </button>
 
-    <button (click)="openModalDetails()" class="shadow-md absolute z-10 right-8 bottom-[8rem] w-[5rem] h-[5rem] rounded-full bg-white flex justify-center items-center">
-      <ion-icon name="buentaxi-more-vertical" class="w-[3rem] h-[3rem]"></ion-icon>
+    <button (click)="openModalDetails()" class="ride-acepted__btn-details">
+      <ion-icon name="buentaxi-more-vertical" class="ride-acepted__icon-details"></ion-icon>
     </button>
 
     <button
       *ngIf="ride.status === 'ACCEPTED'"
       (click)="openModalAlert('ARRIVED')"
-      class="button-theme !w-[90%] absolute left-1/2 bottom-4 z-10 transform -translate-x-1/2"
+      class="button-theme ride-acepted__action-btn"
     >
       Llegué al lugar
     </button>
@@ -36,34 +33,17 @@
     <button
       *ngIf="ride.status === 'ARRIVED'"
       (click)="openModalAlert('STARTED')"
-      class="button-theme !w-[90%] absolute left-1/2 bottom-4 z-10 transform -translate-x-1/2"
+      class="button-theme ride-acepted__action-btn"
     >
       Iniciar viaje
     </button>
 
     <button
       *ngIf="ride.status === 'STARTED'"
-      (click)="canFinishRide && openModalAlert('COMPLETED')"
-      [disabled]="!canFinishRide"
-      class="!w-[90%] absolute left-1/2 bottom-4 z-10 transform -translate-x-1/2 h-14 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300"
-      [style.cursor]="canFinishRide ? 'pointer' : 'not-allowed'"
+      (click)="openModalAlert('COMPLETED')"
+      class="button-theme ride-acepted__action-btn"
     >
-      <!-- Fondo base (gris claro cuando está bloqueado) -->
-      <div
-        class="absolute inset-0 bg-gray-300 transition-colors duration-300"
-        [class.bg-gray-300]="!canFinishRide"
-      ></div>
-
-      <!-- Barra de progreso (tu color del botón theme) -->
-      <div
-        class="absolute inset-0 bg-[#FFF25C] transition-all duration-100 ease-linear"
-        [style.width.%]="finishRideProgress"
-      ></div>
-
-      <!-- Texto -->
-      <span class="relative z-10 drop-shadow-sm text-black">
-        {{ canFinishRide ? 'Terminar viaje' : 'Espera para terminar...' }}
-      </span>
+      Terminar viaje
     </button>
   </div>
 </ion-content>

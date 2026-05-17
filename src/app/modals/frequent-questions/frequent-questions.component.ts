@@ -1,4 +1,4 @@
-import { Component, inject }                        from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef }                        from '@angular/core';
 import { Question }                                 from 'src/app/interfaces/frequent-questions';
 import { FrequentQuestionsService }                 from 'src/app/services/frequent-questions.service';
 import { IonContent }                               from '@ionic/angular/standalone';
@@ -8,6 +8,7 @@ import { CommonModule }                             from '@angular/common';
 
 @Component({
   selector: 'app-frequent-questions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './frequent-questions.component.html',
   styleUrls: ['./frequent-questions.component.scss'],
   imports: [
@@ -20,6 +21,7 @@ import { CommonModule }                             from '@angular/common';
 })
 export class FrequentQuestionsComponent {
   private frequentQuestionsService = inject(FrequentQuestionsService);
+  private cd = inject(ChangeDetectorRef);
 
   opened: number | null = null;
   frequentQuestions: Question[] = [];
@@ -30,6 +32,7 @@ export class FrequentQuestionsComponent {
         const data = localStorage.getItem('appBuentaxi_useMode');
         if ( data === 'pasajero' ) this.frequentQuestions = response.pasajero;
         if ( data === 'conductor' ) this.frequentQuestions = response.conductor;
+        this.cd.markForCheck();
       }
     });
   }

@@ -1,0 +1,65 @@
+.verify-phone {
+  &__swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__slide {
+    overflow: auto;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 2rem;
+    gap: 2.3rem;
+
+    &--spaced {
+      gap: 5.2rem;
+    }
+  }
+
+  &__title {
+    font-weight: bold;
+    font-size: 2rem;
+    color: black;
+
+    &--link {
+      cursor: pointer;
+    }
+  }
+
+  &__text {
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  &__phone, &__name {
+    font-weight: bold;
+  }
+
+  &__resend-base {
+    font-weight: 600;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  &__resend {
+    color: rgba(0, 0, 0, 0.31);
+  }
+
+  &__resend--active {
+    color: black;
+  }
+
+  &__btn {
+    width: 100%;
+  }
+
+  &__emoji {
+    font-size: 6rem;
+  }
+}

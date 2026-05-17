@@ -17,6 +17,7 @@
 /**
  * StatusBar and Safe Area Configuration
  * -----------------------------------------------------
+ * Configuración para edge-to-edge en Android 15 e iOS
  */
 
 // Variables para safe areas
@@ -28,25 +29,29 @@
   --ion-safe-area-right: env(safe-area-inset-right);
 }
 
-// Configuración global del body para evitar superposición del StatusBar
+// Configuración global del body
 body {
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
   overscroll-behavior: none; // Evitar scroll de rebote en iOS
 }
 
-ion-app {
-  padding-top: var(--ion-safe-area-top);
-}
+// ion-content con padding para safe areas
 ion-content {
   --background: var(--bg-primary);
-  --offset-top: var(--ion-safe-area-top);
+  --padding-top: var(--ion-safe-area-top);
+  --padding-bottom: var(--ion-safe-area-bottom);
 }
+
+// ion-header ocupa el espacio del status bar transparente
 ion-header {
   padding-top: var(--ion-safe-area-top);
+  background-color: #ffffff; // Ajusta según tu diseño
 }
+
+// ion-toolbar también respeta el safe area
+ion-toolbar {
+  padding-top: var(--ion-safe-area-top);
+}
+
 ion-refresher {
   --background: var(--ion-background-color, #F2F2F2);
   background: var(--ion-background-color, #F2F2F2);
@@ -56,6 +61,33 @@ ion-tab-bar {
   --color-selected: #ffd525;
   // Asegurar que respete el safe area en la parte inferior
   padding-bottom: var(--ion-safe-area-bottom);
+}
+
+// Footer con safe area inferior
+ion-footer {
+  padding-bottom: var(--ion-safe-area-bottom);
+}
+
+// Clase para desactivar safe area - pantalla completa
+ion-content.no-safe-area {
+  --padding-top: 0 !important;
+  --padding-bottom: 0 !important;
+  // --offset-top: 0 !important;
+  // --offset-bottom: 0 !important;
+
+  &::part(scroll) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+// Si también quieres desactivar en headers específicos
+ion-header.no-safe-area {
+  padding-top: 0 !important;
+}
+
+ion-toolbar.no-safe-area {
+  padding-top: 0 !important;
 }
 
 ion-modal.radius-modals::part(content) {
@@ -108,6 +140,14 @@ ion-select::part(icon) {
   --border-radius: 1.875rem 1.875rem 0px 0px !important;
 }
 
+.modal-90vh {
+  --height: 90vh !important;
+  align-items: flex-end !important;
+  --background: #f9f9f9;
+  --backdrop-opacity: 0.3 !important;
+  --border-radius: 1.875rem 1.875rem 0px 0px !important;
+}
+
 .button-theme {
   width: 100%;
   height: 4rem;
@@ -134,7 +174,6 @@ ion-select::part(icon) {
   font-size: 2rem;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
-
 
 .input-theme {
   width: 100%;

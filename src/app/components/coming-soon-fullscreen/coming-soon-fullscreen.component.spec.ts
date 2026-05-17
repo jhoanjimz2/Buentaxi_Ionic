@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { ComingSoonComponent } from './coming-soon.component';
+import { ComingSoonFullscreenComponent } from './coming-soon-fullscreen.component';
 
-describe('ComingSoonComponent', () => {
-  let component: ComingSoonComponent;
-  let fixture: ComponentFixture<ComingSoonComponent>;
+describe('ComingSoonFullscreenComponent', () => {
+  let component: ComingSoonFullscreenComponent;
+  let fixture: ComponentFixture<ComingSoonFullscreenComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ComingSoonComponent ],
+      declarations: [ ComingSoonFullscreenComponent ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ComingSoonComponent);
+    fixture = TestBed.createComponent(ComingSoonFullscreenComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

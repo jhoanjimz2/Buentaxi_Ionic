@@ -1,0 +1,44 @@
+.terms {
+  padding: 0 2rem;
+  padding-top: 2.4rem;
+  
+  &--no-top-padding {
+    padding-top: 0;
+    padding-bottom: 2.4rem;
+  }
+
+  &__date {
+    font-size: 1.5rem;
+    margin-top: 0.8rem;
+  }
+
+  &__paragraph {
+    font-size: 1.5rem;
+    line-height: normal;
+    margin-top: 1.6rem;
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 2.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  &__subtitle {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  &__list {
+    list-style-type: disc;
+    list-style-position: inside;
+    font-size: 1.5rem;
+
+    li {
+      margin-top: 0.4rem;
+    }
+  }
+}

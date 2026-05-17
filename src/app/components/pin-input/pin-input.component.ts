@@ -1,10 +1,11 @@
 import { CommonModule }                    from '@angular/common';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 import { FormsModule }                     from '@angular/forms';
 import { OnlyNumbersDirective }            from 'src/app/directives/only-numbers.directive';
 
 @Component({
   selector: 'app-pin-input',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pin-input.component.html',
   styleUrls: ['./pin-input.component.scss'],
   imports: [
@@ -17,6 +18,8 @@ export class PinInputComponent {
   pin: string[] = ['', '', '', '', '', ''];
   digits = Array(6).fill(0);
 
+  private cd = inject(ChangeDetectorRef);
+
   @Output() codeChanged = new EventEmitter<string>();
 
   onInput(event: Event, index: number) {
@@ -25,6 +28,7 @@ export class PinInputComponent {
 
     if (!/^\d$/.test(value)) {
       this.pin[index] = '';
+      this.cd.markForCheck();
       return;
     }
 
@@ -53,6 +57,7 @@ export class PinInputComponent {
 
     if (numbers.length > 0) {
       this.pin = Array(6).fill('').map((_, i) => numbers[i] || '');
+      this.cd.markForCheck();
       this.emitCode();
 
       // Enfocar el siguiente campo vacío
@@ -73,6 +78,7 @@ export class PinInputComponent {
 
   reset() {
     this.pin = ['', '', '', '', '', ''];
+    this.cd.markForCheck();
     this.emitCode(); // emite el código vacío
     setTimeout(() => {
       const firstInput = document.querySelector('input');

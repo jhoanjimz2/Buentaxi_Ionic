@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild, OnDestroy, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }                       from '@angular/forms';
 import { ModalController }                                                                            from '@ionic/angular';
 import { QuoteService }                                                                               from 'src/app/services/quote.service';
@@ -22,6 +22,7 @@ import { FormattNumberPipe }                                                    
 
 @Component({
   selector: 'app-form-quote',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './form-quote.component.html',
   styleUrls: ['./form-quote.component.scss'],
   animations: [

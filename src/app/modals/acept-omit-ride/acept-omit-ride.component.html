@@ -1,28 +1,28 @@
-<div class="px-[2rem] h-[100%] w-full bg-black bg-opacity-70 backdrop-blur-md flex justify-center items-center">
+<div class="acept-omit-ride text-title">
 
   <!-- Modal de Aceptar Carrera -->
-  <div *ngIf="aceptOmit" class="w-full h-auto bg-white rounded-[2rem] flex flex-col justify-center items-center px-[1.8rem] py-[2.3rem] gap-8">
+  <div *ngIf="aceptOmit" class="acept-omit-ride__card">
 
-    <label class="text-title !text-[1.8rem]">Aceptar carrera</label>
+    <label class="acept-omit-ride__title">Aceptar carrera</label>
 
-    <label class="text-title !font-light text-center">¿Deseas aceptar esta carrera y comenzar el servicio con el pasajero?</label>
+    <label class="acept-omit-ride__subtitle">¿Deseas aceptar esta carrera y comenzar el servicio con el pasajero?</label>
 
-    <div class="w-full flex flex-row items-center justify-center gap-4">
-      <button class="button-theme !w-[15rem]" (click)="aceptar()">Sí, aceptar</button>
-      <button class="button-theme !w-[15rem]" (click)="cancelar()">Cancelar</button>
+    <div class="acept-omit-ride__actions">
+      <button class="button-theme acept-omit-ride__btn" (click)="aceptar()">Sí, aceptar</button>
+      <button class="button-theme acept-omit-ride__btn" (click)="cancelar()">Cancelar</button>
     </div>
   </div>
 
   <!-- Modal de Omitir Carrera -->
-  <div *ngIf="!aceptOmit" class="w-full h-auto bg-white rounded-[2rem] flex flex-col justify-center items-center px-[1.8rem] py-[2.3rem] gap-8">
+  <div *ngIf="!aceptOmit" class="acept-omit-ride__card">
 
-    <label class="text-title !text-[1.8rem]">Omitir carrera</label>
+    <label class="acept-omit-ride__title">Omitir carrera</label>
 
-    <label class="text-title !font-light text-center">¿Estás seguro de que deseas omitir esta carrera? Se asignará a otro conductor.</label>
+    <label class="acept-omit-ride__subtitle">¿Estás seguro de que deseas omitir esta carrera? Se asignará a otro conductor.</label>
 
-    <div class="w-full flex flex-row items-center justify-center gap-4">
-      <button class="button-theme !w-[15rem]" (click)="omitir()">Sí, omitir</button>
-      <button class="button-theme !w-[15rem]" (click)="cancelar()">Cancelar</button>
+    <div class="acept-omit-ride__actions">
+      <button class="button-theme acept-omit-ride__btn" (click)="omitir()">Sí, omitir</button>
+      <button class="button-theme acept-omit-ride__btn" (click)="cancelar()">Cancelar</button>
     </div>
   </div>
 

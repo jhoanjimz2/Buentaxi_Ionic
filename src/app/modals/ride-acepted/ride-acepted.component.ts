@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ViewChild, OnDestroy, inject } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, OnDestroy, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ModalController }                                        from '@ionic/angular';
 import { ToastrService }                                          from 'ngx-toastr';
 import { LocationService }                                        from 'src/app/services/location.service';
@@ -30,6 +30,7 @@ interface RouteConfig {
 
 @Component({
   selector: 'app-ride-acepted',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ride-acepted.component.html',
   styleUrls: ['./ride-acepted.component.scss'],
   imports: [
@@ -50,6 +51,7 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
   private ridesService = inject(RidesService);
   private profileService = inject(ProfileService);
   private activeService = inject(ActiveService);
+  private cd = inject(ChangeDetectorRef);
 
   center: google.maps.LatLngLiteral = { lat: 0, lng: 0 };
   zoom = 18;
@@ -87,15 +89,14 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
   private readyPromise = new Promise<void>(res => (this.readyResolve = res));
   private lastSubStatus: StatusRide | null = null;
 
-  // Control para carreras sencillas
-  canFinishRide: boolean = false;
-  finishRideProgress: number = 0; // 0 a 100
-  private progressInterval: any = null;
-
   constructor() {
-    this.autoSubscribe(this.profileService.profile, v => this.profile = v);
+    this.autoSubscribe(this.profileService.profile, v => {
+      this.profile = v;
+      this.cd.markForCheck();
+    });
     this.autoSubscribe(this.rideInCourseService.ride, v => {
       this.ride = v;
+      this.cd.markForCheck();
       const subStatus = v.status!;
       if (subStatus && subStatus !== this.lastSubStatus) {
         this.lastSubStatus = subStatus;
@@ -115,10 +116,6 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
       Geolocation.clearWatch({ id: this.watchId });
       this.watchId = null;
     }
-    if (this.progressInterval) {
-      clearInterval(this.progressInterval);
-      this.progressInterval = null;
-    }
   }
 
   async ngAfterViewInit() {
@@ -130,7 +127,11 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
         return;
       }
       this.center = { lat: latLng.lat, lng: latLng.lng };
-      setTimeout(() => this.mapElement?.panTo?.(this.center), 200);
+      this.cd.markForCheck();
+      setTimeout(() => {
+        this.mapElement?.panTo?.(this.center);
+        this.cd.markForCheck();
+      }, 200);
       this.directionsService = new google.maps.DirectionsService();
       this.directionsRenderer = new google.maps.DirectionsRenderer({
         suppressMarkers: true,
@@ -169,23 +170,6 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
     return !this.getDestination();
   }
 
-  // Calcula cuánto tiempo ha pasado desde created_at en milisegundos
-  private getElapsedTimeSinceCreation(): number {
-    if (!this.ride?.created_at) return 0;
-
-    const createdAt = new Date(this.ride.created_at).getTime();
-    const now = Date.now();
-    return now - createdAt;
-  }
-
-  // Calcula cuánto tiempo falta para los 5 minutos desde created_at
-  private getRemainingTimeToFinish(): number {
-    const elapsed = this.getElapsedTimeSinceCreation();
-    const fiveMinutes = 5 * 60 * 1000; // 5 minutos en ms
-    const remaining = fiveMinutes - elapsed;
-    return remaining > 0 ? remaining : 0;
-  }
-
   // -------------------- MODALS --------------------
   async openModalOptions() {
     const modal = await this.modalCtrl.create({
@@ -201,6 +185,7 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
       this.openModalAlert('ABANDONED');
     }
   }
+
   async openModalDetails() {
     const modal = await this.modalCtrl.create({
       component: RideAceptedDetailComponent,
@@ -318,35 +303,9 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
     // Si es automático (restauración) Y ya estamos en STARTED, solo hacer tracking
     if (isAutomatic && this.ride.status === StatusRide.STARTED) {
       if (this.isSimpleRide()) {
-        // Carrera sencilla: seguir con ARRIVEONSITE
+        // Carrera sencilla: solo tracking del taxista, sin ruta
         this.activeService.setActiveDriver(StateDriver.ARRIVEONSITE);
         this.startTrackingTaxistaOnly();
-        const elapsed = this.getElapsedTimeSinceCreation();
-        const totalTime = 5 * 60 * 1000;
-
-        if (elapsed >= totalTime) {
-          this.canFinishRide = true;
-          this.finishRideProgress = 100;
-          return;
-        }
-
-        this.finishRideProgress = (elapsed / totalTime) * 100;
-        this.canFinishRide = false;
-        const remainingTime = totalTime - elapsed;
-        const updateInterval = 100;
-        const incrementPerUpdate = (100 / remainingTime) * updateInterval;
-
-        this.progressInterval = setInterval(() => {
-          this.finishRideProgress += incrementPerUpdate;
-          if (this.finishRideProgress >= 100) {
-            this.finishRideProgress = 100;
-            this.canFinishRide = true;
-            if (this.progressInterval) {
-              clearInterval(this.progressInterval);
-              this.progressInterval = null;
-            }
-          }
-        }, updateInterval);
       } else {
         // Carrera normal: cambiar a GOINGTODESTINY
         this.activeService.setActiveDriver(StateDriver.GOINGTODESTINY);
@@ -355,8 +314,6 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
           this.toastr.error('No hay coordenadas de destino');
           return;
         }
-        this.canFinishRide = true;
-        this.finishRideProgress = 100;
         this.startTrackingTaxista(destino, false, true);
       }
       return;
@@ -372,44 +329,11 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
     ).subscribe({
       next:() => {
         if (this.isSimpleRide()) {
-          // Carrera sencilla: seguir con ARRIVEONSITE
+          // Carrera sencilla: solo tracking del taxista, sin ruta
           this.activeService.setActiveDriver(StateDriver.ARRIVEONSITE);
           this.startTrackingTaxistaOnly();
-
-          // Calcular tiempo transcurrido desde created_at
-          const elapsed = this.getElapsedTimeSinceCreation();
-          const totalTime = 5 * 60 * 1000; // 5 minutos en ms
-
-          // Si ya pasaron los 5 minutos, habilitar de inmediato
-          if (elapsed >= totalTime) {
-            this.canFinishRide = true;
-            this.finishRideProgress = 100;
-            return;
-          }
-
-          // Calcular progreso inicial basado en tiempo transcurrido
-          this.finishRideProgress = (elapsed / totalTime) * 100;
-          this.canFinishRide = false;
-
-          // Calcular tiempo restante
-          const remainingTime = totalTime - elapsed;
-
-          // Actualizar progreso cada 100ms
-          const updateInterval = 100;
-          const incrementPerUpdate = (100 / remainingTime) * updateInterval;
-
-          this.progressInterval = setInterval(() => {
-            this.finishRideProgress += incrementPerUpdate;
-
-            if (this.finishRideProgress >= 100) {
-              this.finishRideProgress = 100;
-              this.canFinishRide = true;
-              if (this.progressInterval) {
-                clearInterval(this.progressInterval);
-                this.progressInterval = null;
-              }
-            }
-          }, updateInterval);
+          // TODO: Descomentar cuando implementes el endpoint de coordenadas
+          // this.startSendingCoordinatesToEndpoint();
         } else {
           // Carrera normal: cambiar a GOINGTODESTINY
           this.activeService.setActiveDriver(StateDriver.GOINGTODESTINY);
@@ -418,8 +342,6 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
             this.toastr.error('No hay coordenadas de destino');
             return;
           }
-          this.canFinishRide = true;
-          this.finishRideProgress = 100;
           this.startTrackingTaxista(destino, false, true);
         }
       }
@@ -469,12 +391,6 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
       await Geolocation.clearWatch({ id: this.watchId });
       this.watchId = null;
     }
-    if (this.progressInterval) {
-      clearInterval(this.progressInterval);
-      this.progressInterval = null;
-    }
-    this.canFinishRide = false;
-    this.finishRideProgress = 0;
 
     // Cambiar estado a ACTIVE (sin carrera en curso) y desconectar del socket de rides
     this.activeService.setActiveDriver(StateDriver.ACTIVE);
@@ -648,11 +564,72 @@ export class RideAceptedComponent implements AfterViewInit, OnDestroy {
             this.taxistaMarker.position = newCoords;
             // Centrar mapa en taxista
             this.mapElement.panTo(newCoords);
+
+            // TODO: Descomentar cuando implementes el endpoint
+            // Para carreras sencillas en STARTED, enviar coordenadas al backend
+            // if (this.isSimpleRide() && this.ride.status === StatusRide.STARTED) {
+            //   this.sendCoordinatesToBackend(newCoords);
+            // }
           }
         }
       }
     );
   }
+
+  // -------------------- COORDINATE TRACKING --------------------
+
+  /**
+   * Inicia el envío periódico de coordenadas al endpoint para carreras sencillas
+   * Esta función debe llamarse cuando se inicia un viaje simple (STARTED)
+   * NOTA: Ya está integrado en startTrackingTaxistaOnly(), pero puedes usar este método
+   * si prefieres controlar el envío desde aquí con intervalos independientes
+   */
+  private startSendingCoordinatesToEndpoint() {
+    // OPCIÓN 1: Ya está implementado en startTrackingTaxistaOnly() - envía en cada watchPosition
+    // Solo descomenta las líneas en ese método
+
+    // OPCIÓN 2: Enviar en intervalos fijos independientes (ej: cada 5 segundos)
+    // Descomentar si prefieres esta opción:
+    /*
+    const intervalId = setInterval(() => {
+      if (this.taxistaMarker && this.isSimpleRide() && this.ride.status === StatusRide.STARTED) {
+        const currentPos = this.taxistaMarker.position as google.maps.LatLngLiteral;
+        this.sendCoordinatesToBackend(currentPos);
+      }
+    }, 5000);
+    // TODO: Guardar intervalId en una variable de instancia para limpiarlo en endRide()
+    */
+
+    console.log('Envío de coordenadas activado para carrera sencilla');
+  }
+
+  /**
+   * Envía las coordenadas actuales del taxista al backend
+   * @param coords Coordenadas actuales del taxista
+   */
+  private sendCoordinatesToBackend(coords: google.maps.LatLngLiteral) {
+    // TODO: Implementar llamada HTTP al endpoint
+    // Ejemplo de implementación:
+    /*
+    this.ridesService.updateDriverLocation(this.ride.id!, {
+      latitude: coords.lat,
+      longitude: coords.lng,
+      timestamp: new Date().toISOString()
+    }).subscribe({
+      next: () => {
+        console.log('Coordenadas enviadas correctamente:', coords);
+      },
+      error: (err) => {
+        console.error('Error enviando coordenadas:', err);
+        // Opcional: reintentar o notificar al usuario
+      }
+    });
+    */
+
+    console.log('TODO: Enviar coordenadas al backend:', coords);
+  }
+
+  // -------------------- GETTERS --------------------
 
   private getOrigin(): google.maps.LatLngLiteral | null {
     const lat = parseFloat(this.ride?.origin_lat as any);

@@ -1,43 +1,167 @@
 <ion-content>
-  <form (ngSubmit)="aplicateFilters()" [formGroup]="form" autocomplete="off" class="w-full">
+  <form (ngSubmit)="aplicateFilters()" [formGroup]="form" autocomplete="off" class="filter-by">
 
-    <div class="mt-[3rem] w-full p-[2.4rem] flex flex-col gap-[1rem] items-center justify-center">
-      <div class="w-full flex flex-col gap-[1rem]">
-        <label class="font-bold text-[2rem]">Buscar</label>
-        <input class="input-theme !bg-[#e3e3e4]" placeholder="Buscar" formControlName="search" name="search">
+    <!-- Header del modal -->
+    <div class="filter-by__header">
+      <div class="filter-by__header-container">
+        <h2 class="filter-by__title">Filtros</h2>
+        <button type="button" (click)="resetFilters()" class="filter-by__reset-btn">
+          Limpiar todo
+        </button>
       </div>
-      <div class="w-full flex flex-col gap-[1rem]">
-        <label class="font-bold text-[2rem]">Ordenar por</label>
-        <ion-segment mode="ios"  formControlName="orderBy" name="orderBy">
+    </div>
+
+    <!-- Contenido scrolleable -->
+    <div class="filter-by__content">
+
+      <!-- Buscar -->
+      <div class="filter-by__section">
+        <label class="filter-by__label">
+          <ion-icon class="filter-by__icon filter-by__icon--blue" name="search-outline"></ion-icon>
+          Buscar
+        </label>
+        <div class="filter-by__input-wrapper">
+          <input
+            class="filter-by__input"
+            placeholder="Buscar por dirección, descripción..."
+            formControlName="search"
+            name="search">
+          <ion-icon
+            *ngIf="form.controls['search'].value"
+            (click)="form.controls['search'].setValue('')"
+            class="filter-by__clear-icon"
+            name="close-circle"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Ordenar por -->
+      <div class="filter-by__section">
+        <label class="filter-by__label">
+          <ion-icon class="filter-by__icon filter-by__icon--purple" name="swap-vertical-outline"></ion-icon>
+          Ordenar por
+        </label>
+        <ion-segment mode="md" formControlName="orderBy" name="orderBy" class="custom-segment">
           <ion-segment-button value="Fecha">
-            <ion-label>Fecha</ion-label>
+            <div class="filter-by__segment-content">
+              <ion-icon class="filter-by__segment-icon" name="calendar-outline"></ion-icon>
+              <ion-label class="filter-by__segment-label">Fecha</ion-label>
+            </div>
           </ion-segment-button>
           <ion-segment-button value="Valor">
-            <ion-label>Valor</ion-label>
+            <div class="filter-by__segment-content">
+              <ion-icon class="filter-by__segment-icon" name="cash-outline"></ion-icon>
+              <ion-label class="filter-by__segment-label">Valor</ion-label>
+            </div>
           </ion-segment-button>
           <ion-segment-button value="Distancia">
-            <ion-label>Distancia</ion-label>
-          </ion-segment-button>
-        </ion-segment>
-      </div>
-      <div class="w-full flex flex-col gap-[1rem]">
-        <label class="font-bold text-[2rem]">Filtrar por</label>
-        <ion-segment mode="ios" formControlName="filterBy" name="filterBy">
-          <ion-segment-button value="Finalizada">
-            <ion-label>Finalizada</ion-label>
-          </ion-segment-button>
-          <ion-segment-button value="Omitida">
-            <ion-label>Omitida</ion-label>
-          </ion-segment-button>
-          <ion-segment-button value="Cancelada">
-            <ion-label>Cancelada</ion-label>
+            <div class="filter-by__segment-content">
+              <ion-icon class="filter-by__segment-icon" name="navigate-outline"></ion-icon>
+              <ion-label class="filter-by__segment-label">Distancia</ion-label>
+            </div>
           </ion-segment-button>
         </ion-segment>
       </div>
 
-      <button type="submit" class="button-theme !w-[21.1rem]">Aplicar filtros</button>
+      <!-- Filtrar por -->
+      <div class="filter-by__section filter-by__section--last">
+        <label class="filter-by__label">
+          <ion-icon class="filter-by__icon filter-by__icon--green" name="funnel-outline"></ion-icon>
+          Estado de la carrera
+        </label>
+        <div class="filter-by__btn-group">
+          <button
+            type="button"
+            (click)="form.controls['filterBy'].setValue('Finalizada')"
+            [ngClass]="{
+              'filter-by__btn-status--active': form.controls['filterBy'].value === 'Finalizada',
+              'filter-by__btn-status--green': form.controls['filterBy'].value === 'Finalizada',
+              'filter-by__btn-status--inactive': form.controls['filterBy'].value !== 'Finalizada'
+            }"
+            class="filter-by__btn-status">
+            <div class="filter-by__btn-status-content">
+              <div
+                [ngClass]="{
+                  'filter-by__indicator--active': form.controls['filterBy'].value === 'Finalizada',
+                  'filter-by__indicator--green': form.controls['filterBy'].value === 'Finalizada',
+                  'filter-by__indicator--inactive': form.controls['filterBy'].value !== 'Finalizada'
+                }"
+                class="filter-by__indicator">
+                <ion-icon
+                  *ngIf="form.controls['filterBy'].value === 'Finalizada'"
+                  class="filter-by__indicator-icon"
+                  name="checkmark"></ion-icon>
+              </div>
+              <span class="filter-by__btn-text">Finalizada</span>
+            </div>
+            <ion-icon class="filter-by__status-icon filter-by__status-icon--green" name="checkmark-circle"></ion-icon>
+          </button>
+
+          <button
+            type="button"
+            (click)="form.controls['filterBy'].setValue('Omitida')"
+            [ngClass]="{
+              'filter-by__btn-status--active': form.controls['filterBy'].value === 'Omitida',
+              'filter-by__btn-status--yellow': form.controls['filterBy'].value === 'Omitida',
+              'filter-by__btn-status--inactive': form.controls['filterBy'].value !== 'Omitida'
+            }"
+            class="filter-by__btn-status">
+            <div class="filter-by__btn-status-content">
+              <div
+                [ngClass]="{
+                  'filter-by__indicator--active': form.controls['filterBy'].value === 'Omitida',
+                  'filter-by__indicator--yellow': form.controls['filterBy'].value === 'Omitida',
+                  'filter-by__indicator--inactive': form.controls['filterBy'].value !== 'Omitida'
+                }"
+                class="filter-by__indicator">
+                <ion-icon
+                  *ngIf="form.controls['filterBy'].value === 'Omitida'"
+                  class="filter-by__indicator-icon"
+                  name="checkmark"></ion-icon>
+              </div>
+              <span class="filter-by__btn-text">Omitida</span>
+            </div>
+            <ion-icon class="filter-by__status-icon filter-by__status-icon--yellow" name="remove-circle"></ion-icon>
+          </button>
+
+          <button
+            type="button"
+            (click)="form.controls['filterBy'].setValue('Cancelada')"
+            [ngClass]="{
+              'filter-by__btn-status--active': form.controls['filterBy'].value === 'Cancelada',
+              'filter-by__btn-status--red': form.controls['filterBy'].value === 'Cancelada',
+              'filter-by__btn-status--inactive': form.controls['filterBy'].value !== 'Cancelada'
+            }"
+            class="filter-by__btn-status">
+            <div class="filter-by__btn-status-content">
+              <div
+                [ngClass]="{
+                  'filter-by__indicator--active': form.controls['filterBy'].value === 'Cancelada',
+                  'filter-by__indicator--red': form.controls['filterBy'].value === 'Cancelada',
+                  'filter-by__indicator--inactive': form.controls['filterBy'].value !== 'Cancelada'
+                }"
+                class="filter-by__indicator">
+                <ion-icon
+                  *ngIf="form.controls['filterBy'].value === 'Cancelada'"
+                  class="filter-by__indicator-icon"
+                  name="checkmark"></ion-icon>
+              </div>
+              <span class="filter-by__btn-text">Cancelada</span>
+            </div>
+            <ion-icon class="filter-by__status-icon filter-by__status-icon--red" name="close-circle"></ion-icon>
+          </button>
+        </div>
+      </div>
 
     </div>
-  </form>
 
+    <!-- Footer fijo con botones -->
+    <div class="filter-by__footer">
+      <button
+        type="submit"
+        class="filter-by__submit">
+        Aplicar filtros
+      </button>
+    </div>
+
+  </form>
 </ion-content>

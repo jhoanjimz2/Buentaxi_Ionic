@@ -1,4 +1,4 @@
-import { Component, inject }                                                    from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef }                                                    from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModalController }                                                      from '@ionic/angular';
 import { Observable, Subscription }                                             from 'rxjs';
@@ -9,6 +9,7 @@ import { HeaderModalsComponent }                                                
 
 @Component({
   selector: 'app-profile-driver',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './profile-driver.component.html',
   styleUrls: ['./profile-driver.component.scss'],
   imports: [
@@ -22,6 +23,7 @@ export class ProfileDriverComponent {
   private formBuilder = inject(FormBuilder);
   private modalCtrl = inject(ModalController);
   private profileService = inject(ProfileService);
+  private cd = inject(ChangeDetectorRef);
 
   form: FormGroup = this.formBuilder.group({
     name: new FormControl('', [Validators.required]),
@@ -47,6 +49,7 @@ export class ProfileDriverComponent {
           identity: v.identity_number,
           phone: v.phone
         });
+        this.cd.markForCheck();
       }
     });
   }

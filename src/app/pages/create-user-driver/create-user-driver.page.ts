@@ -1,4 +1,4 @@
-import { Component, inject }                                                    from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef }                                                    from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router }                                                               from '@angular/router';
 import { CameraSource }                                                         from '@capacitor/camera';
@@ -17,6 +17,7 @@ import { CommonModule }                                                         
 
 @Component({
   selector: 'app-create-user-driver',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './create-user-driver.page.html',
   styleUrls: ['./create-user-driver.page.scss'],
   imports: [

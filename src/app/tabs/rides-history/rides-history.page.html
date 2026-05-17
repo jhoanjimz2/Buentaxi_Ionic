@@ -1,6 +1,6 @@
 <app-header-tabs></app-header-tabs>
 
-<ion-content>
+<ion-content class="no-safe-area">
   <ion-refresher (ionRefresh)="refresh($event)">
     <ion-refresher-content
       pullingIcon="arrow-down"
@@ -9,18 +9,82 @@
     </ion-refresher-content>
   </ion-refresher>
 
-  <ng-container *ngIf="rides.length; else emptyState">
+  <!-- Filtros siempre visibles -->
+  <div class="px-[2rem] py-[1.5rem] bg-white sticky top-0 z-10 shadow-sm">
+    <div class="flex flex-row justify-between items-center gap-[1rem]">
+      <button
+        (click)="openModalFilterBy()"
+        class="flex flex-row items-center gap-[1rem] flex-1 px-[1.5rem] py-[1.2rem] bg-gray-50 rounded-[1.2rem] border border-gray-200 active:bg-gray-100 transition-colors">
+        <ion-icon class="w-[2.4rem] h-[2.4rem] text-gray-700" name="options-outline"></ion-icon>
+        <div class="flex flex-col items-start flex-1">
+          <span class="text-[1.4rem] font-semibold text-gray-900">Filtros</span>
+          <span *ngIf="hasActiveFilters()" class="text-[1.2rem] text-gray-600">
+            {{getActiveFiltersCount()}} activo(s)
+          </span>
+          <span *ngIf="!hasActiveFilters()" class="text-[1.2rem] text-gray-500">
+            Sin filtros aplicados
+          </span>
+        </div>
+        <ion-icon class="w-[2rem] h-[2rem] text-gray-400" name="chevron-forward-outline"></ion-icon>
+      </button>
 
-    <div (click)="openModalFilterBy()" class="w-full flex flex-row justify-start items-center gap-[2rem]">
-      <ion-icon class="w-[3rem] h-[3rem]" name="buentaxi-filter-by"></ion-icon>
-      <label class="text-[2rem] font-bold text-black">
-        <span *ngIf="search">{{search}},</span>
-        <span *ngIf="orderBy">{{orderBy}},</span>
-        <span *ngIf="filterBy">{{filterBy}}</span>
-      </label>
+      <button
+        *ngIf="hasActiveFilters()"
+        (click)="clearFilters()"
+        class="px-[1.5rem] py-[1.2rem] bg-red-50 rounded-[1.2rem] border border-red-200 active:bg-red-100 transition-colors">
+        <ion-icon class="w-[2.4rem] h-[2.4rem] text-red-600" name="close-circle-outline"></ion-icon>
+      </button>
     </div>
 
-    <app-ride *ngFor="let ride of rides" [historyRide]="true" [ride]="ride"></app-ride>
+    <!-- Chips de filtros activos -->
+    <div *ngIf="hasActiveFilters()" class="flex flex-wrap gap-[0.8rem] mt-[1.2rem]">
+      <div *ngIf="search" class="px-[1.2rem] py-[0.6rem] bg-blue-100 rounded-full flex items-center gap-[0.6rem]">
+        <ion-icon class="w-[1.6rem] h-[1.6rem] text-blue-700" name="search-outline"></ion-icon>
+        <span class="text-[1.3rem] font-medium text-blue-900">{{search}}</span>
+        <button (click)="clearSearchFilter()" class="ml-[0.4rem]">
+          <ion-icon class="w-[1.6rem] h-[1.6rem] text-blue-700" name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div *ngIf="orderBy" class="px-[1.2rem] py-[0.6rem] bg-purple-100 rounded-full flex items-center gap-[0.6rem]">
+        <ion-icon class="w-[1.6rem] h-[1.6rem] text-purple-700" name="swap-vertical-outline"></ion-icon>
+        <span class="text-[1.3rem] font-medium text-purple-900">{{orderBy}}</span>
+        <button (click)="clearOrderFilter()" class="ml-[0.4rem]">
+          <ion-icon class="w-[1.6rem] h-[1.6rem] text-purple-700" name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div *ngIf="filterBy" class="px-[1.2rem] py-[0.6rem] bg-green-100 rounded-full flex items-center gap-[0.6rem]">
+        <ion-icon class="w-[1.6rem] h-[1.6rem] text-green-700" name="funnel-outline"></ion-icon>
+        <span class="text-[1.3rem] font-medium text-green-900">{{filterBy}}</span>
+        <button (click)="clearStatusFilter()" class="ml-[0.4rem]">
+          <ion-icon class="w-[1.6rem] h-[1.6rem] text-green-700" name="close-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido con carreras o estados vacíos -->
+  <ng-container *ngIf="allRides.length; else emptyState">
+
+    <!-- Mostrar carreras filtradas -->
+    <div *ngIf="rides.length; else noResults" class="px-[1rem] pt-[1rem]">
+      <app-ride *ngFor="let ride of rides" [historyRide]="true" [ride]="ride"></app-ride>
+    </div>
+
+    <!-- Estado cuando hay carreras pero ninguna coincide con el filtro -->
+    <ng-template #noResults>
+      <div class="flex flex-col justify-center items-center h-[60vh] text-gray-500 px-[3rem]">
+        <ion-icon class="w-[8rem] h-[8rem] text-gray-300 mb-[2rem]" name="search-outline"></ion-icon>
+        <span class="font-semibold text-[2rem] text-center">No se encontraron resultados</span>
+        <span class="text-[1.5rem] text-center mt-[1rem] mb-[2rem]">
+          No hay carreras que coincidan con los filtros aplicados
+        </span>
+        <button
+          (click)="clearFilters()"
+          class="px-[2rem] py-[1.2rem] bg-blue-600 text-white rounded-[1rem] font-semibold text-[1.5rem] active:bg-blue-700 transition-colors">
+          Limpiar filtros
+        </button>
+      </div>
+    </ng-template>
 
     <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
       <ion-infinite-scroll-content
@@ -30,9 +94,12 @@
     </ion-infinite-scroll>
   </ng-container>
 
+  <!-- Estado cuando no hay ninguna carrera en absoluto -->
   <ng-template #emptyState>
-    <div class="flex justify-center font-semibold text-[2rem] items-center h-full text-gray-500">
-      No hay historial de carreras.
+    <div class="flex flex-col justify-center items-center h-[60vh] text-gray-500 px-[3rem]">
+      <ion-icon class="w-[8rem] h-[8rem] text-gray-300 mb-[2rem]" name="document-text-outline"></ion-icon>
+      <span class="font-semibold text-[2rem] text-center">No hay historial de carreras</span>
+      <span class="text-[1.5rem] text-center mt-[1rem]">Tus carreras aparecerán aquí una vez completadas</span>
     </div>
   </ng-template>
 </ion-content>

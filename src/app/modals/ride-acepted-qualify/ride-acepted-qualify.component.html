@@ -1,19 +1,18 @@
 <ion-content>
-  <div class="w-full h-full flex flex-col justify-between items-center p-8">
+  <div class="ride-acepted-qualify">
     <card class="w-full">
       <card-body>
-        <label class="text-black text-[2.5rem] font-black">Calificar servicio</label>
-        <label class="text-black text-[1.6rem] font-normal text-center">
+        <label class="ride-acepted-qualify__title">Calificar servicio</label>
+        <label class="ride-acepted-qualify__text">
           Dejanos saber cual fue tú experiencia <br> prestando este servicio
         </label>
 
-
-      <ion-select placeholder="Comentario" toggleIcon="caret-down-sharp" class="input-theme !bg-white !border !border-solid !border-[#D9D9D9]">
-        <ion-select-option *ngFor="let coment of [1,1,1,1,1,1,1,1,1,1,1]; let i = index" [value]="i">Comentario {{i + 1}}</ion-select-option>
-      </ion-select>
+        <ion-select placeholder="Comentario" toggleIcon="caret-down-sharp" class="input-theme ride-acepted-qualify__select">
+          <ion-select-option *ngFor="let coment of [1,1,1,1,1,1,1,1,1,1,1]; let i = index" [value]="i">Comentario {{i + 1}}</ion-select-option>
+        </ion-select>
       </card-body>
     </card>
 
-    <button (click)="calificar()" class="button-theme !bg-black !text-white">Calificar</button>
+    <button (click)="calificar()" class="button-theme ride-acepted-qualify__submit">Calificar</button>
   </div>
 </ion-content>

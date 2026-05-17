@@ -68,8 +68,7 @@ export class AppComponent {
     try {
       if (Capacitor.isNativePlatform()) {
         await StatusBar.setStyle({ style: Style.Dark });
-        await StatusBar.setOverlaysWebView({ overlay: false });
-        await StatusBar.setBackgroundColor({ color: '#ffffff' });
+        await StatusBar.setOverlaysWebView({ overlay: true });
         await new Promise(resolve => setTimeout(resolve, 100));
       }
     } catch (error) {

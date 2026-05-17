@@ -1,0 +1,13 @@
+.drivers-found-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.drivers-found-slide {
+  overflow: auto;
+
+  &--animated {
+    height: 100%;
+    overflow-y: auto;
+  }
+}

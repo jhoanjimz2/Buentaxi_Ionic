@@ -1,5 +1,5 @@
 <app-header-tabs [icon_notification]="false" [icon_logout]="(mode === 'conductor') ? true : false"></app-header-tabs>
-<ion-content>
+<ion-content class="no-safe-area">
 
   <label *ngIf="mode === 'conductor'" class="title-card-menu">Configuración de la cuenta</label>
   <card  *ngIf="mode === 'conductor'" class="!mt-0">

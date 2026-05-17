@@ -1,20 +1,20 @@
-<div class="px-[2rem] h-full w-full bg-black bg-opacity-70 backdrop-blur-md flex justify-center items-center">
+<div class="ride-acepted-alerts">
   <ng-container *ngIf="modalConfig[type_alert] as config">
-    <div class="w-full h-auto bg-white rounded-[2rem] flex flex-col justify-center items-center px-[1.8rem] py-[2.3rem] gap-8">
+    <div class="ride-acepted-alerts__card">
 
-      <label class="text-title !text-[1.8rem]">
+      <label class="text-title ride-acepted-alerts__title">
         {{ config.title }}
       </label>
 
-      <label class="text-title !font-light text-center">
+      <label class="text-title ride-acepted-alerts__message">
         {{ config.message }}
       </label>
 
-      <div class="w-full flex flex-row items-center justify-center gap-4">
-        <button class="button-theme !w-[15rem]" (click)="accept()">
+      <div class="ride-acepted-alerts__btn-container">
+        <button class="button-theme ride-acepted-alerts__btn" (click)="accept()">
           {{ config.primary }}
         </button>
-        <button class="button-theme !w-[15rem]" (click)="cancel()">Cancelar</button>
+        <button class="button-theme ride-acepted-alerts__btn" (click)="cancel()">Cancelar</button>
       </div>
     </div>
   </ng-container>

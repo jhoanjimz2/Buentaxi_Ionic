@@ -1,86 +1,154 @@
-<card class="!mx-0 !p-0 !pb-[2.5rem] !gap-0">
+<card class="ride-card">
+  <card-body class="ride-card__body">
 
-  <card-body>
-
-    <div class="w-full flex items-center justify-between px-[2rem] pt-[2.5rem]">
-      <label *ngIf="historyRide" class="font-[900] text-black text-4xl">
-        {{ ride?.created_at | date: 'dd/MM/yyyy' }}
-      </label>
-      <label *ngIf="!historyRide" class="font-[900] text-black text-4xl"></label>
-
-      <div *ngIf="!ride?.passenger_price">
-        <div *ngIf="ride?.destination" class="flex flex-col">
-          <span class="block text-end font-[900] text-black text-4xl">
-            ${{ ride?.price | formattNumber }}
-          </span>
-          <span class="block text-end font-[500] text-gray-500 text-2xl">
-            taxímetro
-          </span>
-        </div>
-        <div *ngIf="!ride?.destination" class="flex flex-col">
-          <span class="block text-end font-[900] text-black text-4xl">$</span>
-          <span class="block text-end font-[500] text-gray-500 text-2xl">
-            Sin especificar destino
-          </span>
-        </div>
-      </div>
-
-      <div *ngIf="ride?.passenger_price" class="flex flex-col">
-        <span class="font-[900] text-[#22C55E] text-4xl text-end">
-          ${{ ride?.passenger_price | formattNumber }}
+    <!-- Header con fecha y precio -->
+    <div class="ride-card__header">
+      <!-- Fecha (solo en historial) -->
+      <div *ngIf="historyRide" class="ride-card__date-group">
+        <span class="ride-card__date-day">
+          {{ ride?.created_at | date: 'EEEE' }}
         </span>
-        <span class="block text-end font-[500] text-gray-500 text-2xl">
-          ofertado
-        </span>
-
-        <span class="block text-end font-[900] text-black text-2xl">
-          ${{ ride?.price | formattNumber }}
-        </span>
-        <span class="block text-end font-[500] text-gray-500 text-2xl">
-          taxímetro
+        <span class="ride-card__date-full">
+          {{ ride?.created_at | date: 'dd/MM/yyyy' }}
         </span>
       </div>
+      <div *ngIf="!historyRide" class="ride-card__spacer"></div>
 
+      <!-- Precio -->
+      <div class="ride-card__price-group">
+        <!-- Sin precio de pasajero -->
+        <ng-container *ngIf="!ride?.passenger_price">
+          <div *ngIf="ride?.destination" class="ride-card__price-box">
+            <span class="ride-card__price-amount">
+              ${{ ride?.price | formattNumber }}
+            </span>
+            <div class="ride-card__price-type">
+              <div class="ride-card__price-dot"></div>
+              <span class="ride-card__price-label">
+                Taxímetro
+              </span>
+            </div>
+          </div>
+          <div *ngIf="!ride?.destination" class="ride-card__price-box">
+            <span class="ride-card__price-amount ride-card__price-amount--empty">$—</span>
+            <span class="ride-card__price-label ride-card__price-label--empty">
+              Sin destino
+            </span>
+          </div>
+        </ng-container>
 
+        <!-- Con precio de pasajero -->
+        <ng-container *ngIf="ride?.passenger_price">
+          <div class="ride-card__offer-box">
+            <span class="ride-card__offer-amount">
+              ${{ ride?.passenger_price | formattNumber }}
+            </span>
+            <div class="ride-card__offer-type">
+              <ion-icon class="ride-card__offer-icon" name="checkmark-circle"></ion-icon>
+              <span class="ride-card__offer-label">
+                Ofertado
+              </span>
+            </div>
+          </div>
 
-    </div>
-    <div class="w-full h-3 bg-gray-400 overflow-hidden">
-      <div class="h-full bg-green-500 transition-all duration-100 ease-linear" [style.width.%]="progress"></div>
-    </div>
-
-    <div class="w-full px-[2rem] flex flex-col gap-[1.8rem]">
-
-      <div class="flex flex-row justify-start items-start gap-[1rem]">
-        <ion-icon class="w-[2.4rem] h-[2.4rem] flex-shrink-0" name="buentaxi-origen"></ion-icon>
-        <div class="flex-1 min-w-0">
-          <span class="block font-bold text-gray-500 text-xl mb-[0.2rem]">Origen</span>
-          <span class="block font-bold text-black text-4xl">{{ ride?.origin | removeLocation }}</span>
-          <span class="block font-light text-black text-2xl">{{ ride?.description_origin }}</span>
-        </div>
-      </div>
-
-      <div class="flex flex-row justify-start items-start gap-[1rem]">
-        <ion-icon class="w-[2.4rem] h-[2.4rem] flex-shrink-0" name="buentaxi-destino"></ion-icon>
-        <div class="flex-1 min-w-0">
-          <span class="block font-bold text-gray-500 text-xl mb-[0.2rem]">Destino</span>
-          <span *ngIf="ride?.destination" class="block font-bold text-black text-4xl">{{ ride?.destination | removeLocation }}</span>
-          <span *ngIf="ride?.destination" class="block font-light text-black text-2xl">{{ ride?.description_destination }}</span>
-          <span *ngIf="!ride?.destination" class="block font-bold text-black text-4xl">Sin especificar destino</span>
-        </div>
-      </div>
-
-      <div *ngIf="!historyRide" class="flex flex-row justify-center items-center gap-[1rem]">
-        <button (click)="openModalAceptOmitRide(true)" class="button-theme !bg-black !w-[9.8rem] !h-[4.1rem] !rounded-[3.2rem] !text-white">Aceptar</button>
-        <button (click)="openModalAceptOmitRide(false)" class="button-theme !bg-black !w-[9.8rem] !h-[4.1rem] !rounded-[3.2rem] !text-white">Omitir</button>
+          <div class="ride-card__meter-box">
+            <span class="ride-card__meter-label">
+              Taxímetro:
+            </span>
+            <span class="ride-card__meter-amount">
+              ${{ ride?.price | formattNumber }}
+            </span>
+          </div>
+        </ng-container>
       </div>
     </div>
 
+    <!-- Barra de progreso (solo si no es historial) -->
+    <div *ngIf="!historyRide" class="ride-card__progress-container">
+      <div class="ride-card__progress-bar"
+           [style.width.%]="progress">
+      </div>
+    </div>
 
-    <div *ngIf="historyRide" class="flex w-full justify-center items-center h-[3.1rem] text-title"
-      [ngClass]="ride?.status! | rideStatus:'classes'">
-      {{ ride?.status! | rideStatus:'text' }}
+    <!-- Contenido principal -->
+    <div class="ride-card__content">
+
+      <!-- Origen -->
+      <div class="ride-card__location-row">
+        <div class="ride-card__location-icon-col">
+          <div class="ride-card__location-dot ride-card__location-dot--origin"></div>
+          <div class="ride-card__location-line"></div>
+        </div>
+        <div class="ride-card__location-info">
+          <div class="ride-card__location-title-row">
+            <span class="ride-card__location-title">Origen</span>
+          </div>
+          <span class="ride-card__location-address">
+            {{ ride?.origin | removeLocation }}
+          </span>
+          <span *ngIf="ride?.description_origin" class="ride-card__location-desc">
+            {{ ride?.description_origin }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Destino -->
+      <div class="ride-card__location-row">
+        <div class="ride-card__location-icon-col">
+          <div class="ride-card__location-dot ride-card__location-dot--dest"></div>
+        </div>
+        <div class="ride-card__location-info">
+          <div class="ride-card__location-title-row">
+            <span class="ride-card__location-title">Destino</span>
+          </div>
+          <ng-container *ngIf="ride?.destination">
+            <span class="ride-card__location-address">
+              {{ ride?.destination | removeLocation }}
+            </span>
+            <span *ngIf="ride?.description_destination" class="ride-card__location-desc">
+              {{ ride?.description_destination }}
+            </span>
+          </ng-container>
+          <div *ngIf="!ride?.destination" class="ride-card__no-dest">
+            <ion-icon class="ride-card__no-dest-icon" name="help-circle-outline"></ion-icon>
+            <span class="ride-card__no-dest-text">Sin destino especificado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de acción (solo si no es historial) -->
+      <div *ngIf="!historyRide" class="ride-card__actions">
+        <button
+          (click)="openModalAceptOmitRide(true)"
+          class="ride-card__btn ride-card__btn--accept">
+          <ion-icon class="ride-card__btn-icon" name="checkmark-circle"></ion-icon>
+          <span>Aceptar</span>
+        </button>
+        <button
+          (click)="openModalAceptOmitRide(false)"
+          class="ride-card__btn ride-card__btn--omit">
+          <ion-icon class="ride-card__btn-icon" name="close-circle"></ion-icon>
+          <span>Omitir</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Badge de estado (solo en historial) -->
+    <div *ngIf="historyRide" class="ride-card__status-wrapper">
+      <div class="ride-card__status"
+        [ngClass]="ride?.status! | rideStatus:'classes'">
+        <div class="ride-card__status-inner">
+          <div class="ride-card__status-dot"
+               [ngClass]="{
+                 'ride-card__status-dot--completed': (ride?.status! | rideStatus:'classes').includes('completed'),
+                 'ride-card__status-dot--skipped': (ride?.status! | rideStatus:'classes').includes('skipped'),
+                 'ride-card__status-dot--cancelled': (ride?.status! | rideStatus:'classes').includes('cancelled')
+               }">
+          </div>
+          <span>{{ ride?.status! | rideStatus:'text' }}</span>
+        </div>
+      </div>
     </div>
 
   </card-body>
-
 </card>

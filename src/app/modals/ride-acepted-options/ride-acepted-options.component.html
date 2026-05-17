@@ -1,6 +1,6 @@
-<div class="w-full h-full flex flex-col justify-start items-center pt-8 bg-[#F2F2F2]">
+<div class="ride-acepted-options">
 
-  <label class="text-black font-black text-[2.5rem]">¿Algo salió mal?</label>
+  <label class="ride-acepted-options__title">¿Algo salió mal?</label>
 
   <swiper-container
     #swiperContainer
@@ -54,14 +54,14 @@
     </swiper-slide>
 
     <swiper-slide>
-      <div class="w-full h-full flex flex-col p-8 gap-8">
+      <div class="ride-acepted-options__slide-content">
         <textarea
-          class="w-full border border-solid border-[#1e1e1e90] rounded-[.8rem] bg-white p-4 text-[1.6rem]"
+          class="ride-acepted-options__textarea"
           rows="6"
           [value]="''"
           placeholder="Describe cual es tu problema">
         </textarea>
-        <button (click)="closeModal()" class="button-theme !bg-black !text-white">Enviar</button>
+        <button (click)="closeModal()" class="button-theme ride-acepted-options__submit">Enviar</button>
       </div>
     </swiper-slide>
   </swiper-container>

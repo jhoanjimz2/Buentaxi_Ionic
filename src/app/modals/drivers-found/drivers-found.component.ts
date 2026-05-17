@@ -1,5 +1,5 @@
 import { CommonModule }                                                                    from '@angular/common';
-import { Component, ViewChild, ElementRef, AfterViewInit, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, CUSTOM_ELEMENTS_SCHEMA, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Observable, Subscription }                                                        from 'rxjs';
 import { DriverCardComponent }                                                             from 'src/app/components/driver-card/driver-card.component';
 import { FormNotRecommendComponent }                                                       from 'src/app/components/form-not-recommend/form-not-recommend.component';
@@ -14,6 +14,7 @@ import { ShareImageService }                                                    
 
 @Component({
   selector: 'app-drivers-found',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './drivers-found.component.html',
   styleUrls: ['./drivers-found.component.scss'],
   imports: [
@@ -31,6 +32,7 @@ export class DriversFoundComponent implements AfterViewInit {
   private qualifyService = inject(QualifyService);
   private commentsQualifyService = inject(CommentsQualifyService);
   private shareImageService = inject(ShareImageService);
+  private cd = inject(ChangeDetectorRef);
 
   swiperInstance: any;
 
@@ -45,9 +47,9 @@ export class DriversFoundComponent implements AfterViewInit {
   shareError: string | null = null;
 
   constructor(){
-    this.autoSubscribe(this.qualifyService.getDrivers(), v => this.drivers = v);
-    this.autoSubscribe(this.qualifyService.getDriverSelect(), v => this.driverSelect = v);
-    this.autoSubscribe(this.qualifyService.getMyDevice(), v => this.myDevice = v);
+    this.autoSubscribe(this.qualifyService.getDrivers(), v => { this.drivers = v; this.cd.markForCheck(); });
+    this.autoSubscribe(this.qualifyService.getDriverSelect(), v => { this.driverSelect = v; this.cd.markForCheck(); });
+    this.autoSubscribe(this.qualifyService.getMyDevice(), v => { this.myDevice = v; this.cd.markForCheck(); });
   }
 
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
@@ -90,6 +92,7 @@ export class DriversFoundComponent implements AfterViewInit {
 
     this.isSharing = true;
     this.shareError = null;
+    this.cd.markForCheck();
 
     try {
       this.swiperInstance.slideTo(3, 300);
@@ -105,6 +108,7 @@ export class DriversFoundComponent implements AfterViewInit {
       setTimeout(() => {
         this.isSharing = false;
         this.shareError = null;
+        this.cd.markForCheck();
       }, 1000);
     }
   }
@@ -156,6 +160,7 @@ export class DriversFoundComponent implements AfterViewInit {
       next: (response) => {
         this.commentsVehicle = response.vehicle;
         this.commentsDriver = response.driver;
+        this.cd.markForCheck();
       }
     });
   }
@@ -165,6 +170,7 @@ export class DriversFoundComponent implements AfterViewInit {
       next: (response) => {
         this.commentsVehicle = response.vehicle;
         this.commentsDriver = response.driver;
+        this.cd.markForCheck();
       }
     });
   }

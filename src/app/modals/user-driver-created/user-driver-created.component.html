@@ -1,19 +1,19 @@
 <ion-content>
 
-  <div class="flex flex-col justify-center gap-[5.2rem] items-center h-full p-[2rem]">
+  <div class="user-driver-created">
 
-    <ion-icon name="buentaxi-check-true" class="w-[10rem] h-[10rem]"></ion-icon>
+    <ion-icon name="buentaxi-check-true" class="user-driver-created__icon"></ion-icon>
 
-    <label class="font-bold text-[2rem] text-black">{{'¡Bienvenid@!'}}</label>
+    <label class="user-driver-created__title">{{'¡Bienvenid@!'}}</label>
 
-    <label class="text-center text-[2rem]">
+    <label class="user-driver-created__text">
       ¡Bienvenid&#64; a BuenTaxi
-      <span class="font-bold">{{driverResponse.name}}</span>
+      <span class="user-driver-created__name">{{driverResponse.name}}</span>
       , ya puedes empezar a trabajar con BuenTaxi, Recuerda
       siempre ofrecer el mejor servicio posible
     </label>
 
-    <button class="button-theme" (click)="goToLogin()">Continuar</button>
+    <button class="button-theme user-driver-created__btn" (click)="goToLogin()">Continuar</button>
 
   </div>
 

@@ -1,12 +1,12 @@
-// new-ride-notification.component.ts
 import { CommonModule }      from '@angular/common';
-import { Component, Input }  from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy }  from '@angular/core';
 import { IonicModule }       from '@ionic/angular';
 import { Ride }              from 'src/app/interfaces/rides/rides';
 import { FormattNumberPipe } from 'src/app/pipes/formatt-number.pipe';
 
 @Component({
   selector: 'app-new-ride-notification',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './new-ride-notification.component.html',
   styleUrls: ['./new-ride-notification.component.scss'],
   standalone: true,

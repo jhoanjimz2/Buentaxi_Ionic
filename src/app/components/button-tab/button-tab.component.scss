@@ -1,0 +1,22 @@
+.button-tab {
+  &__icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  &__indicator {
+    margin-top: 1rem;
+    transition: all 300ms ease-in-out;
+    width: 5.3rem;
+
+    &--active {
+      display: block;
+      transform: translateY(0);
+    }
+
+    &--inactive {
+      display: none;
+      transform: translateY(-0.5rem);
+    }
+  }
+}

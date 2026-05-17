@@ -1,4 +1,4 @@
-import { Component, inject, Input }            from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy, ChangeDetectorRef }            from '@angular/core';
 import { ModalController }                     from '@ionic/angular';
 import { RidesService }                        from 'src/app/services/rides.service';
 import { Ride }                                from 'src/app/interfaces/rides/rides';
@@ -11,6 +11,7 @@ import { RideInCourseService }                 from 'src/app/services/ride-in-co
 
 @Component({
   selector: 'app-acept-omit-ride',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './acept-omit-ride.component.html',
   styleUrls: ['./acept-omit-ride.component.scss'],
   imports: [
@@ -25,12 +26,16 @@ export class AceptOmitRideComponent {
   private ridesService = inject(RidesService);
   private rideInCourseService = inject(RideInCourseService);
   private profileService = inject(ProfileService);
+  private cd = inject(ChangeDetectorRef);
 
   subscriptions: Subscription[] = [];
-  profile: ProfileUser | null = null
+  profile: ProfileUser | null = null;
 
   constructor() {
-    this.autoSubscribe(this.profileService.profile, v => this.profile = v);
+    this.autoSubscribe(this.profileService.profile, v => {
+      this.profile = v;
+      this.cd.markForCheck();
+    });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);
@@ -53,7 +58,7 @@ export class AceptOmitRideComponent {
       next: () => {
         this.modalCtrl.dismiss();
       }
-    })
+    });
   }
   cancelar() {
     this.modalCtrl.dismiss();

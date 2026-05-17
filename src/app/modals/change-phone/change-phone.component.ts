@@ -1,4 +1,4 @@
-import { Component, inject }                                                            from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy }                                                            from '@angular/core';
 import { ModalController }                                                              from '@ionic/angular';
 import { VerifyPhoneComponent }                                                         from '../verify-phone/verify-phone.component';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
@@ -7,6 +7,7 @@ import { CardBodyComponent, CardComponent }                                     
 
 @Component({
   selector: 'app-change-phone',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './change-phone.component.html',
   styleUrls: ['./change-phone.component.scss'],
   imports: [

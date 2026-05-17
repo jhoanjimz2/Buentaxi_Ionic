@@ -1,4 +1,4 @@
-import { Component, inject, OnInit }                                                    from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy, ChangeDetectorRef }                                                    from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
 import { Router }                                                                       from '@angular/router';
 import { ModalController }                                                              from '@ionic/angular';
@@ -11,6 +11,7 @@ import { CommonModule }                                                         
 
 @Component({
   selector: 'app-pre-register-driver',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pre-register-driver.page.html',
   styleUrls: ['./pre-register-driver.page.scss'],
   imports: [
@@ -29,6 +30,7 @@ export class PreRegisterDriverPage {
   private modalCtrl = inject(ModalController);
   private router = inject(Router);
   private useModeService = inject(UseModeService);
+  private cd = inject(ChangeDetectorRef);
 
   form: FormGroup = this.formBuilder.group({
     cedula: new FormControl('', Validators.required),

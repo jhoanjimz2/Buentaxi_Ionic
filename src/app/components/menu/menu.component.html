@@ -6,57 +6,57 @@
   type="overlay">
 
   <ion-header>
-    <section class="section-header-menu">
-      <div class="header-top">
-        <div class="title-badge-wrapper">
-          <h1>Notificaciones</h1>
-          <ion-badge *ngIf="unreadCount > 0" color="danger">{{ unreadCount }}</ion-badge>
+    <section class="menu__header-section">
+      <div class="menu__header-top">
+        <div class="menu__title-wrapper">
+          <h1 class="menu__title">Notificaciones</h1>
+          <ion-badge *ngIf="unreadCount > 0" color="danger" class="menu__badge">{{ unreadCount }}</ion-badge>
         </div>
       </div>
 
-      <div class="header-actions" *ngIf="notifications.length > 0">
+      <div class="menu__header-actions" *ngIf="notifications.length > 0">
         <button
-          class="action-btn read-btn"
+          class="menu__action-btn menu__action-btn--read"
           (click)="markAllAsRead()"
           [disabled]="unreadCount === 0">
-          <ion-icon name="checkmark-done-outline"></ion-icon>
-          <span>Marcar todo</span>
+          <ion-icon name="checkmark-done-outline" class="menu__action-icon"></ion-icon>
+          <span class="menu__action-text">Marcar todo</span>
         </button>
         <button
-          class="action-btn delete-btn"
+          class="menu__action-btn menu__action-btn--delete"
           (click)="clearAll()">
-          <ion-icon name="trash-outline"></ion-icon>
-          <span>Eliminar</span>
+          <ion-icon name="trash-outline" class="menu__action-icon"></ion-icon>
+          <span class="menu__action-text">Eliminar</span>
         </button>
       </div>
     </section>
   </ion-header>
 
-  <ion-content>
-    <app-tab-bar class="top-position"></app-tab-bar>
+  <ion-content class="menu__content no-safe-area">
+    <app-tab-bar class="menu__tab-bar menu__tab-bar--top"></app-tab-bar>
 
     <!-- Lista de notificaciones -->
-    <section class="notifications-container" *ngIf="notifications.length > 0">
+    <section class="menu__notifications" *ngIf="notifications.length > 0">
       <ion-menu-toggle>
         <div
           *ngFor="let notification of notifications"
-          class="notification-wrapper"
-          [class.unread]="!notification.isRead"
+          class="menu__notification-item"
+          [class.menu__notification-item--unread]="!notification.isRead"
           (click)="onNotificationClick(notification)">
             <app-new-ride-notification
             [ride]="notification.ride"
             ></app-new-ride-notification>
-            <div class="notification-indicator" *ngIf="!notification.isRead"></div>
+            <div class="menu__notification-indicator" *ngIf="!notification.isRead"></div>
         </div>
       </ion-menu-toggle>
     </section>
 
     <!-- Estado vacío -->
-    <section class="empty-state" *ngIf="notifications.length === 0">
-      <ion-icon name="notifications-off-outline"></ion-icon>
-      <p>No tienes notificaciones</p>
+    <section class="menu__empty-state" *ngIf="notifications.length === 0">
+      <ion-icon name="notifications-off-outline" class="menu__empty-icon"></ion-icon>
+      <p class="menu__empty-text">No tienes notificaciones</p>
     </section>
 
-    <app-tab-bar class="bottom-position"></app-tab-bar>
+    <app-tab-bar class="menu__tab-bar menu__tab-bar--bottom"></app-tab-bar>
   </ion-content>
 </ion-menu>

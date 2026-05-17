@@ -1,4 +1,4 @@
-<div class="h-[100%] w-full bg-black bg-opacity-70 backdrop-blur-md flex flex-col justify-center items-center gap-[1rem]">
+<div class="seat-data-profile">
 
   <swiper-container
     #swiperContainer
@@ -6,21 +6,21 @@
     loop="false"
     allow-touch-move="false"
     pagination="false"
-    class="w-full h-full"
+    class="seat-data-profile__swiper"
   >
-    <swiper-slide class="flex flex-col justify-center items-center gap-[3.2rem]">
-      <ion-avatar class="w-[25rem] h-[25rem]">
-        <img class="w-full h-full object-cover" [src]="image ? image : 'assets/custom-icons/placeholder_image.svg'" />
+    <swiper-slide class="seat-data-profile__slide">
+      <ion-avatar class="seat-data-profile__avatar">
+        <img class="seat-data-profile__img" [src]="image ? image : 'assets/custom-icons/placeholder_image.svg'" />
       </ion-avatar>
-      <button *ngIf="image" (click)="omitir('image')" class="button-theme !w-[21.1rem]">Guardar</button>
-      <button (click)="takePicture()" class="button-theme !w-[21.1rem]">Tomar o Seleccionar foto</button>
-      <button *ngIf="!image" (click)="omitir('image')" class="button-theme !w-[21.1rem]">Omitir</button>
+      <button *ngIf="image" (click)="omitir('image')" class="button-theme seat-data-profile__btn">Guardar</button>
+      <button (click)="takePicture()" class="button-theme seat-data-profile__btn">Tomar o Seleccionar foto</button>
+      <button *ngIf="!image" (click)="omitir('image')" class="button-theme seat-data-profile__btn">Omitir</button>
     </swiper-slide>
     <swiper-slide>
-      <form (ngSubmit)="save()" [formGroup]="form" class="flex flex-col justify-center items-center gap-[3.2rem] w-full h-full">
-        <input class="input-theme !w-[25rem]" placeholder="Ingresa tú nombre" formControlName="name" name="name">
-        <button type="submit" class="button-theme !w-[21.1rem]">Guardar</button>
-        <button type="button" (click)="omitir('name')" class="button-theme !w-[21.1rem]">Omitir</button>
+      <form (ngSubmit)="save()" [formGroup]="form" class="seat-data-profile__form">
+        <input class="input-theme seat-data-profile__input" placeholder="Ingresa tú nombre" formControlName="name" name="name">
+        <button type="submit" class="button-theme seat-data-profile__btn">Guardar</button>
+        <button type="button" (click)="omitir('name')" class="button-theme seat-data-profile__btn">Omitir</button>
       </form>
     </swiper-slide>
   </swiper-container>

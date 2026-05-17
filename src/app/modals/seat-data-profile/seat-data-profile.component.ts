@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild }             from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef }             from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
 import { CameraSource }                                                                 from '@capacitor/camera';
 import { ModalController }                                                              from '@ionic/angular';
@@ -9,6 +9,7 @@ import { CommonModule }                                                         
 
 @Component({
   selector: 'app-seat-data-profile',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './seat-data-profile.component.html',
   styleUrls: ['./seat-data-profile.component.scss'],
   imports: [
@@ -25,6 +26,7 @@ export class SeatDataProfileComponent {
   private formBuilder = inject(FormBuilder);
   private cameraService = inject(CameraService);
   private profileDataUserService = inject(ProfileDataUserService);
+  private cd = inject(ChangeDetectorRef);
 
   swiperInstance: any;
 
@@ -38,7 +40,8 @@ export class SeatDataProfileComponent {
     this.profileDataUserService.profileData$.subscribe(data => {
       if (data) {
         this.image = data.image;
-        this.form.controls['name'].setValue(data.name)
+        this.form.controls['name'].setValue(data.name);
+        this.cd.markForCheck();
       }
     });
   }
@@ -66,6 +69,7 @@ export class SeatDataProfileComponent {
     try {
       const result = await this.cameraService.getPhoto(CameraSource.Prompt);
       this.image = result.imageUrl;
+      this.cd.markForCheck();
     } catch (err) {
     }
   }

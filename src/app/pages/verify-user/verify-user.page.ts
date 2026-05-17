@@ -1,4 +1,4 @@
-import { Component, inject }                                                            from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy }                                                            from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
 import { ModalController }                                                              from '@ionic/angular';
 import { AuthService }                                                                  from 'src/app/core/auth/auth.service';
@@ -12,6 +12,7 @@ import { OnlyNumbersDirective }                                                 
 
 @Component({
   selector: 'app-verify-user',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './verify-user.page.html',
   styleUrls: ['./verify-user.page.scss'],
   imports: [
@@ -38,7 +39,9 @@ export class VerifyUserPage {
   }
 
   verifyCedula() {
-    this.authService.numberIdentity(this.form.controls['cedula'].value.toString());
+    this.verifyPhone()
+    return;
+    this.authService.setIdentityNumber(this.form.controls['cedula'].value.toString());
     this.authService.verifyUserSendCode().subscribe({
       next: () => this.verifyPhone()
     })

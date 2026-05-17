@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild }     from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef }     from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router }                                                               from '@angular/router';
 import { ModalController }                                                      from '@ionic/angular';
@@ -10,6 +10,7 @@ import { CardBodyComponent, CardComponent }                                     
 
 @Component({
   selector: 'app-change-password',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
   imports: [
@@ -28,6 +29,7 @@ export class ChangePasswordComponent  {
   private modalCtrl = inject(ModalController);
   private router = inject(Router);
   private authService = inject(AuthService);
+  private cd = inject(ChangeDetectorRef);
 
   form: FormGroup = this.formBuilder.group({
     password: new FormControl('', Validators.required),
@@ -44,7 +46,10 @@ export class ChangePasswordComponent  {
   showConfirmPassword = false;
 
   constructor() {
-    this.autoSubscribe(this.authService.getDriverResponse(), v => this.driverResponse = v);
+    this.autoSubscribe(this.authService.getDriverResponse(), v => {
+      this.driverResponse = v;
+      this.cd.markForCheck();
+    });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);
@@ -65,8 +70,11 @@ export class ChangePasswordComponent  {
       this.form.controls['password'].value,
       this.form.controls['confirm_password'].value
     ).subscribe({
-      next: (response) => this.swiperInstance.slideTo(1, 300)
-    })
+      next: (response) => {
+        this.swiperInstance.slideTo(1, 300);
+        this.cd.markForCheck();
+      }
+    });
   }
   goToLogin() {
     this.modalCtrl.dismiss();

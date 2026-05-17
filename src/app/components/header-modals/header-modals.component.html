@@ -1,8 +1,7 @@
-<ion-header class="ion-no-border">
-  <div class="w-full h-[7rem] bg-white flex items-center px-[1.5rem] relative">
-    <ion-icon class="rotate-180 text-[2rem] z-10" (click)="back()" name="buentaxi-arrow-right">
-    </ion-icon>
-    <label class="text-center text-[2rem] font-semibold text-black absolute left-1/2 transform -translate-x-1/2">
+<ion-header class="ion-no-border header-modals">
+  <div class="header-modals__container">
+    <ion-icon class="header-modals__back-icon" (click)="back()" name="buentaxi-arrow-right"></ion-icon>
+    <label class="header-modals__title">
       {{ title }}
     </label>
   </div>

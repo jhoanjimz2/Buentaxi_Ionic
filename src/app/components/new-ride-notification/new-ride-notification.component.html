@@ -1,37 +1,30 @@
 <ion-card class="notification-card">
-
-  <ion-card-content class="notification-content">
-
-    <!-- Header -->
-    <div class="header-section">
-      <div class="origin-info">
+  <ion-card-content class="notification-card__content">
+    <div class="notification-card__header">
+      <div class="notification-card__origin">
         <ion-icon name="location-outline" color="medium"></ion-icon>
-        <span class="origin-text">{{ ride?.origin }}</span>
+        <span class="notification-card__origin-text">{{ ride?.origin }}</span>
       </div>
-      <span class="time-text">{{ getTimeAgo(ride?.created_at!) }}</span>
+      <span class="notification-card__time-text">{{ getTimeAgo(ride?.created_at!) }}</span>
     </div>
 
-    <!-- Divider -->
-    <div class="divider"></div>
+    <div class="notification-card__divider"></div>
 
-    <!-- Precio sin oferta -->
-    <div *ngIf="!ride?.passenger_price" class="price-section">
-      <span class="price-value">${{ ride?.price | formattNumber }}</span>
-      <span class="price-label">Taxímetro</span>
+    <div *ngIf="!ride?.passenger_price" class="notification-card__prices">
+      <span class="notification-card__price-value">${{ ride?.price | formattNumber }}</span>
+      <span class="notification-card__price-label">Taxímetro</span>
     </div>
 
-    <!-- Precio con oferta -->
-    <div *ngIf="ride?.passenger_price" class="price-section">
-      <div class="price-group">
-        <span class="price-value offer">${{ ride?.passenger_price | formattNumber }}</span>
-        <span class="price-label">Oferta</span>
+    <div *ngIf="ride?.passenger_price" class="notification-card__prices">
+      <div class="notification-card__price-group">
+        <span class="notification-card__price-value notification-card__price-value--offer">${{ ride?.passenger_price | formattNumber }}</span>
+        <span class="notification-card__price-label">Oferta</span>
       </div>
-      <div class="price-group">
-        <span class="price-value meter">${{ ride?.price | formattNumber }}</span>
-        <span class="price-label">Taxímetro</span>
+      <div class="notification-card__price-group">
+        <span class="notification-card__price-value notification-card__price-value--meter">${{ ride?.price | formattNumber }}</span>
+        <span class="notification-card__price-label">Taxímetro</span>
       </div>
     </div>
-
   </ion-card-content>
-
 </ion-card>
+

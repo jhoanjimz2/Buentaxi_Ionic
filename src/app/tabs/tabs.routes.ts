@@ -18,7 +18,7 @@ export const routes: Routes = [
       },
       {
         path: 'coming-soon',
-        loadComponent: () => import('./coming-soon/coming-soon.component').then(m => m.ComingSoonComponent)
+        loadComponent: () => import('./coming-soon-tab/coming-soon-tab.component').then(m => m.ComingSoonTabComponent)
       },
       {
         path: 'qualify',

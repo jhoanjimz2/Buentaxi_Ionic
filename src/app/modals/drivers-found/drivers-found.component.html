@@ -4,12 +4,12 @@
   loop="false"
   allow-touch-move="false"
   pagination="false"
-  class="w-full h-full"
+  class="drivers-found-swiper"
 >
-  <swiper-slide class="overflow-y-auto h-full animate__animated animate__fadeInUp">
+  <swiper-slide class="drivers-found-slide drivers-found-slide--animated animate__animated animate__fadeInUp">
     <app-driver-card [driver]="driver" *ngFor="let driver of drivers" (action)="action($event, driver)"></app-driver-card>
   </swiper-slide>
-  <swiper-slide class="overflow-auto">
+  <swiper-slide class="drivers-found-slide">
     <app-form-qualify
       (back)="back()"
       (notRecommend)="notRecommend()"
@@ -19,7 +19,7 @@
       [driverSelect]="driverSelect"
     ></app-form-qualify>
   </swiper-slide>
-  <swiper-slide class="overflow-auto">
+  <swiper-slide class="drivers-found-slide">
     <app-form-not-recommend
       [commentsDriver]="commentsDriver"
       [myDevice]="myDevice"
@@ -27,7 +27,7 @@
       (back)="backNotRecommend()">
     </app-form-not-recommend>
   </swiper-slide>
-  <swiper-slide class="overflow-auto">
+  <swiper-slide class="drivers-found-slide">
     <app-share-info
       [driverSelect]="driverSelect">
     </app-share-info>

@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, Input, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { Component, ViewChild, ElementRef, Input, CUSTOM_ELEMENTS_SCHEMA, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router }                                                                  from '@angular/router';
 import { ModalController }                                                         from '@ionic/angular';
 import { CountdownTimerComponent }                                                 from 'src/app/components/countdown-timer/countdown-timer.component';
@@ -17,6 +17,7 @@ import { CommonModule }                                                         
 
 @Component({
   selector: 'app-verify-phone',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './verify-phone.component.html',
   styleUrls: ['./verify-phone.component.scss'],
   imports: [
@@ -40,6 +41,7 @@ export class VerifyPhoneComponent {
   private profileService = inject(ProfileService);
   private activeService = inject(ActiveService);
   private rideInCourseService = inject(RideInCourseService);
+  private cd = inject(ChangeDetectorRef);
 
   sendNewCode: boolean = false;
   codeValid: boolean = false;
@@ -51,7 +53,10 @@ export class VerifyPhoneComponent {
   subscriptions: Subscription[] = [];
 
   constructor() {
-    this.autoSubscribe(this.authService.getDriverResponse(), v => this.driverResponse = v);
+    this.autoSubscribe(this.authService.getDriverResponse(), v => {
+      this.driverResponse = v;
+      this.cd.markForCheck();
+    });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);
@@ -148,6 +153,7 @@ export class VerifyPhoneComponent {
   }
   onCountdownStatus(isFinished: boolean) {
     this.sendNewCode = isFinished;
+    this.cd.markForCheck();
   }
 
   onCodeChanged(code: string) {
@@ -156,6 +162,7 @@ export class VerifyPhoneComponent {
       this.codeValid = true;
       this.codeString = code;
     }
+    this.cd.markForCheck();
   }
 
   goToCreate() {
@@ -170,7 +177,7 @@ export class VerifyPhoneComponent {
     const modal = await this.modalCtrl.create({
       component: VerifyDocumentComponent,
       componentProps: { typeVerify: 'phone' },
-      cssClass: ['radius-modals', 'modal-75vh'],
+      cssClass: ['radius-modals', 'modal-90vh'],
       breakpoints: [0,1],
       initialBreakpoint: 1,
     });

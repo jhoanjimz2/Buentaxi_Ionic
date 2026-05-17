@@ -14,7 +14,7 @@ import { RespGetRide }             from '../interfaces/rides/rides';
   providedIn: 'root',
 })
 export class EchoService {
-  public echo!: Echo<'reverb'>;
+  public echo!: Echo<'pusher'>;
   private ridesService = inject(RidesService);
   private rideNotificationService = inject(RideNotificationService);
   private modalCtrl = inject(ModalController);
@@ -35,22 +35,24 @@ export class EchoService {
       });
       this.audioLoaded = true;
     } catch (error) {
-      console.error('Error loading audio:', error);
     }
   }
-
   conected() {
     (window as any).Pusher = Pusher;
     this.echo = new Echo({
-      broadcaster: 'reverb',
+      broadcaster: 'pusher',
+      cluster: 'mt1',
       key: environment.echo.key,
       wsHost: environment.echo.wsHost,
       wsPort: environment.echo.wsPort,
       wssPort: environment.echo.wssPort,
-      forceTLS: environment.echo.forceTLS,
-      enabledTransports: environment.echo.transports as ['ws', 'wss']
+      forceTLS: true,
+      encrypted: true,
+      enabledTransports: ['ws', 'wss'],
+      disableStats: true,
     });
   }
+
 
   listen(channelName: string, eventName: string, callback: (data: any) => void) {
     const channel = this.echo.channel(channelName);

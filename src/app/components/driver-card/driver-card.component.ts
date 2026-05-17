@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { ProfileDriver }                          from 'src/app/interfaces/qualify';
 import { TypeActionDriver }                       from 'src/app/interfaces/type-action';
 import { environment }                            from 'src/environments/environment';
@@ -8,6 +8,7 @@ import { IonIcon }                                from '@ionic/angular/standalon
 
 @Component({
   selector: 'app-driver-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './driver-card.component.html',
   styleUrls: ['./driver-card.component.scss'],
   imports: [

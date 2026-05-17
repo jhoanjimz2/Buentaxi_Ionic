@@ -1,25 +1,25 @@
-<ion-content >
+<ion-content>
   <card>
     <card-body>
-      <div class="grid grid-cols-6 w-full">
-        <div class="col-span-1 text-[1.8rem] flex justify-start items-center">
-          <ion-icon (click)="backNavigate()" name="buentaxi-arrow-right" class="rotate-180"/>
+      <div class="create-driver__header">
+        <div class="create-driver__header-back">
+          <ion-icon (click)="backNavigate()" name="buentaxi-arrow-right" class="create-driver__back-icon"/>
         </div>
-        <div class="col-span-4 flex justify-center items-center">
-          <label class="text-[1.8rem] font-bold">Creación de Usuario</label>
+        <div class="create-driver__header-title">
+          <label class="create-driver__title">Creación de Usuario</label>
         </div>
-        <div class="col-span-1"></div>
+        <div class="create-driver__header-spacer"></div>
       </div>
 
 
-      <form (ngSubmit)="uploadImage()" [formGroup]="form" autocomplete="off" id="userForm" class="w-full">
-        <div class="w-full flex flex-col gap-[1.5rem]">
-          <ion-avatar (click)="takePicture()" class="w-[12rem] h-[12rem] m-auto my-[1rem]">
-            <img class="w-full h-full object-cover" [src]="image ? image : 'assets/custom-icons/placeholder_image.svg'" />
+      <form (ngSubmit)="uploadImage()" [formGroup]="form" autocomplete="off" id="userForm" class="create-driver__form">
+        <div class="create-driver__form-container">
+          <ion-avatar (click)="takePicture()" class="create-driver__avatar">
+            <img class="create-driver__avatar-img" [src]="image ? image : 'assets/custom-icons/placeholder_image.svg'" />
           </ion-avatar>
-          <label class="font-bold text-[1.8rem]">Conductor</label>
-          <input class="input-theme !shadow-none" type="email" placeholder="Correo electronico" formControlName="email" name="email">
-          <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="text-red-500 text-[1.6rem]">
+          <label class="create-driver__label">Conductor</label>
+          <input class="input-theme create-driver__input" type="email" placeholder="Correo electronico" formControlName="email" name="email">
+          <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="create-driver__error-message">
             <div *ngIf="form.get('email')?.errors?.['required']">
               El correo electrónico es obligatorio.
             </div>
@@ -29,33 +29,33 @@
           </div>
           <div class="autocomplete-wrapper">
             <input
-              class="input-theme !shadow-none pr-[2.5rem]"
+              class="input-theme create-driver__input create-driver__input--icon"
               [type]="showPassword ? 'text' : 'password'"
               placeholder="Contraseña"
               formControlName="password"
               name="password"
             />
             <ion-icon
-              class="icon-button !text-[#999]"
+              class="icon-button create-driver__icon-btn"
               [name]=" showPassword ? 'eye-outline' : 'eye-off-outline'"
               (click)="showPassword = !showPassword"
             ></ion-icon>
           </div>
           <div class="autocomplete-wrapper">
             <input
-              class="input-theme !shadow-none pr-[2.5rem]"
+              class="input-theme create-driver__input create-driver__input--icon"
               [type]="showConfirmPassword ? 'text' : 'password'"
               placeholder="Confirmar Contraseña"
               formControlName="password_confirmation"
               name="password_confirmation"
             />
             <ion-icon
-              class="icon-button !text-[#999]"
+              class="icon-button create-driver__icon-btn"
               [name]=" showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"
               (click)="showConfirmPassword = !showConfirmPassword"
             ></ion-icon>
           </div>
-          <div *ngIf="form.errors?.['passwordMismatch'] && form.touched" class="text-red-500 text-[1.6rem]">
+          <div *ngIf="form.errors?.['passwordMismatch'] && form.touched" class="create-driver__error-message">
             Las contraseñas no coinciden.
           </div>
         </div>
@@ -64,7 +64,7 @@
     </card-body>
   </card>
 
-  <div class="w-full px-[2rem]">
+  <div class="create-driver__footer">
     <button class="button-theme" type="submit" form="userForm" [disabled]="!form.valid || !image">Continuar</button>
   </div>
 </ion-content>

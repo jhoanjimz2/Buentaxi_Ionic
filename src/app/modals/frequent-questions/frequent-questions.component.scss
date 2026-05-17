@@ -1,0 +1,37 @@
+.frequent-questions {
+  width: 100%;
+  background-color: transparent;
+
+  &__button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    font-size: 2rem;
+    color: black;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__arrow {
+    transition: transform 0.5s;
+
+    &--opened {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__reply {
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+  }
+
+  &__reply-text {
+    color: #4b5563;
+    margin-top: 0.5rem;
+    font-size: 1.8rem;
+  }
+}

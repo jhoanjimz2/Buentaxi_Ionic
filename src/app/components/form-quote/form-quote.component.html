@@ -1,67 +1,68 @@
-<div class="flex justify-center my-1" *ngIf="quote">
+<div class="form-quote__collapse-container" *ngIf="quote">
   <button
     type="button"
     (click)="toggleCollapse()"
-    class="button-theme flex items-center gap-2 transition !w-[auto] !px-4"
+    class="button-theme form-quote__collapse-btn"
   >
     <ion-icon
       [name]="!isCollapsed ? 'chevron-down-outline' : 'chevron-up-outline'"
-      class="w-[1.5rem] h-[1.5rem]"
+      class="form-quote__collapse-icon"
     ></ion-icon>
     <span>{{ isCollapsed ? 'Mostrar' : 'Ocultar' }}</span>
   </button>
 </div>
 
 <div *ngIf="!quote">
-  <form (ngSubmit)="validRoute()" [formGroup]="form" autocomplete="off" class="relative">
+  <form (ngSubmit)="validRoute()" [formGroup]="form" autocomplete="off" class="form-quote">
     <card>
       <card-body>
-        <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem] mb-[1rem]"/>
-        <div class="w-full grid mb-[1rem]">
-          <div class="autocomplete-wrapper">
+        <ion-icon name="buentaxi-logo" class="form-quote__logo"></ion-icon>
+        <div class="form-quote__fields-grid">
+          <div class="autocomplete-wrapper form-quote__autocomplete-wrapper">
             <input
               #inputOrigenAddress
               formControlName="origen"
               name="origen"
-              class="input-theme !pl-[3rem] !w-[calc(100%-5.5rem)] flex-none"
+              class="input-theme form-quote__input form-quote__input--origen"
               placeholder="Origen"
               autocomplete="off"
             />
-            <ion-icon class="icon-button !left-2" name="buentaxi-origen"/>
+            <ion-icon class="icon-button form-quote__icon-button form-quote__icon-button--origen" name="buentaxi-origen"></ion-icon>
             <button
               type="button"
               (click)="setCurrentLocation('origen')"
-              class="button-mi-location"
+              class="button-mi-location form-quote__location-btn"
             >
               <ion-icon name="locate"></ion-icon>
             </button>
           </div>
-          <div class="flex flex-col items-start justify-center space-y-1 mx-2">
-            <span *ngFor="let punto of [1,1,1,1]" class="punto"></span>
+          <div class="form-quote__dots-container">
+            <span *ngFor="let punto of [1,1,1,1]" class="form-quote__dot"></span>
           </div>
-          <div class="autocomplete-wrapper">
+          <div class="autocomplete-wrapper form-quote__autocomplete-wrapper">
             <input
               #inputDestinoAddress
               formControlName="destino"
               name="destino"
-              class="input-theme !pl-[3rem]"
+              class="input-theme form-quote__input form-quote__input--destino"
               placeholder="Destino"
               autocomplete="off"
             />
-            <ion-icon class="icon-button !left-2" name="buentaxi-destino"/>
+            <ion-icon class="icon-button form-quote__icon-button form-quote__icon-button--destino" name="buentaxi-destino"></ion-icon>
           </div>
         </div>
-        <div class="w-full flex items-center gap-4">
+
+        <div class="form-quote__checkbox-group">
           <input type="checkbox" id="domingo" class="input-check" formControlName="festivo" name="festivo"/>
           <label for="domingo" class="text-check">¿Es domingo o festivo?</label>
         </div>
 
-        <div class="w-full flex items-center gap-4">
+        <div class="form-quote__checkbox-group">
           <input type="checkbox" id="llamada" class="input-check" formControlName="llamada" name="llamada"/>
           <label for="llamada" class="text-check">¿Servicio solicitado por llamada o App?</label>
         </div>
 
-        <button [disabled]="!form.valid || !origenPlace || !destinoPlace" type="submit" class="button-theme mt-[1rem] !w-[22rem]">
+        <button [disabled]="!form.valid || !origenPlace || !destinoPlace" type="submit" class="button-theme form-quote__submit-btn">
           Cotizar
         </button>
       </card-body>
@@ -70,32 +71,32 @@
 </div>
 
 <div
-  class="grid text-center"
+  class="form-quote__quote"
   *ngIf="quote"
   [@collapseAnimation]="isCollapsed ? 'collapsed' : 'expanded'">
   <card>
     <card-body>
-      <div class="flex justify-start items-center gap-[1rem] w-full">
-        <ion-icon class="w-[2.4rem] h-[2.4rem]" name="buentaxi-origen"></ion-icon>
-        <label class="text-title text-left">{{quote.origen}}</label>
+      <div class="form-quote__route-row">
+        <ion-icon class="form-quote__route-icon" name="buentaxi-origen"></ion-icon>
+        <label class="text-title form-quote__route-label">{{quote.origen}}</label>
       </div>
-      <div class="flex justify-start items-center gap-[1rem] w-full">
-        <ion-icon class="w-[2.4rem] h-[2.4rem]" name="buentaxi-destino"></ion-icon>
-        <label class="text-title text-left">{{quote.destino}}</label>
+      <div class="form-quote__route-row">
+        <ion-icon class="form-quote__route-icon" name="buentaxi-destino"></ion-icon>
+        <label class="text-title form-quote__route-label">{{quote.destino}}</label>
       </div>
     </card-body>
   </card>
 
-  <card class="!mt-0">
+  <card class="form-quote__details-card">
     <card-body>
-      <div class="relative w-full">
-        <div class="grid grid-cols-5">
-          <div class="col-span-1 flex justify-center items-center">
-            <ion-icon class="w-[5rem] h-[5rem]" name="buentaxi-car-black"></ion-icon>
+      <div class="form-quote__details-wrapper">
+        <div class="form-quote__rates-grid">
+          <div class="form-quote__rates-icon-col">
+            <ion-icon class="form-quote__vehicle-icon" name="buentaxi-car-black"></ion-icon>
           </div>
-          <div class="col-span-3">
-            <div *ngIf="quote?.tarifaFija" class="flex flex-col justify-center items-center w-full gap-[1rem]">
-              <label class="text-title !text-[2rem]">Tarifa fija</label>
+          <div class="form-quote__rates-info-col">
+            <div *ngIf="quote?.tarifaFija" class="form-quote__rate-box">
+              <label class="text-title form-quote__rate-title">Tarifa fija</label>
               <label class="text-title">
                 <ng-container *ngIf="quote.tarifaBase > (tarifaMinima + 249)">
                   ${{ quote.tarifaBase - 250 | formattNumber }} - ${{ quote.tarifaBase + 250 | formattNumber }}
@@ -105,8 +106,8 @@
                 </ng-container>
               </label>
             </div>
-            <div *ngIf="!quote?.tarifaFija" class="flex flex-col justify-center items-center w-full gap-[1rem]">
-              <label class="text-title !text-[2rem]">Tarifa estimada</label>
+            <div *ngIf="!quote?.tarifaFija" class="form-quote__rate-box">
+              <label class="text-title form-quote__rate-title">Tarifa estimada</label>
               <label class="text-title">
                 <ng-container *ngIf="quote.tarifaBase > (tarifaMinima + 249)">
                   ${{ quote.tarifaBase - 250 | formattNumber }} - ${{ quote.tarifaBase + 250 | formattNumber }}
@@ -117,42 +118,42 @@
               </label>
             </div>
           </div>
-          <div class="col-span-1 flex justify-center items-center">
-            <ion-icon (click)="openModalOfficialRates()" class="w-[3rem] h-[3rem]" name="buentaxi-alert"></ion-icon>
+          <div class="form-quote__rates-alert-col">
+            <ion-icon (click)="openModalOfficialRates()" class="form-quote__alert-icon" name="buentaxi-alert"></ion-icon>
           </div>
         </div>
       </div>
 
-      <div class="relative w-full mt-[2rem]" *ngIf="quote.recargos">
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoNocturno">
+      <div class="form-quote__surcharges" *ngIf="quote.recargos">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.recargoNocturno">
           <label class="text-subtitle">Recargo nocturno</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargoNocturno | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargofestivoDomingo">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.recargofestivoDomingo">
           <label class="text-subtitle">Recargo festivo o domingo</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargofestivoDomingo | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargollamadaApp">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.recargollamadaApp">
           <label class="text-subtitle">Recargo llamadas o app</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargollamadaApp | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoOrigenDestino">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.recargoOrigenDestino">
           <label class="text-subtitle">Recargo de zona</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargoOrigenDestino | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoSalidaTerminal">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.recargoSalidaTerminal">
           <label class="text-subtitle">Recargo salida de la terminal</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargoSalidaTerminal | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.recargoSalidaAeropuerto">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.recargoSalidaAeropuerto">
           <label class="text-subtitle">Recargo salida del aeropuerto</label>
           <label class="text-subtitle font-bold">${{quote.recargos.recargoSalidaAeropuerto | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="quote.recargos.valorTarifaFija">
+        <div class="form-quote__surcharge-row" *ngIf="quote.recargos.valorTarifaFija">
           <label class="text-subtitle">Tarifa fija</label>
           <label class="text-subtitle font-bold">${{quote.recargos.valorTarifaFija | formattNumber}}</label>
         </div>
-        <div class="w-full flex flex-row justify-between items-center" *ngIf="!quote.tarifaFija">
+        <div class="form-quote__surcharge-row" *ngIf="!quote.tarifaFija">
           <label class="text-subtitle">Tarifa estimada</label>
           <label class="text-subtitle font-bold">
             <ng-container *ngIf="quote.tarifaBase > (tarifaMinima + 249)">
@@ -165,9 +166,9 @@
         </div>
       </div>
 
-      <div class="relative w-full mt-[2rem]">
-        <div class="flex flex-row justify-between items-center w-full gap-[1rem]">
-          <label class="text-title !text-[2rem]">Total estimado</label>
+      <div class="form-quote__total">
+        <div class="form-quote__total-row">
+          <label class="text-title form-quote__total-label">Total estimado</label>
           <label class="text-title">
             <ng-container *ngIf="quote.tarifaAprox > (tarifaMinima + 249)">
               ${{ quote.tarifaAprox - 250 | formattNumber }} - ${{ quote.tarifaAprox + 250 | formattNumber }}
@@ -179,7 +180,7 @@
         </div>
       </div>
 
-      <button (click)="reset()" type="button" class="button-theme mt-[1rem] !w-[22rem]">
+      <button (click)="reset()" type="button" class="button-theme form-quote__reset-btn">
         Calcular nueva
       </button>
     </card-body>

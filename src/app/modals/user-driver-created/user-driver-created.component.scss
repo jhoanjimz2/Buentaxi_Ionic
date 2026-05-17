@@ -1,0 +1,34 @@
+.user-driver-created {
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5.2rem;
+
+  &__icon {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: black;
+  }
+
+  &__text {
+    font-size: 2rem;
+    text-align: center;
+    color: black;
+  }
+
+  &__name {
+    font-weight: bold;
+  }
+
+  &__btn {
+    width: 100%;
+  }
+}

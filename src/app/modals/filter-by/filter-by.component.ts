@@ -1,10 +1,12 @@
-import { Component, inject, Input, OnInit }                         from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ModalController }                                          from '@ionic/angular';
-import { IonContent, IonSegment, IonSegmentButton, IonLabel }       from '@ionic/angular/standalone';
+import { Component, inject, Input, OnInit, ChangeDetectionStrategy }                         from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule }    from '@angular/forms';
+import { ModalController }                                             from '@ionic/angular';
+import { IonContent, IonSegment, IonSegmentButton, IonLabel, IonIcon } from '@ionic/angular/standalone';
+import { CommonModule }                                                from '@angular/common';
 
 @Component({
   selector: 'app-filter-by',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './filter-by.component.html',
   styleUrls: ['./filter-by.component.scss'],
   imports: [
@@ -12,7 +14,9 @@ import { IonContent, IonSegment, IonSegmentButton, IonLabel }       from '@ionic
     ReactiveFormsModule,
     IonSegment,
     IonSegmentButton,
-    IonLabel
+    IonLabel,
+    IonIcon,
+    CommonModule
   ]
 })
 export class FilterByComponent implements OnInit {
@@ -34,9 +38,17 @@ export class FilterByComponent implements OnInit {
   }
 
   initDataFilter() {
-    if(this.search)this.form.controls['search'].setValue(this.search);
-    if(this.orderBy)this.form.controls['orderBy'].setValue(this.orderBy);
-    if(this.filterBy)this.form.controls['filterBy'].setValue(this.filterBy);
+    if(this.search) this.form.controls['search'].setValue(this.search);
+    if(this.orderBy) this.form.controls['orderBy'].setValue(this.orderBy);
+    if(this.filterBy) this.form.controls['filterBy'].setValue(this.filterBy);
+  }
+
+  resetFilters() {
+    this.form.reset({
+      search: '',
+      orderBy: 'Fecha',
+      filterBy: 'Finalizada'
+    });
   }
 
   aplicateFilters() {
@@ -44,7 +56,6 @@ export class FilterByComponent implements OnInit {
       search: this.form.controls['search'].value,
       orderBy: this.form.controls['orderBy'].value,
       filterBy: this.form.controls['filterBy'].value,
-    })
+    });
   }
-
 }

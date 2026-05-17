@@ -1,48 +1,42 @@
 <ion-content>
+  <div class="view-official-rates">
+    <label class="view-official-rates__title">Tarifas oficiales</label>
 
-
-  <div class="grid text-center py-[3rem]">
-    <label class="text-title !text-[2rem]">Tarifas oficiales</label>
-
-
-    <card class="!mb-[1rem]">
+    <card class="view-official-rates__card">
       <card-body>
-        <div class="w-full flex justify-between items-center mb-[.5rem] gap-[1rem]" *ngFor="let tarifa of tarifasTaxi">
-          <ion-icon class="w-[3rem] h-[3rem]" [name]="tarifa.iconName"></ion-icon>
-          <div class="w-full flex justify-between items-center gap-[1rem]">
-            <label class="text-subtitle text-left !text-[1.8rem]">{{tarifa.nombre}}</label>
-            <label class="text-title !text-[1.8rem]">${{tarifa.valor | formattNumber}}</label>
+        <div class="view-official-rates__item" *ngFor="let tarifa of tarifasTaxi">
+          <ion-icon class="view-official-rates__icon" [name]="tarifa.iconName"></ion-icon>
+          <div class="view-official-rates__item-content">
+            <label class="view-official-rates__label">{{tarifa.nombre}}</label>
+            <label class="view-official-rates__value">${{tarifa.valor | formattNumber}}</label>
           </div>
         </div>
       </card-body>
     </card>
 
-    <card class="!mt-0 !mb-[1rem] !bg-[#FFF25C]">
+    <card class="view-official-rates__card view-official-rates__card--highlighted">
       <card-body>
-        <div class="w-full flex justify-between items-center mb-[.5rem] gap-[1rem]">
-          <ion-icon class="w-[3rem] h-[3rem]" [name]="'buentaxi-banderazo'"></ion-icon>
-          <div class="w-full flex justify-between items-center gap-[1rem]">
-            <label class="text-subtitle text-left !text-[1.8rem]">Distancia carrera mínima</label>
-            <label class="text-title !text-[1.8rem]">2.280 mts</label>
+        <div class="view-official-rates__item">
+          <ion-icon class="view-official-rates__icon" [name]="'buentaxi-banderazo'"></ion-icon>
+          <div class="view-official-rates__item-content">
+            <label class="view-official-rates__label">Distancia carrera mínima</label>
+            <label class="view-official-rates__value">2.000 mts</label>
           </div>
         </div>
       </card-body>
     </card>
 
-    <card class="!mt-0 !mb-[1rem] !bg-[#FFF25C]">
+    <card class="view-official-rates__card view-official-rates__card--highlighted">
       <card-body>
-        <div class="w-full flex justify-between items-center mb-[.5rem] gap-[1rem]">
-          <ion-icon class="w-[3rem] h-[3rem]" [name]="'buentaxi-car-black'"></ion-icon>
-          <div class="w-full flex justify-between items-center gap-[1rem]">
-            <label class="text-subtitle text-left !text-[1.8rem]">Banderazo o arranque</label>
-            <label class="text-title !text-[1.8rem]">${{ 5850.00 | formattNumber}}</label>
+        <div class="view-official-rates__item">
+          <ion-icon class="view-official-rates__icon" [name]="'buentaxi-car-black'"></ion-icon>
+          <div class="view-official-rates__item-content">
+            <label class="view-official-rates__label">Banderazo o arranque</label>
+            <label class="view-official-rates__value">${{ 6260.00 | formattNumber}}</label>
           </div>
         </div>
       </card-body>
     </card>
-
 
   </div>
-
-
 </ion-content>

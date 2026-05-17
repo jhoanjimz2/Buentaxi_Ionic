@@ -1,50 +1,49 @@
-<ion-header class="ion-no-border">
-  <div class="w-full h-[7.2rem] bg-white flex px-[1.5rem] justify-between items-center">
+<ion-header class="ion-no-border header-tabs">
+  <div class="header-tabs__container">
 
     <!-- bloque avatar + texto -->
-    <div class="flex items-center gap-[1rem]">
+    <div class="header-tabs__user-info">
       <ion-avatar
         *ngIf="mode === 'pasajero'"
-        class="w-[5rem] h-[5rem] flex-shrink-0"
+        class="header-tabs__avatar"
         (click)="openModalSeatData()"
       >
-        <img class="w-full h-full object-cover"
+        <img class="header-tabs__avatar-img"
              [src]="image ? image : 'assets/custom-icons/placeholder_image.svg'" />
       </ion-avatar>
 
       <ion-avatar
         *ngIf="mode === 'conductor'"
-        class="w-[5rem] h-[5rem] flex-shrink-0"
+        class="header-tabs__avatar"
         (click)="openModalSeatData()"
       >
-        <img class="w-full h-full object-cover"
-             [src]="user.profile_picture ? user.profile_picture : 'assets/custom-icons/placeholder_image.svg'" />
+        <img class="header-tabs__avatar-img"
+             [src]="user?.profile_picture ? user.profile_picture : 'assets/custom-icons/placeholder_image.svg'" />
       </ion-avatar>
 
-      <!-- el texto ahora sí se ajusta sin aplastar la imagen -->
       <label
         (click)="openModalSeatData()"
-        class="text-[1.9rem] text-black truncate flex-1 min-w-0"
+        class="header-tabs__greeting"
       >
         ¡Hola
-        <span *ngIf="name && mode === 'pasajero'" class="font-bold">{{name}}</span>
-        <span *ngIf="user?.name && mode === 'conductor'" class="font-bold">{{user.name}}</span>
+        <span *ngIf="name && mode === 'pasajero'" class="header-tabs__username">{{name}}</span>
+        <span *ngIf="user?.name && mode === 'conductor'" class="header-tabs__username">{{user.name}}</span>
         👋!
       </label>
     </div>
 
     <!-- íconos fijos a la derecha -->
-
     <ion-menu-toggle *ngIf="icon_notification && activeDriver === valideActiveDriver.ACTIVE">
-      <ion-button class="notification-button-wrapper">
-        <div class="relative">
-          <ion-icon name="buentaxi-bell" class="w-[2rem] h-[2.4rem]"></ion-icon>
+      <ion-button class="header-tabs__notification-btn">
+        <div class="header-tabs__notification-wrapper">
+          <ion-icon name="buentaxi-bell" class="header-tabs__notification-icon"></ion-icon>
 
           <!-- Badge de notificaciones sin leer -->
           <span
             *ngIf="unreadCount > 0"
-            class="notification-badge"
+            class="header-tabs__badge"
             [class.pulse]="unreadCount > 0">
+            {{unreadCount}}
           </span>
         </div>
       </ion-button>
@@ -54,7 +53,7 @@
       (click)="alertLogout()"
       *ngIf="icon_logout"
       name="buentaxi-log-out"
-      class="w-[3rem] h-[3rem] text-black">
+      class="header-tabs__logout-icon">
     </ion-icon>
 
   </div>

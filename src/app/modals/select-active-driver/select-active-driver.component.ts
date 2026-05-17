@@ -1,5 +1,5 @@
 import { CommonModule }                             from '@angular/common';
-import { Component, inject, Input }                 from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy, ChangeDetectorRef }                 from '@angular/core';
 import { FormsModule }                              from '@angular/forms';
 import { ModalController }                          from '@ionic/angular';
 import { Observable, Subscription, switchMap, tap } from 'rxjs';
@@ -12,6 +12,7 @@ import { ProfileService }                           from 'src/app/services/profi
 
 @Component({
   selector: 'app-select-active-driver',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './select-active-driver.component.html',
   styleUrls: ['./select-active-driver.component.scss'],
   imports: [
@@ -26,6 +27,7 @@ export class SelectActiveDriverComponent {
   private activeService = inject(ActiveService);
   private profileService = inject(ProfileService);
   private locationService = inject(LocationService);
+  private cd = inject(ChangeDetectorRef);
 
   subscriptions: Subscription[] = [];
   profile: ProfileUser | null = null
@@ -33,12 +35,16 @@ export class SelectActiveDriverComponent {
   linkage: string | null = '';
 
   constructor() {
-    this.activeService.getVinculacionesDriver()
+    this.activeService.getVinculacionesDriver();
     this.autoSubscribe(this.activeService.linkages, v => {
       this.linkages = v;
       this.linkage = v[0]?.id || null;
+      this.cd.markForCheck();
     });
-    this.autoSubscribe(this.profileService.profile, v => this.profile = v);
+    this.autoSubscribe(this.profileService.profile, v => {
+      this.profile = v;
+      this.cd.markForCheck();
+    });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);

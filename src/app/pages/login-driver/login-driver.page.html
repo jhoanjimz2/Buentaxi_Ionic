@@ -1,45 +1,45 @@
-<ion-content >
+<ion-content>
   <card>
     <card-body>
-      <div class="grid grid-cols-6 w-full">
-        <div class="col-span-1 text-[1.8rem] flex justify-start items-center">
-          <ion-icon (click)="backNavigate()" name="buentaxi-arrow-right" class="rotate-180"/>
+      <div class="login-driver__header">
+        <div class="login-driver__header-back">
+          <ion-icon (click)="backNavigate()" name="buentaxi-arrow-right" class="login-driver__back-icon"/>
         </div>
-        <div class="col-span-4 flex justify-center items-center">
-          <ion-icon name="buentaxi-logo" class="w-[10rem] h-[2.4rem]"/>
+        <div class="login-driver__header-logo">
+          <ion-icon name="buentaxi-logo" class="login-driver__logo-icon"/>
         </div>
-        <div class="col-span-1"></div>
+        <div class="login-driver__header-spacer"></div>
       </div>
 
-      <form (ngSubmit)="login()" [formGroup]="form" autocomplete="off" class="w-full">
-        <div class="my-[5rem] w-full flex flex-col justify-center items-center gap-[2rem]">
-          <label class="font-bold text-[1.8rem]">Iniciar Sesión</label>
-          <input class="input-theme !text-center" appOnlyNumbers placeholder="Cedula" formControlName="identity_number" name="identity_number">
-          <div *ngIf="form.get('identity_number')?.touched && form.get('identity_number')?.invalid" class="text-red-500 text-[1.6rem]">
+      <form (ngSubmit)="login()" [formGroup]="form" autocomplete="off" class="login-driver__form">
+        <div class="login-driver__form-container">
+          <label class="login-driver__label">Iniciar Sesión</label>
+          <input class="input-theme login-driver__input" appOnlyNumbers placeholder="Cedula" formControlName="identity_number" name="identity_number">
+          <div *ngIf="form.get('identity_number')?.touched && form.get('identity_number')?.invalid" class="login-driver__error-message">
             Ingresa una cedula valida.
           </div>
-          <div class="autocomplete-wrapper w-full">
+          <div class="autocomplete-wrapper login-driver__input-wrapper">
             <input
-              class="input-theme !text-center !pr-0"
+              class="input-theme login-driver__input login-driver__input--icon"
               [type]="showPassword ? 'text' : 'password'"
               placeholder="Contraseña"
               formControlName="password"
               name="password"
             />
             <ion-icon
-              class="icon-button !text-[#999]"
+              class="icon-button login-driver__icon-btn"
               [name]=" showPassword ? 'eye-outline' : 'eye-off-outline'"
               (click)="showPassword = !showPassword"
             ></ion-icon>
           </div>
-          <button type="submit" [disabled]="!form.valid" class="button-theme !w-[21.1rem]">Continuar</button>
-          <label class="w-full text-center text-[1.5rem] text-black font-semibold" (click)="sendCodeOTP()">
+          <button type="submit" [disabled]="!form.valid" class="button-theme login-driver__button">Continuar</button>
+          <label class="login-driver__link" (click)="sendCodeOTP()">
             Ingresar con OTP
           </label>
         </div>
       </form>
 
-      <label class="w-full text-center text-[1.5rem] text-black font-semibold" (click)="changePassword()">
+      <label class="login-driver__link login-driver__link--bottom" (click)="changePassword()">
         ¿Olvidaste tu contraseña?
       </label>
     </card-body>

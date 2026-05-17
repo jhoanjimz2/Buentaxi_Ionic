@@ -1,20 +1,20 @@
 <app-header-modals [title]="'Mis datos'"></app-header-modals>
 <ion-content>
-  <form (ngSubmit)="validatePhone()" [formGroup]="form" autocomplete="off" class="w-full h-full">
-    <div class="w-full h-full p-[2.4rem] flex flex-col justify-between">
+  <form (ngSubmit)="validatePhone()" [formGroup]="form" autocomplete="off" class="profile-driver">
+    <div class="profile-driver__container">
 
-      <div class="w-full flex flex-col gap-[1rem] items-center justify-center">
-        <ion-avatar class="w-[10rem] h-[10rem] rounded-[3rem]">
+      <div class="profile-driver__fields">
+        <ion-avatar class="profile-driver__avatar">
           <img
-            class="w-full h-full object-cover"
+            class="profile-driver__avatar-img"
             [src]="profileDriver.profile_picture ? profileDriver.profile_picture : 'assets/custom-icons/placeholder_image.svg'"
           />
         </ion-avatar>
 
-        <input class="input-theme !bg-white !shadow-none" placeholder="Nombres"   formControlName="name" name="name">
-        <input class="input-theme !bg-white !shadow-none" placeholder="Email" formControlName="email" name="email">
-        <input class="input-theme !bg-white !shadow-none" placeholder="Cedula" formControlName="identity" name="identity">
-        <input class="input-theme !bg-white !shadow-none" placeholder="Telefono"  formControlName="phone" name="phone">
+        <input class="input-theme profile-driver__input" placeholder="Nombres"   formControlName="name" name="name">
+        <input class="input-theme profile-driver__input" placeholder="Email" formControlName="email" name="email">
+        <input class="input-theme profile-driver__input" placeholder="Cedula" formControlName="identity" name="identity">
+        <input class="input-theme profile-driver__input" placeholder="Telefono"  formControlName="phone" name="phone">
       </div>
 
       <button type="submit" class="button-theme">Aplicar cambios</button>

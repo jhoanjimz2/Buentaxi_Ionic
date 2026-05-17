@@ -1,0 +1,29 @@
+.tab-bar {
+  width: 100%;
+  height: 0.5rem;
+  display: flex;
+
+  &__segment {
+    height: 100%;
+
+    &--black {
+      width: 36%;
+      background-color: #000000;
+    }
+
+    &--yellow-light {
+      width: 35%;
+      background-color: #FFF25C;
+    }
+
+    &--yellow-dark {
+      width: 19%;
+      background-color: #FFD524;
+    }
+
+    &--blue {
+      width: 10%;
+      background-color: #8DD7F7;
+    }
+  }
+}

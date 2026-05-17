@@ -1,0 +1,25 @@
+.pre-register-check {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5.2rem;
+  height: 100%;
+  padding: 2rem;
+
+  &__icon {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  &__title {
+    font-weight: bold;
+    font-size: 2rem;
+    color: black;
+  }
+
+  &__text {
+    text-align: center;
+    font-size: 2rem;
+  }
+}

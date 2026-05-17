@@ -1,4 +1,4 @@
-import { Component, inject, Input }                                from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy, ChangeDetectorRef, OnDestroy }                                from '@angular/core';
 import { Router }                                                  from '@angular/router';
 import { AlertController, ModalController }                        from '@ionic/angular';
 import { SeatDataProfileComponent }                                from 'src/app/modals/seat-data-profile/seat-data-profile.component';
@@ -17,6 +17,7 @@ import { RideNotificationService }                                 from 'src/app
 
 @Component({
   selector: 'app-header-tabs',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header-tabs.component.html',
   styleUrls: ['./header-tabs.component.scss'],
   imports: [
@@ -28,7 +29,7 @@ import { RideNotificationService }                                 from 'src/app
     IonButton
   ]
 })
-export class HeaderTabsComponent {
+export class HeaderTabsComponent implements OnDestroy {
   @Input() icon_notification: boolean = true;
   @Input() icon_logout: boolean = false;
 
@@ -40,6 +41,7 @@ export class HeaderTabsComponent {
   private activeService = inject(ActiveService);
   private profileService = inject(ProfileService);
   private rideNotificationService = inject(RideNotificationService);
+  private cd = inject(ChangeDetectorRef);
 
   image: string | null = null;
   name: string | null = null;
@@ -55,11 +57,12 @@ export class HeaderTabsComponent {
       if (v) {
         this.image = v.image;
         this.name = v.name;
+        this.cd.markForCheck();
       }
     });
-    this.autoSubscribe(this.profileService.profile, v => this.profile = v);
-    this.autoSubscribe(this.activeService.getActiveDriver(), v => this.activeDriver = v);
-    this.autoSubscribe(this.rideNotificationService.unreadCount$, v => this.unreadCount = v);
+    this.autoSubscribe(this.profileService.profile, v => { this.profile = v; this.cd.markForCheck(); });
+    this.autoSubscribe(this.activeService.getActiveDriver(), v => { this.activeDriver = v; this.cd.markForCheck(); });
+    this.autoSubscribe(this.rideNotificationService.unreadCount$, v => { this.unreadCount = v; this.cd.markForCheck(); });
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
     const sub = obs$.subscribe(setter);

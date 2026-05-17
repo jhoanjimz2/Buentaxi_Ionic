@@ -1,4 +1,4 @@
-import { Component, inject }                                                            from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef }                                                            from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }         from '@angular/forms';
 import { Router }                                                                       from '@angular/router';
 import { ModalController }                                                              from '@ionic/angular';
@@ -17,6 +17,7 @@ import { OnlyNumbersDirective }                                                 
 
 @Component({
   selector: 'app-login-driver',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-driver.page.html',
   styleUrls: ['./login-driver.page.scss'],
   imports: [
@@ -38,6 +39,7 @@ export class LoginDriverPage {
   private profileService = inject(ProfileService);
   private rideInCourseService = inject(RideInCourseService);
   private router = inject(Router);
+  private cd = inject(ChangeDetectorRef);
 
 
   form: FormGroup = this.formBuilder.group({
@@ -55,7 +57,7 @@ export class LoginDriverPage {
     this.form.controls['identity_number'].markAsTouched()
     if (!this.form.controls['identity_number'].valid) return;
 
-    this.authService.numberIdentity(this.form.controls['identity_number'].value);
+    this.authService.setIdentityNumber(this.form.controls['identity_number'].value);
 
     this.authService.sendCodeLoginDriver().subscribe({
       next: (response) => {

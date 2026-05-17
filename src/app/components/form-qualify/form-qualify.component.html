@@ -1,33 +1,34 @@
-<form (ngSubmit)="qualify()" [formGroup]="form" autocomplete="off">
+<form (ngSubmit)="qualify()" [formGroup]="form" autocomplete="off" class="form-qualify">
 
   <card>
 
-    <card-body>
+    <card-body class="form-qualify__body">
 
-      <div class="flex justify-start items-center w-full gap-[2rem]">
-        <ion-icon (click)="_back()" class="text-black text-[2.5rem]" name="chevron-back-outline"></ion-icon>
-        <label *ngIf="typeQualify == 'like'" class="w-full !m-0 title-card-menu">Calificar buen servicio</label>
-        <label *ngIf="typeQualify == 'dislike'" class="w-full !m-0 title-card-menu">Calificar mal servicio</label>
+      <div class="form-qualify__header">
+        <ion-icon (click)="_back()" class="form-qualify__back-icon" name="chevron-back-outline"></ion-icon>
+        <label *ngIf="typeQualify == 'like'" class="form-qualify__title">Calificar buen servicio</label>
+        <label *ngIf="typeQualify == 'dislike'" class="form-qualify__title">Calificar mal servicio</label>
       </div>
 
-      <ion-select mode="ios" placeholder="Comentario vehiculo" toggleIcon="caret-down-sharp" class="input-theme !border-[#8DD7F7] !border !border-solid" formControlName="vehicle" name="vehicle">
+      <ion-select mode="ios" placeholder="Comentario vehiculo" toggleIcon="caret-down-sharp" class="input-theme form-qualify__select form-qualify__select--vehicle" formControlName="vehicle" name="vehicle">
         <ion-icon slot="start" name="car-sport" aria-hidden="true"></ion-icon>
         <ion-select-option [value]="comment.id" *ngFor="let comment of commentsVehicle;">{{comment.comentario}}</ion-select-option>
       </ion-select>
-      <ion-select mode="ios" placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme !border-[#FFF25C] !border !border-solid" formControlName="driver" name="driver">
+      <ion-select mode="ios" placeholder="Comentario conductor" toggleIcon="caret-down-sharp" class="input-theme form-qualify__select form-qualify__select--driver" formControlName="driver" name="driver">
         <ion-icon slot="start" name="person" aria-hidden="true"></ion-icon>
         <ion-select-option [value]="comment.id" *ngFor="let comment of commentsDriver;">{{comment.comentario}}</ion-select-option>
       </ion-select>
-      <input placeholder="Correo" class="!shadow-none input-theme" formControlName="email" name="email">
-      <input placeholder="Nombre" class="!shadow-none input-theme" formControlName="names" name="names">
-      <input placeholder="Telefono" class="!shadow-none input-theme" formControlName="phone" name="phone">
+      <input placeholder="Correo" class="input-theme form-qualify__input" formControlName="email" name="email">
+      <input placeholder="Nombre" class="input-theme form-qualify__input" formControlName="names" name="names">
+      <input placeholder="Telefono" class="input-theme form-qualify__input" formControlName="phone" name="phone">
 
       <!-- Botón de RECOMENDAR -->
       <button
         *ngIf="typeQualify === 'like' && !driverSelect.tiene_recomendacion"
-        (click)="recommend = !recommend"
+        (click)="toggleRecommend()"
         type="button"
-        [ngClass]="recommend ? 'recomendar_select' : 'recomendar_no_select'">
+        class="form-qualify__recommend-btn"
+        [ngClass]="recommend ? 'form-qualify__recommend-btn--active' : 'form-qualify__recommend-btn--inactive'">
         Recomendar
         <ion-icon [name]="recommend ? 'buentaxi-star-white' : 'buentaxi-star-light'"></ion-icon>
       </button>
@@ -36,14 +37,14 @@
       <button
         *ngIf="typeQualify === 'dislike' && driverSelect.tiene_recomendacion"
         type="button"
-        class="recomendar_select"
-        (click)="notRecommend.emit()">
+        class="form-qualify__recommend-btn form-qualify__recommend-btn--active"
+        (click)="emitNotRecommend()">
         Dejar de recomendar
         <ion-icon name="buentaxi-star-white"></ion-icon>
       </button>
 
 
-      <button [disabled]="!form.valid" type="submit" class="mt-[2rem] button-theme">Enviar</button>
+      <button [disabled]="!form.valid" type="submit" class="button-theme form-qualify__submit-btn">Enviar</button>
 
     </card-body>
 

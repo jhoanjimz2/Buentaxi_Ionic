@@ -1,25 +1,25 @@
 <app-header-modals [title]="'Acerca de Nosotros'"></app-header-modals>
 <ion-content>
 
-  <div class="flex flex-col justify-between h-full">
-    <div>
+  <div class="about-us">
+    <div class="about-us__content">
 
-      <label class="title-card-menu !text-[2rem] !text-justify !mt-[1rem] !block !ml-0 px-[2rem] !font-[500]">
+      <label class="title-card-menu about-us__description">
         Buen Taxi es una app móvil que mejora la experiencia del servicio de taxi en Santa Marta,
         ofreciendo a los usuarios un transporte más seguro, justo y confiable,
         mientras dignifica el trabajo de los conductores autorizados, premiando su buen desempeño
       </label>
 
-      <ion-item *ngFor="let about of aboutUs" lines="none" class="!bg-transparent text-[2rem]">
-        <ion-icon aria-hidden="true"  [name]="about.icon" slot="start"></ion-icon>
-        <ion-label>{{about.text}}</ion-label>
+      <ion-item *ngFor="let about of aboutUs" lines="none" class="about-us__item">
+        <ion-icon aria-hidden="true" [name]="about.icon" slot="start" class="about-us__item-icon"></ion-icon>
+        <ion-label class="about-us__item-label">{{about.text}}</ion-label>
       </ion-item>
 
     </div>
 
-    <div class="flex flex-col gap-2 justify-center items-center mb-[5rem]">
-      <label class="text-title drop-shadow-md">Creado por:</label>
-      <img src="assets/logos/innlab.svg" class="w-[12.1rem]">
+    <div class="about-us__footer">
+      <label class="text-title about-us__footer-title">Creado por:</label>
+      <img src="assets/logos/innlab.svg" class="about-us__footer-logo" alt="Innlab">
     </div>
 
   </div>

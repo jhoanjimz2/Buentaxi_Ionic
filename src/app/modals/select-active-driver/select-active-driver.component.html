@@ -1,32 +1,32 @@
-<div class="px-[2rem] h-[100%] w-full bg-black bg-opacity-70 backdrop-blur-md flex justify-center items-center">
+<div class="select-active-driver">
 
   <!-- Modal de Activación -->
-  <div *ngIf="activeDriver" class="w-full h-auto bg-white rounded-[2rem] flex flex-col justify-center items-center px-[1.8rem] py-[2.3rem] gap-8">
+  <div *ngIf="activeDriver" class="select-active-driver__card">
 
-    <label class="text-title !text-[1.8rem]">Activar</label>
+    <label class="text-title select-active-driver__title">Activar</label>
 
-    <label class="text-title !font-light text-center">Selecciona el vehículo que deseas activar para comenzar a recibir carreras</label>
+    <label class="text-title select-active-driver__text">Selecciona el vehículo que deseas activar para comenzar a recibir carreras</label>
 
-    <select [(ngModel)]="linkage" class="input-theme !bg-white !border-[#00000050] border-solid border">
+    <select [(ngModel)]="linkage" class="input-theme select-active-driver__select">
       <option *ngFor="let linkage of linkages" value="{{linkage.id}}">{{linkage.vehicle.brand +' - '+ linkage.vehicle.license_plate}}</option>
     </select>
 
-    <div class="w-full flex flex-row items-center justify-center gap-4">
-      <button class="button-theme !w-[15rem]" (click)="activar()">Sí, activar</button>
-      <button class="button-theme !w-[15rem]" (click)="cancelar()">Cancelar</button>
+    <div class="select-active-driver__btn-container">
+      <button class="button-theme select-active-driver__btn" (click)="activar()">Sí, activar</button>
+      <button class="button-theme select-active-driver__btn" (click)="cancelar()">Cancelar</button>
     </div>
   </div>
 
   <!-- Modal de Desactivación -->
-  <div *ngIf="!activeDriver" class="w-full h-auto bg-white rounded-[2rem] flex flex-col justify-center items-center px-[1.8rem] py-[2.3rem] gap-8">
+  <div *ngIf="!activeDriver" class="select-active-driver__card">
 
-    <label class="text-title !text-[1.8rem]">Desactivar</label>
+    <label class="text-title select-active-driver__title">Desactivar</label>
 
-    <label class="text-title !font-light text-center">¿Estás seguro de que deseas detener la recepción de carreras?</label>
+    <label class="text-title select-active-driver__text">¿Estás seguro de que deseas detener la recepción de carreras?</label>
 
-    <div class="w-full flex flex-row items-center justify-center gap-4">
-      <button class="button-theme !w-[15rem]" (click)="desactivar()">Sí, desactivar</button>
-      <button class="button-theme !w-[15rem]" (click)="cancelar()">Cancelar</button>
+    <div class="select-active-driver__btn-container">
+      <button class="button-theme select-active-driver__btn" (click)="desactivar()">Sí, desactivar</button>
+      <button class="button-theme select-active-driver__btn" (click)="cancelar()">Cancelar</button>
     </div>
   </div>
 

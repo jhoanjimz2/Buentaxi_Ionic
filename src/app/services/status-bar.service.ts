@@ -12,10 +12,11 @@ export class StatusBarService {
   async setLightStatusBar() {
     if (this.platform.is('capacitor')) {
       try {
-        await StatusBar.setBackgroundColor({ color: '#ffffff' });
+        // Solo cambia el estilo del texto (compatible con Android 15)
         await StatusBar.setStyle({ style: Style.Dark });
-        await StatusBar.setOverlaysWebView({ overlay: false });
+        await StatusBar.setOverlaysWebView({ overlay: true });
       } catch (error) {
+        console.error('Error setting light status bar:', error);
       }
     }
   }
@@ -23,21 +24,23 @@ export class StatusBarService {
   async setDarkStatusBar() {
     if (this.platform.is('capacitor')) {
       try {
-        await StatusBar.setBackgroundColor({ color: '#000000' });
+        // Solo cambia el estilo del texto (compatible con Android 15)
         await StatusBar.setStyle({ style: Style.Light });
-        await StatusBar.setOverlaysWebView({ overlay: false });
+        await StatusBar.setOverlaysWebView({ overlay: true });
       } catch (error) {
+        console.error('Error setting dark status bar:', error);
       }
     }
   }
 
-  async setCustomStatusBar(backgroundColor: string, textStyle: Style) {
+  async setCustomStatusBar(textStyle: Style) {
     if (this.platform.is('capacitor')) {
       try {
-        await StatusBar.setBackgroundColor({ color: backgroundColor });
+        // Solo cambia el estilo del texto (compatible con Android 15)
         await StatusBar.setStyle({ style: textStyle });
-        await StatusBar.setOverlaysWebView({ overlay: false });
+        await StatusBar.setOverlaysWebView({ overlay: true });
       } catch (error) {
+        console.error('Error setting custom status bar:', error);
       }
     }
   }
@@ -47,6 +50,7 @@ export class StatusBarService {
       try {
         await StatusBar.show();
       } catch (error) {
+        console.error('Error showing status bar:', error);
       }
     }
   }
@@ -56,6 +60,7 @@ export class StatusBarService {
       try {
         await StatusBar.hide();
       } catch (error) {
+        console.error('Error hiding status bar:', error);
       }
     }
   }

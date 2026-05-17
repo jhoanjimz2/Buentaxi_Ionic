@@ -1,3 +1,67 @@
+.ride-acepted {
+  height: 100%;
+  width: 100%;
+  position: relative;
+
+  &__map {
+    height: 100%;
+    width: 100%;
+  }
+
+  &__btn-options {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    position: absolute;
+    z-index: 10;
+    right: 2rem;
+    bottom: 15rem;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__icon-options {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  &__btn-details {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    position: absolute;
+    z-index: 10;
+    right: 2rem;
+    bottom: 8rem;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__icon-details {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  &__action-btn {
+    width: 90% !important;
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 10;
+    transform: translateX(-50%);
+  }
+}
+
 ::ng-deep .gm-style-cc,
 ::ng-deep .gmnoprint,
 ::ng-deep .gm-style > div > a,

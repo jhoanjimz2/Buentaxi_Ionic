@@ -1,9 +1,234 @@
-.punto {
-  width: .25rem;
-  height: .25rem;
-  border-radius: 100%;
-  background-color: black;
+.form-quote {
+  position: relative;
+
+  &__collapse-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  &__collapse-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    width: auto !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  &__collapse-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &__logo {
+    width: 10rem;
+    height: 2.4rem;
+    margin-bottom: 1rem;
+  }
+
+  &__fields-grid {
+    width: 100%;
+    display: grid;
+    margin-bottom: 1rem;
+  }
+
+  &__autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  &__input {
+    &--origen {
+      padding-left: 3rem !important;
+      width: calc(100% - 5.5rem) !important;
+      flex: none;
+    }
+    &--destino {
+      padding-left: 3rem !important;
+    }
+  }
+
+  &__icon-button {
+    &--origen, &--destino {
+      left: 0.5rem !important;
+    }
+  }
+
+  &__location-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1rem;
+    background: #FFD700;
+    color: black;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 2rem;
+
+    &:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+  }
+
+  &__dots-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  &__dot {
+    width: .25rem;
+    height: .25rem;
+    border-radius: 100%;
+    background-color: black;
+  }
+
+  &__checkbox-group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__submit-btn {
+    margin-top: 1rem;
+    width: 22rem !important;
+  }
+
+  &__quote {
+    display: grid;
+    text-align: center;
+  }
+
+  &__route-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  &__route-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  &__route-label {
+    text-align: left;
+  }
+
+  &__details-card {
+    margin-top: 0 !important;
+  }
+
+  &__details-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  &__rates-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  &__rates-icon-col {
+    grid-column: span 1 / span 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__vehicle-icon {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  &__rates-info-col {
+    grid-column: span 3 / span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__rate-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  &__rate-title {
+    font-size: 2rem !important;
+  }
+
+  &__rates-alert-col {
+    grid-column: span 1 / span 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__alert-icon {
+    width: 3rem;
+    height: 3rem;
+    cursor: pointer;
+  }
+
+  &__surcharges {
+    position: relative;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  &__surcharge-row {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__total {
+    position: relative;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  &__total-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  &__total-label {
+    font-size: 2rem !important;
+  }
+
+  &__reset-btn {
+    margin-top: 1rem;
+    width: 22rem !important;
+  }
 }
+
 .hidden {
   display: none;
 }

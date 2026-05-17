@@ -1,22 +1,21 @@
 <ion-content>
-
   <swiper-container
     #swiperContainer
     slides-per-view="1"
     loop="false"
     allow-touch-move="false"
     pagination="false"
-    class="w-full h-full"
+    class="verify-phone__swiper"
   >
-    <swiper-slide class="overflow-auto">
-      <div class="flex flex-col justify-center gap-[2.3rem] items-center h-full p-[2rem]">
+    <swiper-slide class="verify-phone__slide">
+      <div class="verify-phone__content">
 
-        <label class="font-bold text-[2rem] text-black" *ngIf="!loginOtp">Confirmar Telefono</label>
-        <label class="font-bold text-[2rem] text-black" *ngIf="loginOtp">Login OTP</label>
+        <label class="verify-phone__title" *ngIf="!loginOtp">Confirmar Telefono</label>
+        <label class="verify-phone__title" *ngIf="loginOtp">Login OTP</label>
 
-        <label class="text-center text-[2rem]">
+        <label class="verify-phone__text">
           Se ha enviado un codigo al numero de telefono
-          <span class="font-bold">{{ maskPhoneNumber(driverResponse.phone_number) }}</span>
+          <span class="verify-phone__phone">{{ maskPhoneNumber(driverResponse.phone_number) }}</span>
           <span *ngIf="loginOtp"> que ya está en nuestra base de datos</span>
           <span *ngIf="changePhone && !loginOtp"> que ya está en nuestra base de datos</span>
           <span *ngIf="!changePhone && !loginOtp"> que acabas de agregar</span>
@@ -24,39 +23,34 @@
 
         <app-countdown-timer (finished)="onCountdownStatus($event)"></app-countdown-timer>
 
-        <label (click)="reSendCode()" [ngClass]="sendNewCode ? 'text-black' : 'text-[#00000050]'" class="font-semibold text-[2rem]">Reenviar</label>
+        <label (click)="reSendCode()" [ngClass]="sendNewCode ? 'verify-phone__resend--active' : 'verify-phone__resend'" class="verify-phone__resend-base">Reenviar</label>
 
         <app-pin-input (codeChanged)="onCodeChanged($event)"></app-pin-input>
 
-        <button class="button-theme" (click)="verifyCode()" [disabled]="!codeValid">Continuar</button>
+        <button class="button-theme verify-phone__btn" (click)="verifyCode()" [disabled]="!codeValid">Continuar</button>
 
-        <label *ngIf="changePhone && !loginOtp" class="font-bold text-[2rem] text-black" (click)="verifyDocumentNewPhone()">Ya no uso ese numero</label>
-
+        <label *ngIf="changePhone && !loginOtp" class="verify-phone__title verify-phone__title--link" (click)="verifyDocumentNewPhone()">Ya no uso ese numero</label>
 
       </div>
     </swiper-slide>
 
+    <swiper-slide class="verify-phone__slide">
+      <div class="verify-phone__content verify-phone__content--spaced">
+        <label class="verify-phone__emoji">🥳</label>
 
-    <swiper-slide class="overflow-auto">
-      <div class="flex flex-col justify-center gap-[5.2rem] items-center h-full p-[2rem]">
-        <label class="text-[6rem]">🥳</label>
+        <label class="verify-phone__title">{{'¡Bienvenid@!'}}</label>
 
-        <label class="font-bold text-[2rem] text-black">{{'¡Bienvenid@!'}}</label>
-
-        <label class="text-center text-[2rem]">
+        <label class="verify-phone__text">
           ¡Bienvenid&#64; a BuenTaxi
-          <span class="font-bold">{{driverResponse.name}}</span>,
+          <span class="verify-phone__name">{{driverResponse.name}}</span>,
           ya puedes empezar a trabajar
           con BuenTaxi, Recuerda siempre ofrecer
           el mejor servicio posible
         </label>
 
-        <button class="button-theme" (click)="goToCreate()">Continuar</button>
+        <button class="button-theme verify-phone__btn" (click)="goToCreate()">Continuar</button>
       </div>
     </swiper-slide>
 
-
   </swiper-container>
-
-
 </ion-content>

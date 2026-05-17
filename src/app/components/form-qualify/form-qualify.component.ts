@@ -1,5 +1,5 @@
 import { CommonModule }                                                             from '@angular/common';
-import { AfterViewInit, Component, EventEmitter, inject, Input, OnDestroy, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, inject, Input, OnDestroy, Output, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators }     from '@angular/forms';
 import { ModalController }                                                          from '@ionic/angular';
 import { Observable, Subscription }                                                 from 'rxjs';
@@ -12,6 +12,7 @@ import { IonSelect, IonSelectOption, IonIcon }                                  
 
 @Component({
   selector: 'app-form-qualify',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './form-qualify.component.html',
   styleUrls: ['./form-qualify.component.scss'],
   imports: [
@@ -35,6 +36,7 @@ export class FormQualifyComponent implements OnDestroy, AfterViewInit {
   private qualifyService = inject(QualifyService);
   private formBuilder = inject(FormBuilder);
   private modalCtrl = inject(ModalController);
+  private cdr = inject(ChangeDetectorRef);
 
   recommend: boolean = false;
   subscriptions: Subscription[] = [];
@@ -56,7 +58,10 @@ export class FormQualifyComponent implements OnDestroy, AfterViewInit {
     this.autoSubscribe(this.qualifyService.getQualification(), v => this.qualification = v);
   }
   private autoSubscribe<T>(obs$: Observable<T>, setter: (v: T) => void) {
-    const sub = obs$.subscribe(setter);
+    const sub = obs$.subscribe((v) => {
+      setter(v);
+      this.cdr.markForCheck();
+    });
     this.subscriptions.push(sub);
   }
   ngOnDestroy(): void {
@@ -70,6 +75,7 @@ export class FormQualifyComponent implements OnDestroy, AfterViewInit {
       this.form.controls['email'].setValue(_data.email)
       this.form.controls['names'].setValue(_data.names)
       this.form.controls['phone'].setValue(_data.phone)
+      this.cdr.markForCheck();
     }
   }
 
@@ -78,6 +84,15 @@ export class FormQualifyComponent implements OnDestroy, AfterViewInit {
     this.form.controls['vehicle'].reset();
     this.form.controls['driver'].reset();
     this.recommend = false;
+    this.cdr.markForCheck();
+  }
+
+  toggleRecommend() {
+    this.recommend = !this.recommend;
+  }
+
+  emitNotRecommend() {
+    this.notRecommend.emit();
   }
 
   qualify() {
@@ -99,10 +114,10 @@ export class FormQualifyComponent implements OnDestroy, AfterViewInit {
       if (this.recommend) {
         this.qualifyService.createRecommend().subscribe( response => {
           this.driverSelect.tiene_recomendacion = true;
-          this._back()
+          this._back();
         });
       } else {
-        this._back()
+        this._back();
       }
     });
   }

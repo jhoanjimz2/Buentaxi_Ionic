@@ -1,12 +1,13 @@
-import { Component, EventEmitter, OnInit, Output, OnDestroy } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, OnDestroy, ChangeDetectionStrategy, signal } from '@angular/core';
 
 @Component({
   selector: 'app-countdown-timer',
   templateUrl: './countdown-timer.component.html',
-  styleUrls: ['./countdown-timer.component.scss']
+  styleUrls: ['./countdown-timer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CountdownTimerComponent implements OnInit, OnDestroy {
-  timeLeft: number = 60;
+  timeLeft = signal<number>(60);
   intervalId: any;
 
   @Output() finished = new EventEmitter<boolean>();
@@ -16,19 +17,20 @@ export class CountdownTimerComponent implements OnInit, OnDestroy {
   }
 
   startCountdown() {
+    this.clearCountdown();
     this.intervalId = setInterval(() => {
-      if (this.timeLeft > 0) {
-        this.timeLeft--;
+      if (this.timeLeft() > 0) {
+        this.timeLeft.update(v => v - 1);
         this.finished.emit(false);
       } else {
         this.finished.emit(true);
-        clearInterval(this.intervalId);
+        this.clearCountdown();
       }
     }, 1000);
   }
 
   restart() {
-    this.timeLeft = 60;
+    this.timeLeft.set(60);
     this.startCountdown();
   }
 
@@ -44,6 +46,6 @@ export class CountdownTimerComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    clearInterval(this.intervalId);
+    this.clearCountdown();
   }
 }
